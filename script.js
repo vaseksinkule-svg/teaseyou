@@ -590,6 +590,20 @@ function t(key) {
 const TYPO_WORD = /(^|[\s(„“"])([ksvzouaiKSVZOUAI])[ \t]+(?=\S)/g;
 const TYPO_UNIT = /(\d)[ \t]+(?=(?:Kč|%|g|kg|ml|min|°C|ks)(?![0-9A-Za-zÀ-ž]))/g;
 const typoCache = new Map();
+/* Obchodní podmínky, zásady a odstoupení jsou v index.html natvrdo česky
+   (nejdou přes t()), proto jim pevné mezery doplníme tady. Mění se jen
+   text, odkazy a značky zůstanou, jak jsou. */
+function typoStatic() {
+    document.querySelectorAll('.legal-body').forEach(box => {
+        const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+            const v = n.nodeValue;
+            if (v.length < 4) continue;
+            const out = v.replace(TYPO_WORD, '$1$2\u00a0').replace(TYPO_WORD, '$1$2\u00a0').replace(TYPO_UNIT, '$1\u00a0');
+            if (out !== v) n.nodeValue = out;
+        }
+    });
+}
 function typo(s) {
     if (LANG === 'en' || typeof s !== 'string' || s.length < 4 || s.indexOf('<') >= 0) return s;
     let out = typoCache.get(s);
@@ -830,7 +844,7 @@ const storedPromoCode = (() => {
     return p && typeof p === 'object' ? String(p.code || '').trim().toUpperCase() : '';
 })();
 
-function fmt(n) { return Math.round(n) + ' Kč'; }
+function fmt(n) { return Math.round(n) + '\u00a0Kč'; }   // pevná mezera: „89 Kč“ se nerozdělí
 function saveCart()  { localStorage.setItem('teaseyou_cart', JSON.stringify(cart)); }
 function savePromo() { localStorage.setItem('teaseyou_promo', JSON.stringify(appliedPromo)); }
 
@@ -2608,6 +2622,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ikonky zapsané v HTML jen jménem (data-icon="scale") se dokreslí z icons.js
     document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = IngIcons.svg(el.dataset.icon); });
     renderAboutStage();
+    typoStatic();        // pevné mezery v právních stránkách (až po všem ostatním, nic nezdrží)
     document.documentElement.classList.remove('i18n-wait');   // texty jsou přeložené, můžou se ukázat
     setTimeout(() => { pageReady = true; }, 0);
 });
@@ -2852,8 +2867,9 @@ function renderPresets() {
     const list = MIX_PRESETS.filter(p => !outOfStockIn(p.ingredients).length);
     el.hidden = !list.length;
     el.innerHTML = list.length
-        ? `<span class="preset-label">${escHtml(t('preset_label'))}</span>`
+        ? `<span class="preset-label">${escHtml(t('preset_label'))}</span><div class="preset-row">`
           + list.map((p, i) => `<button type="button" class="preset-chip" data-preset="${i}">${escHtml(p.name)}</button>`).join('')
+          + '</div>'
         : '';
     el.querySelectorAll('.preset-chip').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3141,7 +3157,7 @@ const momentOf = b => (b && MOMENTS.includes(b.moment) ? b.moment : '');
 /* Výčet se spojkou před poslední položkou: „svěží, zemitá a citrusová“. */
 function joinAnd(list) {
     if (list.length < 2) return list[0] || '';
-    return list.slice(0, -1).join(', ') + ' ' + t('and_word') + ' ' + list[list.length - 1];
+    return typo(list.slice(0, -1).join(', ') + ' ' + t('and_word') + ' ' + list[list.length - 1]);
 }
 /* Je ve směsi kofein? Stačí jedna surovina, která ho má (pravý čaj). */
 function blendHasCaffeine(codes) {
@@ -3176,7 +3192,8 @@ function blendSubtitle(codes) {
     if (names.length < 2) return names[0] || '';
     const rest = SLAVIC ? names.slice(1).map(n => n.toLocaleLowerCase(LOCALE)) : names.slice(1);
     const last = rest.pop();
-    return [names[0], ...rest].join(', ') + (SLAVIC ? ' a ' : ' & ') + last;
+    // typo(): „a“ se nesmí zůstat viset na konci řádku („máta peprná a / citronová kůra“)
+    return typo([names[0], ...rest].join(', ') + (SLAVIC ? ' a ' : ' & ') + last);
 }
 
 /* ─── PRODÁVAJÍCÍ A NASTAVENÍ OBCHODU ───────────
@@ -3350,7 +3367,7 @@ function foodInfoRows(codes, parts, weight) {
         [t('food_weight'), g ? `${g} g` : t('food_weight_pick')],
         [t('food_durability'), t('food_durability_val').replace('{n}', DURABILITY_MONTHS)],
         [t('food_storage'), t('food_storage_val')],
-        [t('food_prep'), `2–3 g ${t('food_prep_per')} 200 ml, ${fmtTemp(brew.temp)}, ${brew.time}`],
+        [t('food_prep'), typo(`2–3 g ${t('food_prep_per')} 200 ml, ${fmtTemp(brew.temp)}, ${brew.time}`)],
         [t('food_maker'), maker || '[doplnit]'],
     ];
     return `<dl class="food-facts">${rows.map(([k, v]) =>
@@ -4002,6 +4019,9 @@ Object.assign(TRANSLATIONS.cs, {
     theme_light:       'Světlý režim',
     aria_menu:         'Menu',
     aria_close:        'Zavřít',
+    aria_cart_summary: 'Souhrn košíku',
+    aria_order_summary: 'Souhrn objednávky',
+    aria_promo:        'Akce',
     aria_theme:        'Přepnout tmavý režim',
     aria_main_nav:     'Hlavní navigace',
     ship_zasilkovna_name: 'Zásilkovna',
@@ -4045,6 +4065,9 @@ Object.assign(TRANSLATIONS.en, {
     theme_light:       'Light mode',
     aria_menu:         'Menu',
     aria_close:        'Close',
+    aria_cart_summary: 'Cart summary',
+    aria_order_summary: 'Order summary',
+    aria_promo:        'Offer',
     aria_theme:        'Toggle dark mode',
     aria_main_nav:     'Main navigation',
     ship_zasilkovna_name: 'Zásilkovna (Packeta)',

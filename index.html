@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=27">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,12 +69,12 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=26"></script>
-    <script defer src="i18n-sk.js?v=26"></script>
-    <script defer src="bank.js?v=26"></script>
-    <script defer src="recipe.js?v=26"></script>
-    <script defer src="icons.js?v=26"></script>
-    <script defer src="script.js?v=26"></script>
+    <script defer src="db.js?v=27"></script>
+    <script defer src="i18n-sk.js?v=27"></script>
+    <script defer src="bank.js?v=27"></script>
+    <script defer src="recipe.js?v=27"></script>
+    <script defer src="icons.js?v=27"></script>
+    <script defer src="script.js?v=27"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -124,11 +124,11 @@
 </div>
 
 <!-- PROMO BAR -->
-<div id="promo-bar" class="promo-bar">
+<aside id="promo-bar" class="promo-bar" aria-label="Akce" data-i18n-aria="aria_promo">
     <span class="promo-full" data-i18n="promo_text">Doprava zdarma nad 500&nbsp;Kč. S&nbsp;kódem FIRSTBLEND máš první nákup o&nbsp;10&nbsp;% levnější.</span>
     <span class="promo-short" id="promo-short" aria-hidden="true"></span>
     <button class="promo-close" onclick="dismissPromoBar()" aria-label="Zavřít" data-i18n-aria="aria_close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
+</aside>
 
 <div id="sidebar-overlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
 <nav id="sidebar" class="sidebar" aria-label="Menu">
@@ -208,7 +208,7 @@
                 <p class="hero-blend-name" id="hero-name"></p>
                 <p class="hero-blend-mix" id="hero-mix"></p>
                 <div class="hero-blend-actions">
-                    <a class="btn btn-small btn-cream" id="hero-open" href="./#shelf" data-i18n="hero_pick">Chci tuhle</a>
+                    <a class="btn btn-small btn-cream-line" id="hero-open" href="./#shelf" data-i18n="hero_pick">Chci tuhle</a>
                     <button class="btn btn-small btn-on-dark" id="hero-shuffle">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg>
                         <span data-i18n="hero_shuffle">Zamíchat jinak</span>
@@ -374,10 +374,10 @@
                     <div class="reviews-list" id="detail-reviews-list"></div>
                     <p class="reviews-note" data-i18n="reviews_note">Recenze píšou jen zákazníci, kteří u&nbsp;nás nakoupili: ověřujeme je číslem objednávky a&nbsp;e-mailem z&nbsp;ní a&nbsp;hodnotit jde až po odeslání. Zveřejňujeme kladné i&nbsp;kritické, nezveřejníme jen vulgární, nesouvisející nebo s&nbsp;cizími osobními údaji. Za recenze nic nedáváme.</p>
                 </section>
-                <aside class="detail-craft" id="detail-craft" hidden aria-labelledby="detail-craft-title">
+                <section class="detail-craft" id="detail-craft" hidden aria-labelledby="detail-craft-title">
                     <h2 class="brew-title" id="detail-craft-title" data-i18n="craft_same_title">Ze stejných surovin</h2>
                     <div id="detail-craft-list"></div>
-                </aside>
+                </section>
             </div>
         </div>
         <section class="detail-more" id="detail-more" hidden aria-labelledby="detail-more-title">
@@ -415,19 +415,19 @@
             </div>
 
             <div class="selection-group" data-step="2">
-                <h2 class="step-question" tabindex="-1" data-i18n="q_2">Jakou chceš příchuť?</h2>
+                <h1 class="step-question" tabindex="-1" data-i18n="q_2">Jakou chceš příchuť?</h1>
                 <p class="step-hint" data-i18n="q_2_hint">Vyber, kolik chceš, nebo krok přeskoč.</p>
                 <div class="btn-grid" data-group="flavors" role="group" aria-label="Příchuť" data-i18n-aria="glass_label_flavor"></div>
             </div>
 
             <div class="selection-group" data-step="3">
-                <h2 class="step-question" tabindex="-1" data-i18n="q_3">Doladíme ji?</h2>
+                <h1 class="step-question" tabindex="-1" data-i18n="q_3">Doladíme ji?</h1>
                 <p class="step-hint" data-i18n="q_3_hint">Citrusová kůra, koření nebo špetka květů. Nepovinné.</p>
                 <div class="btn-grid" data-group="extras" role="group" aria-label="Doplněk" data-i18n-aria="glass_label_extras"></div>
             </div>
 
             <div class="selection-group step-final" data-step="4">
-                <h2 class="step-question" tabindex="-1" data-i18n="q_4">Hotovo. Pojmenuj ji.</h2>
+                <h1 class="step-question" tabindex="-1" data-i18n="q_4">Hotovo. Pojmenuj ji.</h1>
                 <div class="mixer-view mixer-view--final" id="mixer-view-final"></div>
                 <div class="final-pouch" id="mixer-pouch-final" aria-hidden="true"></div>
                 <label class="field-label" for="mix-name" data-i18n="name_label">Jméno na sáček</label>
@@ -481,7 +481,7 @@
         </header>
         <div id="saved-list" class="saved-list"></div>
         <div id="saved-empty" class="empty-state">
-            <div class="empty-pouch" aria-hidden="true"></div>
+            <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
             <p class="empty-title" data-i18n="saved_empty_title">Zatím žádná uložená směs</p>
             <p data-i18n="saved_empty">V&nbsp;mixéru si můžeš každou směs uložit na později.</p>
             <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
@@ -498,7 +498,7 @@
         </header>
         <div id="orders-list" class="orders-list"></div>
         <div id="orders-empty" class="empty-state">
-            <div class="empty-pouch" aria-hidden="true"></div>
+            <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
             <p class="empty-title" data-i18n="orders_empty_title">Zatím žádná objednávka</p>
             <p data-i18n="orders_empty">Až něco objednáš, najdeš to tady i&nbsp;s&nbsp;údaji k&nbsp;platbě.</p>
             <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
@@ -518,7 +518,7 @@
                 </div>
                 <ul id="cart-items-list" class="cart-list"></ul>
                 <div id="cart-empty" class="empty-state" style="display:none;">
-                    <div class="empty-pouch" aria-hidden="true"></div>
+                    <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
                     <p class="empty-title" data-i18n="cart_empty_title">Košík je prázdný</p>
                     <p data-i18n="cart_empty">Vyber si některou z&nbsp;našich směsí, nebo si namíchej vlastní.</p>
                     <div class="empty-actions">
@@ -527,7 +527,7 @@
                     </div>
                 </div>
             </div>
-            <aside class="cart-summary">
+            <section class="cart-summary" aria-label="Souhrn košíku" data-i18n-aria="aria_cart_summary">
                 <details class="promo-box" id="promo-box">
                     <summary class="promo-toggle" data-i18n="promo_toggle">Mám slevový kód</summary>
                     <p class="promo-hint" id="promo-hint"></p>
@@ -551,7 +551,7 @@
                 <p id="cart-closed-note" class="sales-closed-note" hidden data-i18n="sales_closed_note">Objednávky zatím nepřijímáme, prodej teprve chystáme. Košík ti tu zůstane.</p>
                 <button class="btn btn-primary btn-lg btn-block" id="cart-checkout-btn" onclick="showPage('checkout-page')" data-i18n="btn_checkout">Přejít k&nbsp;pokladně</button>
                 <a class="btn btn-link cart-continue" href="./#shelf" data-go="shelf" data-i18n="btn_continue">Pokračovat v&nbsp;nákupu</a>
-            </aside>
+            </section>
         </div>
     </div>
 </section>
@@ -562,7 +562,7 @@
         <a class="back-btn" href="?stranka=kosik" data-page="cart-page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="cart_title">Košík</span></a>
         <h1 class="page-title" data-i18n="checkout_title">Pokladna</h1>
         <div class="checkout-layout">
-            <aside class="checkout-summary">
+            <section class="checkout-summary" aria-label="Souhrn objednávky" data-i18n-aria="aria_order_summary">
                 <h2 class="box-title" data-i18n="checkout_summary">Tvoje objednávka</h2>
                 <ul id="checkout-items-summary" class="checkout-items"></ul>
                 <div class="sum-line" id="checkout-shipping-row" style="display:none;">
@@ -581,7 +581,7 @@
                     <span data-i18n="order_total">Celkem</span>
                     <span id="checkout-total-display">0 Kč</span>
                 </div>
-            </aside>
+            </section>
             <form id="checkout-form" class="checkout-form" onsubmit="submitOrder(event)" novalidate>
                 <p id="checkout-closed-note" class="sales-closed-note" hidden data-i18n="sales_closed_note">Objednávky zatím nepřijímáme, prodej teprve chystáme. Košík ti tu zůstane.</p>
                 <fieldset class="form-step">
