@@ -830,7 +830,7 @@ const storedPromoCode = (() => {
     return p && typeof p === 'object' ? String(p.code || '').trim().toUpperCase() : '';
 })();
 
-function fmt(n) { return Math.round(n) + ' Kč'; }
+function fmt(n) { return Math.round(n) + '\u00a0Kč'; }   // pevná mezera: „89 Kč“ se nerozdělí
 function saveCart()  { localStorage.setItem('teaseyou_cart', JSON.stringify(cart)); }
 function savePromo() { localStorage.setItem('teaseyou_promo', JSON.stringify(appliedPromo)); }
 
@@ -2852,8 +2852,9 @@ function renderPresets() {
     const list = MIX_PRESETS.filter(p => !outOfStockIn(p.ingredients).length);
     el.hidden = !list.length;
     el.innerHTML = list.length
-        ? `<span class="preset-label">${escHtml(t('preset_label'))}</span>`
+        ? `<span class="preset-label">${escHtml(t('preset_label'))}</span><div class="preset-row">`
           + list.map((p, i) => `<button type="button" class="preset-chip" data-preset="${i}">${escHtml(p.name)}</button>`).join('')
+          + '</div>'
         : '';
     el.querySelectorAll('.preset-chip').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3141,7 +3142,7 @@ const momentOf = b => (b && MOMENTS.includes(b.moment) ? b.moment : '');
 /* Výčet se spojkou před poslední položkou: „svěží, zemitá a citrusová“. */
 function joinAnd(list) {
     if (list.length < 2) return list[0] || '';
-    return list.slice(0, -1).join(', ') + ' ' + t('and_word') + ' ' + list[list.length - 1];
+    return typo(list.slice(0, -1).join(', ') + ' ' + t('and_word') + ' ' + list[list.length - 1]);
 }
 /* Je ve směsi kofein? Stačí jedna surovina, která ho má (pravý čaj). */
 function blendHasCaffeine(codes) {
@@ -3176,7 +3177,8 @@ function blendSubtitle(codes) {
     if (names.length < 2) return names[0] || '';
     const rest = SLAVIC ? names.slice(1).map(n => n.toLocaleLowerCase(LOCALE)) : names.slice(1);
     const last = rest.pop();
-    return [names[0], ...rest].join(', ') + (SLAVIC ? ' a ' : ' & ') + last;
+    // typo(): „a“ se nesmí zůstat viset na konci řádku („máta peprná a / citronová kůra“)
+    return typo([names[0], ...rest].join(', ') + (SLAVIC ? ' a ' : ' & ') + last);
 }
 
 /* ─── PRODÁVAJÍCÍ A NASTAVENÍ OBCHODU ───────────
@@ -4002,6 +4004,9 @@ Object.assign(TRANSLATIONS.cs, {
     theme_light:       'Světlý režim',
     aria_menu:         'Menu',
     aria_close:        'Zavřít',
+    aria_cart_summary: 'Souhrn košíku',
+    aria_order_summary: 'Souhrn objednávky',
+    aria_promo:        'Akce',
     aria_theme:        'Přepnout tmavý režim',
     aria_main_nav:     'Hlavní navigace',
     ship_zasilkovna_name: 'Zásilkovna',
@@ -4045,6 +4050,9 @@ Object.assign(TRANSLATIONS.en, {
     theme_light:       'Light mode',
     aria_menu:         'Menu',
     aria_close:        'Close',
+    aria_cart_summary: 'Cart summary',
+    aria_order_summary: 'Order summary',
+    aria_promo:        'Offer',
     aria_theme:        'Toggle dark mode',
     aria_main_nav:     'Main navigation',
     ship_zasilkovna_name: 'Zásilkovna (Packeta)',
