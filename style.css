@@ -675,7 +675,11 @@ body.dark .pouch-label .ing-ico {
     padding: 0;
     display: grid; justify-items: center; gap: 26px;
 }
-.hero-pouch { display: flex; justify-content: center; }
+.hero-pouch { display: flex; justify-content: center; width: 100%; }   /* šířka napevno: scéna v % pak má výšku hned, ne až po načtení obrázku */
+/* Místo pro scénu a jméno, než je skript vloží: obsah pod nimi pak
+   neposkočí (CLS). Scéna je čtvercová, na počítači s oříznutým okrajem. */
+.hero-pouch:empty { min-height: clamp(240px, 76vw, 440px); }
+@media (min-width: 900px) { .hero-pouch:empty { min-height: 348px; } }
 /* Popis a tlačítka pod sáčkem: vždy na středu pod sebou a popis má místo
    na dva řádky, ať se při zamíchání nic neposouvá, ať je text krátký,
    nebo dlouhý. */
@@ -685,7 +689,7 @@ body.dark .pouch-label .ing-ico {
     text-align: center;
 }
 .hero-blend-name { font: 700 19px/1.2 var(--head); letter-spacing: -.02em; color: #f5f1e9; }
-.hero-blend-name:empty { display: none; }
+.hero-blend-name:empty { visibility: hidden; min-height: 1.2em; }
 .hero-blend-mix { font: 500 15px/1.4 var(--sans); min-height: 2.8em; max-width: 40ch; text-wrap: balance; }
 .hero-blend-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; align-items: center; }
 .hero-copy { margin-top: 16px; }

@@ -2596,7 +2596,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderIngredientButtons();
     renderBlendCards();
     applyTranslations();
-    typoStatic();
     initRedesign();
     initCraft();
     if (localStorage.getItem('teaseyou_promo_dismissed')) {
@@ -2623,6 +2622,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ikonky zapsané v HTML jen jménem (data-icon="scale") se dokreslí z icons.js
     document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = IngIcons.svg(el.dataset.icon); });
     renderAboutStage();
+    typoStatic();        // pevné mezery v právních stránkách (až po všem ostatním, nic nezdrží)
     document.documentElement.classList.remove('i18n-wait');   // texty jsou přeložené, můžou se ukázat
     setTimeout(() => { pageReady = true; }, 0);
 });
