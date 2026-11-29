@@ -28,9 +28,9 @@ přečti a ověř, jestli ještě odpovídá webu.
   - stránka má pod nimi `scroll-padding-bottom`, ať je klávesnice nezakryje (WCAG 2.4.11).
 - **Animace** nesmí posouvat obsah do strany. Na telefonu by na chvíli rozšířily stránku a ta by zůstala oddálená. Používej průhlednost nebo svislý posun.
 - **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii.
-- **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč.
+- **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč. Právní stránky, které jsou v `index.html` natvrdo, upraví `typoStatic()`.
 - **Prázdné stavy** ukazují skutečný prázdný sáček (`img/sacky-dno/prazdny`), ne čárkovaný obrys.
-- **Dlouhé texty** (podmínky, zásady) mají řádek nejvýš 70 znaků.
+- **Dlouhé texty** (podmínky, zásady) mají řádek kolem 75 znaků (`max-width: 60ch`).
 
 ## Výtky Václava a co z nich plyne
 

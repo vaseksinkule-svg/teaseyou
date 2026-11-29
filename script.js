@@ -590,6 +590,20 @@ function t(key) {
 const TYPO_WORD = /(^|[\s(„“"])([ksvzouaiKSVZOUAI])[ \t]+(?=\S)/g;
 const TYPO_UNIT = /(\d)[ \t]+(?=(?:Kč|%|g|kg|ml|min|°C|ks)(?![0-9A-Za-zÀ-ž]))/g;
 const typoCache = new Map();
+/* Obchodní podmínky, zásady a odstoupení jsou v index.html natvrdo česky
+   (nejdou přes t()), proto jim pevné mezery doplníme tady. Mění se jen
+   text, odkazy a značky zůstanou, jak jsou. */
+function typoStatic() {
+    document.querySelectorAll('.legal-body').forEach(box => {
+        const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+            const v = n.nodeValue;
+            if (v.length < 4) continue;
+            const out = v.replace(TYPO_WORD, '$1$2\u00a0').replace(TYPO_WORD, '$1$2\u00a0').replace(TYPO_UNIT, '$1\u00a0');
+            if (out !== v) n.nodeValue = out;
+        }
+    });
+}
 function typo(s) {
     if (LANG === 'en' || typeof s !== 'string' || s.length < 4 || s.indexOf('<') >= 0) return s;
     let out = typoCache.get(s);
@@ -2582,6 +2596,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderIngredientButtons();
     renderBlendCards();
     applyTranslations();
+    typoStatic();
     initRedesign();
     initCraft();
     if (localStorage.getItem('teaseyou_promo_dismissed')) {
@@ -3352,7 +3367,7 @@ function foodInfoRows(codes, parts, weight) {
         [t('food_weight'), g ? `${g} g` : t('food_weight_pick')],
         [t('food_durability'), t('food_durability_val').replace('{n}', DURABILITY_MONTHS)],
         [t('food_storage'), t('food_storage_val')],
-        [t('food_prep'), `2–3 g ${t('food_prep_per')} 200 ml, ${fmtTemp(brew.temp)}, ${brew.time}`],
+        [t('food_prep'), typo(`2–3 g ${t('food_prep_per')} 200 ml, ${fmtTemp(brew.temp)}, ${brew.time}`)],
         [t('food_maker'), maker || '[doplnit]'],
     ];
     return `<dl class="food-facts">${rows.map(([k, v]) =>
