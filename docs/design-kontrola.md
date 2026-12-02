@@ -67,7 +67,7 @@ přečti a ověř, jestli ještě odpovídá webu.
 
 ## Poslední hodnocení
 
-2. 12. 2026, nový úvod (#52): úvod, menu, en úvod a detail, šířky 320/390/1280, světlý i tmavý režim. Hierarchie 4 → 4, Rozvržení 4 → 4, Prémiovost celku 4 → 4, první dojem 4 → 4. Úvod je bohatší a vede na tři cesty. Dole pořád drží chybějící skutečné fotky.
+2. 12. 2026, nový úvod (#52): úvod, menu, en úvod a detail, šířky 320/390/1280, světlý i tmavý režim. Známky zůstávají (první dojem 4, hierarchie 4, prémiovost 4). Úvod má víc rytmu a hned nabídne tři cesty, na 5 chybí skutečné fotky a finální kresby potvor.
 
 2. 12. 2026, přejmenování (#51): úvod, detail, O nás, košík, menu, mýdla, en a sk, šířky 320/390/1280, světlý i tmavý režim. Ostatní oblasti beze změny proti #50.
 
