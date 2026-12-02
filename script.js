@@ -2116,7 +2116,10 @@ function submitOrder(e) {
 }
 
 function launchConfetti() {
-    const colors = ['#3a5f3c','#87ab68','#f5d78e','#e8607a','#ffc107','#f5f1e9'];
+    // barvy z palety značky (style.css), žádné jiné
+    const css = getComputedStyle(document.body);
+    const colors = ['--forest', '--leaf', '--kraft', '--kraft-pale', '--creature']
+        .map(v => css.getPropertyValue(v).trim()).filter(Boolean);
     const count = 80;
     const container = document.body;
     for (let i = 0; i < count; i++) {
@@ -3154,9 +3157,9 @@ function ingIconHtml(code, cls = '') {
     return `<span class="${klass}" style="--c:${color}" aria-hidden="true">${IngIcons.svg(IngIcons.keyFor(code, kind))}</span>`;
 }
 function bySort(a, b) { return (a.sort || 0) - (b.sort || 0); }
-/* Chvíle dne u hotové směsi (blends.moment). Barva je pruh nahoře na
-   etiketě sáčku: podle něj se směsi z nabídky poznají od vlastních
-   a stejnou barvu má tečka u filtru nad směsmi. */
+/* Chvíle dne u hotové směsi (blends.moment). Barva je jen tištěný pruh
+   na etiketě sáčku (podle něj se směsi z nabídky poznají od vlastních).
+   Web sám chvíli dne ukazuje jen textem, bez barev (2. 12. 2026). */
 const MOMENTS = ['morning', 'afternoon', 'evening', 'winter', 'summer'];
 const MOMENT_COLOR = { morning: '#e0a43a', afternoon: '#7fa65a', evening: '#6c70a6', winter: '#b0553b', summer: '#d4668a' };
 const momentOf = b => (b && MOMENTS.includes(b.moment) ? b.moment : '');
@@ -3607,14 +3610,13 @@ function blendCardHtml(b) {
         : pouchHtml({ name: b.name, codes: b.ingredients, parts: b.parts, size: 'pouch--sm', band: momentOf(b), render: pouchRenderFor(b) });
     const soldOut = outOfStockIn(b.ingredients).length
         ? `<span class="ing-out-badge">${escHtml(t('ing_sold_out'))}</span>` : '';
-    const tint = ingColor(b.ingredients[1]) || ingColor(b.ingredients[0]) || '';
     const from = blendPriceFrom(b);
     const caf = blendHasCaffeine(b.ingredients);
     const m = momentOf(b);
-    const pills = (m ? `<span class="ready-pill" style="--band:${MOMENT_COLOR[m]}">${escHtml(t('moment_' + m))}</span>` : '')
+    const pills = (m ? `<span class="ready-pill">${escHtml(t('moment_' + m))}</span>` : '')
         + (caf ? '' : `<span class="ready-tag">${escHtml(t('caf_no'))}</span>`) + soldOut;
     return `<a class="ready-card" href="${escHtml(blendHref(b.id))}" data-blend="${escHtml(b.id)}" data-caf="${caf ? '1' : '0'}" data-moment="${m}">
-            <div class="ready-visual" aria-hidden="true"${tint ? ` style="--tint:${escHtml(tint)}"` : ''}>${visual}</div>
+            <div class="ready-visual" aria-hidden="true">${visual}</div>
             <div class="ready-info">
                 ${pills ? `<p class="ready-pills">${pills}</p>` : ''}
                 <h3 class="ready-name">${escHtml(b.name)}</h3>
@@ -3639,13 +3641,13 @@ function renderShelfFilter() {
     const box = document.getElementById('shelf-filter');
     const cards = [...document.querySelectorAll('.shelf .ready-grid .ready-card')];
     if (!box) return;
-    const opts = [['all', t('shelf_all'), '']];
-    MOMENTS.forEach(m => { if (cards.some(c => c.dataset.moment === m)) opts.push([m, t('moment_' + m), MOMENT_COLOR[m]]); });
-    if (cards.some(c => c.dataset.caf === '1') && cards.some(c => c.dataset.caf === '0')) opts.push(['0', t('caf_no'), '']);
+    const opts = [['all', t('shelf_all')]];
+    MOMENTS.forEach(m => { if (cards.some(c => c.dataset.moment === m)) opts.push([m, t('moment_' + m)]); });
+    if (cards.some(c => c.dataset.caf === '1') && cards.some(c => c.dataset.caf === '0')) opts.push(['0', t('caf_no')]);
     box.hidden = opts.length < 3;
     if (box.hidden || !opts.some(o => o[0] === shelfFilter)) shelfFilter = 'all';
-    box.innerHTML = opts.map(([v, label, color]) =>
-        `<button type="button" class="chip${shelfFilter === v ? ' is-on' : ''}" data-shelf-filter="${v}" aria-pressed="${shelfFilter === v}"${color ? ` style="--band:${color}"` : ''}>${escHtml(label)}</button>`).join('');
+    box.innerHTML = opts.map(([v, label]) =>
+        `<button type="button" class="chip${shelfFilter === v ? ' is-on' : ''}" data-shelf-filter="${v}" aria-pressed="${shelfFilter === v}">${escHtml(label)}</button>`).join('');
     cards.forEach(c => {
         c.hidden = shelfFilter !== 'all' && (shelfFilter === '0' ? c.dataset.caf !== '0' : c.dataset.moment !== shelfFilter);
     });
@@ -3676,7 +3678,6 @@ function renderDetailStory(b) {
     if (chip) {
         chip.hidden = !moment;
         chip.textContent = moment ? t('moment_for_' + moment) : '';
-        chip.style.setProperty('--band', MOMENT_COLOR[moment] || 'transparent');
     }
     const story = b ? pickLang(b, 'story') : '';
     const box = document.getElementById('detail-story');

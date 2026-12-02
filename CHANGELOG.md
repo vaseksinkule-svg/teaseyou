@@ -6,6 +6,19 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Klidnější barvy (2. 12. 2026)
+- Karty „Odkud začneš?“, obrázky u směsí a dlaždice s potvorami mají jeden
+  světlý kraft místo pastelových odstínů. Chvíle dne je u směsí jen text,
+  bez barevných teček.
+- Hlavní tlačítka jsou vždy zelená (na zeleném úvodu světlá se zeleným
+  písmem), i v pruhu s kvízem.
+- Rezavá je jen v ampersandu loga. Čísla v menu jsou šedá, ručně psané
+  nadpisky a podtržení zelené, tah v úvodu kraftový, hvězdičky v pásu zelené.
+- Tmavý režim: místo hnědých, vínových a olivových ploch jeden tmavý kraft.
+- Patička je postavená z barev tmavého režimu, text má tři odstíny šedé.
+- Ve `style.css` nejsou barvy natvrdo, jen proměnné v `:root` (výjimkou je
+  tisk a QR kód, ty musí být černobílé).
+
 ### Můj účet (2. 12. 2026)
 - V hlavičce je ikona účtu. Přihlášení je bez hesla: e-mail, pak kód nebo
   odkaz z e-mailu.
