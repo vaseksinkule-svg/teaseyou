@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="style.css?v=30">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,12 +69,12 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=29"></script>
-    <script defer src="i18n-sk.js?v=29"></script>
-    <script defer src="bank.js?v=29"></script>
-    <script defer src="recipe.js?v=29"></script>
-    <script defer src="icons.js?v=29"></script>
-    <script defer src="script.js?v=29"></script>
+    <script defer src="db.js?v=30"></script>
+    <script defer src="i18n-sk.js?v=30"></script>
+    <script defer src="bank.js?v=30"></script>
+    <script defer src="recipe.js?v=30"></script>
+    <script defer src="icons.js?v=30"></script>
+    <script defer src="script.js?v=30"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -217,6 +217,7 @@
             </figcaption>
         </figure>
         <div class="hero-copy">
+            <p class="hero-hand" data-i18n="hero_hand">…a dej jí jméno.</p>
             <p class="hero-lede" data-i18n="hero_lede">Vyber až pět surovin a&nbsp;poměr, jaký chceš. Směs namícháme až po objednání a&nbsp;pošleme ti ji v&nbsp;sáčku se jménem, které jí dáš.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary btn-lg" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_own">Namíchej si vlastní</a>
@@ -236,6 +237,7 @@
 
     <section class="ways" aria-labelledby="ways-title">
         <div class="section-head">
+            <p class="kicker" data-i18n="kicker_ways">tři cesty k&nbsp;šálku</p>
             <h2 class="section-title" id="ways-title" data-i18n="ways_title">Odkud začneš?</h2>
             <p class="section-lede" data-i18n="ways_lede">Namíchej si vlastní, vyber hotovou, nebo se nech vést kvízem.</p>
         </div>
@@ -263,6 +265,7 @@
 
     <section class="ready-made-section shelf-section" id="shelf" aria-labelledby="shelf-title">
         <div class="section-head">
+            <p class="kicker" data-i18n="kicker_shelf">každá se svou potvorou</p>
             <h2 class="section-title" id="shelf-title" data-i18n="shelf_title">Naše směsi</h2>
             <p class="section-lede" data-i18n="shelf_lede">Každá má svůj recept, tip na přípravu a&nbsp;chvíli dne, ke které se hodí. Objednej ji, jak je, nebo si ji v&nbsp;mixéru uprav.</p>
         </div>
@@ -282,14 +285,16 @@
             <span class="tile tile--creature tile--clay"><img src="img/potvory/garden-party.svg" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="story-copy">
+            <p class="kicker" data-i18n="kicker_story">od staré Moss</p>
             <h2 class="section-title" id="story-title" data-i18n="story_title">Z&nbsp;páry a&nbsp;lístků.</h2>
-            <p class="section-lede" data-i18n="story_text">Na kraji lesa prý žije stará Moss a&nbsp;míchá směsi podle chuti. Z&nbsp;páry nad její konvicí lezou potvory a&nbsp;každá hotová směs má tu svou. My mícháme stejně poctivě: ručně a&nbsp;až po objednání.</p>
+            <p class="section-lede" data-i18n-html="story_text">Na kraji lesa prý žije stará Moss a&nbsp;míchá směsi podle chuti. Z&nbsp;páry nad její konvicí lezou potvory a&nbsp;každá hotová směs má tu svou. My mícháme stejně poctivě: <span class="hand-u">ručně a&nbsp;až po objednání</span>.</p>
             <a class="btn btn-quiet" href="?stranka=o-nas" data-page="about-page" data-i18n="story_cta">Víc o&nbsp;nás</a>
         </div>
     </section>
 
     <section class="how" aria-labelledby="how-title">
         <div class="section-head">
+            <p class="kicker" data-i18n="kicker_how">jak to funguje</p>
             <h2 class="section-title" id="how-title" data-i18n="how_title">Pět surovin. Jeden recept.</h2>
             <p class="section-lede" id="how-lede"></p>
         </div>

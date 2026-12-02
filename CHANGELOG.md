@@ -6,6 +6,15 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Ruční písmo a nové karty (2. 12. 2026)
+- Pod nadpisem úvodu je ručně psané „…a dej jí jméno.“ s tahem pod ním,
+  nad sekcemi krátké ručně psané nadpisky (tři cesty k šálku, každá se svou
+  potvorou, od staré Moss, jak to funguje).
+- Úvod, pás pod ním a pruh s kvízem jsou zaoblené karty, v zeleném úvodu
+  je jemná pára.
+- Karty směsí mají světlý panel se štítkem chvíle dne a zelenou šipkou.
+- Velký nadpis Naše směsi a rozdělená hlavička u Odkud začneš.
+
 ### Nový úvod (2. 12. 2026)
 - Pod úvodem je kraftový pás: mícháme až po objednání, až pět surovin,
   každá hotová směs má svou potvoru.

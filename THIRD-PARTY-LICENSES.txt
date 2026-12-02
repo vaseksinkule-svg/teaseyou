@@ -1,7 +1,7 @@
 Licence věcí třetích stran použitých na webu Wisp & Moss
 ========================================================
 
-1) Písma Unbounded, Albert Sans a Fraunces (z Fraunces jen znak & v logu)
+1) Písma Unbounded, Albert Sans, Fraunces (jen znak & v logu) a Caveat (ručně psané řádky)
    SIL Open Font License 1.1, celý text je v souboru fonts/OFL.txt.
 
 2) Část ikon (menu, košík, šipky, sociální sítě) vychází z Feather Icons
@@ -32,6 +32,6 @@ SOFTWARE.
 3) Loga Instagramu, TikToku a Facebooku jsou ochranné známky svých vlastníků.
    Na webu slouží jen jako odkazy na profily Wisp & Moss.
 
-4) Písmo Caveat (jen na etiketách vlastních směsí, tools/rendery/pisma/)
+4) Písmo Caveat (etikety vlastních směsí v tools/rendery/pisma/, na webu ručně psané řádky ve fonts/)
    Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
    SIL Open Font License 1.1, celý text je v souboru tools/rendery/pisma/OFL.txt.
