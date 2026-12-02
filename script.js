@@ -4647,7 +4647,7 @@ function pouchHtml({ name = '', codes = [], parts = null, size = '', placeholder
         const bag = `<img class="pouch-render" src="${POUCH_BLANK}-480.webp" srcset="${POUCH_BLANK}-480.webp 480w, ${POUCH_BLANK}-960.webp 960w"`
             + ` sizes="${sizes}" alt="" decoding="async">`;
         const list = blendComposition(codes, parts);
-        const ings = joinAnd((list.length ? list.map(c => c.code) : Recipe.normalize(codes, parts).codes).map(tIng));
+        const ings = blendSubtitle(list.length ? list.map(c => c.code) : Recipe.normalize(codes, parts).codes);
         const strip = MOMENT_COLOR[band] || '';
         return `<div class="pouch pouch--blank pouch--ready ${size}">${bag}`
             + `<div class="pouch-print"><div class="pouch-face"><img class="pouch-creature" src="${escHtml(render)}" alt="" decoding="async"></div></div>`
