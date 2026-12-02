@@ -34,8 +34,9 @@ Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje pr
 | Upozornění na mýdla a balzámy (od 2. 12. 2026 se nové přihlášky neberou, formulář z webu zmizel; zásady řádek drží, dokud jsou v databázi staré záznamy) | e-mail, produkt (souhlas) | Supabase | do odeslání, nejdéle 2 roky |
 | Recenze | jméno nebo přezdívka, hodnocení, text, číslo objednávky. E-mail jen k ověření, neukládá se | Supabase | do odvolání, neschválené 6 měsíců |
 | Žádosti o osobní údaje | e-mail, druh žádosti, vyřízení | Supabase | 5 let |
-| Noční zálohy databáze | vše výše | GitHub Actions, šifrované | 30 dní |
-| Prohlížeč zákazníka | košík, uložené směsi, Moje objednávky, jazyk, vzhled | localStorage, nikam se neposílá | dokud je zákazník nesmaže |
+| Zákaznický účet (od prosince 2026) | e-mail, založení a poslední přihlášení, uložené směsi, dobrovolně jméno, telefon a adresa pro pokladnu. Objednávky se ukazují podle ověřeného e-mailu, k účtu se neukládají | Supabase (Auth a tabulky `customer_*`) | do zrušení účtu, nepoužívaný 3 roky, nepotvrzený 7 dní |
+| Noční zálohy databáze | vše výše kromě účtů | GitHub Actions, šifrované | 30 dní |
+| Prohlížeč zákazníka | košík, uložené směsi, objednávky z prohlížeče, jazyk, vzhled, přihlášení do účtu (`teaseyou_account_session`, technicky nutné) | localStorage | dokud je zákazník nesmaže, přihlášení do odhlášení |
 
 Mazání po lhůtách dělá `purge_expired_data()` při každém přihlášení do
 administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* v administraci.
@@ -44,8 +45,10 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
 
 - **GitHub Pages:** hosting webu, technické záznamy o návštěvách.
 - **GitHub Actions:** noční zálohy (zašifrované heslem, které GitHub nezná).
-- **Supabase:** databáze, fotky, přihlášení správce. Zpracovatel, smlouva
-  o zpracování je součást jejích podmínek. Region eu-west-1.
+- **Supabase:** databáze, fotky, přihlášení správce i zákazníků. Zpracovatel,
+  smlouva o zpracování je součást jejích podmínek. Region eu-west-1.
+- **E-mailová služba (SMTP) pro přihlašovací kódy:** zatím nevybraná. V zásadách
+  je jako kategorie příjemce. Po výběru doplnit název, ideálně služba v EU.
 - **Zásilkovna, Česká pošta, DPD:** dopravci, samostatní správci. Mapa
   Zásilkovny se načte až po kliknutí.
 - Žádná analytika, pixely ani reklamní kódy. Písma jsou na našem serveru.
@@ -163,3 +166,8 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
 - 2. 12. 2026: mýdla a balzámy jsou z webu pryč (kód ve větvi
   `archiv/mydla`). Až v administraci nebudou žádní zájemci (nebo je
   Václav smaže), může z ochrany osobních údajů zmizet i řádek o upozornění.
+- 2. 12. 2026: zákaznické účty (přihlášení kódem z e-mailu). Objednávky
+  v účtu jen podle ověřeného e-mailu (`email_confirmed_at`), jinak by si
+  někdo mohl založit účet na cizí e-mail heslem a vidět cizí objednávky.
+  Obchodní podmínky čl. 10, nová verze `2026-12-02`. Než se účty zapnou:
+  vlastní SMTP a jeho název do zásad (viz `supabase/README.md`).

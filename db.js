@@ -2,7 +2,7 @@
  *
  * Bez knihovny a bez buildu, stejně jako zbytek webu. Umí přesně to, co
  * potřebuje web a administrace: číst a zapisovat tabulky (PostgREST),
- * volat databázové funkce, přihlásit admina a nahrát fotku. Supabase tyhle
+ * volat databázové funkce, přihlásit admina nebo zákazníka a nahrát fotku. Supabase tyhle
  * HTTP rozhraní drží stabilní roky, takže tu není co aktualizovat.
  *
  * Nastavení se bere z config.js (window.TEASEYOU_CONFIG). Když tam nic není,
@@ -21,7 +21,13 @@
     // Authorization. Nový publishable klíč (sb_publishable_…) patří jen do
     // hlavičky apikey — v Authorization ho Supabase nebere.
     const LEGACY_JWT_KEY = KEY.startsWith('eyJ');
-    const SESSION_KEY = 'teaseyou_admin_session';
+
+    // Administrace a web mají každý svou session. Admin přihlášený ve stejném
+    // prohlížeči tak na webu nevidí skryté položky a zákazník se svým účtem
+    // nemá nic společného s přihlášením do administrace.
+    const script = document.currentScript;
+    const ADMIN = (script && script.dataset.session === 'admin') || /\/admin(\/|$)/.test(location.pathname);
+    const SESSION_KEY = ADMIN ? 'teaseyou_admin_session' : 'teaseyou_account_session';
 
     class DbError extends Error {
         constructor(message, status, code, details) {
@@ -33,9 +39,10 @@
         }
     }
 
-    /* ─── Session (jen administrace) ────────────────────────────────
-     * Web pro zákazníky session nikdy nenačítá. Kdyby ji načetl, admin
-     * přihlášený ve stejném prohlížeči by na webu viděl i skryté položky. */
+    /* ─── Session ────────────────────────────────────────────────────
+     * Na webu se session zákazníka posílá JEN s voláními přes TeaDB.account
+     * (jeho směsi, údaje, objednávky). Katalog a objednávka jdou vždycky
+     * anonymně, stejně jako bez účtu. */
     let session = null;
     const listeners = new Set();
 
@@ -97,7 +104,7 @@
     }
 
     async function raw(path, opts) {
-        const o = Object.assign({ method: 'GET', withSession: true, timeout: 12000 }, opts || {});
+        const o = Object.assign({ method: 'GET', withSession: ADMIN, timeout: 12000 }, opts || {});
         if (!configured) throw new DbError('not_configured', 0);
         if (o.withSession) await ensureFreshSession();
         const headers = buildHeaders(o.headers, o.withSession);
@@ -122,7 +129,7 @@
         if (!res.ok) {
             const d = data && typeof data === 'object' ? data : {};
             const msg = d.message || d.msg || d.error_description || d.error || ('HTTP ' + res.status);
-            // Vypršelý token: zahodit session, ať se admin přihlásí znovu.
+            // Vypršelý token: zahodit session, ať se uživatel přihlásí znovu.
             if (res.status === 401 && o.withSession && session && /jwt/i.test(String(msg))) storeSession(null);
             throw new DbError(String(msg), res.status, d.code || d.error_code || d.statusCode || '', d.details || '');
         }
@@ -176,9 +183,34 @@
         return raw('/storage/v1/object/' + encodeURIComponent(bucket), { method: 'DELETE', body: { prefixes: paths } });
     }
 
+    /* ─── Účet zákazníka (jen web) ───────────────────────────────────
+     * Stejné jako select/insert/…, ale s přihlášením zákazníka. Řádky
+     * hlídá v databázi RLS (user_id = auth.uid()). */
+    const withAuth = { withSession: true };
+    const account = {
+        select(table, params) {
+            return raw('/rest/v1/' + encodeURIComponent(table) + qs(Object.assign({ select: '*' }, params)), withAuth);
+        },
+        insert(table, rows) {
+            return raw('/rest/v1/' + encodeURIComponent(table), { method: 'POST', body: rows, headers: REPR, withSession: true });
+        },
+        upsert(table, row, onConflict) {
+            return raw('/rest/v1/' + encodeURIComponent(table) + qs({ on_conflict: onConflict }), {
+                method: 'POST', body: row, withSession: true,
+                headers: { Prefer: 'return=representation,resolution=merge-duplicates' },
+            });
+        },
+        remove(table, filters) {
+            return raw('/rest/v1/' + encodeURIComponent(table) + qs(filters), { method: 'DELETE', headers: REPR, withSession: true });
+        },
+        rpc(fn, args) {
+            return raw('/rest/v1/rpc/' + encodeURIComponent(fn), { method: 'POST', body: args || {}, withSession: true });
+        },
+    };
+
     /* ─── Přihlášení ─────────────────────────────────────────────── */
     const auth = {
-        /** Načte uloženou session. Volá jen administrace. */
+        /** Načte uloženou session (admin i zákazník, každý svou). */
         restore() {
             try {
                 const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
@@ -211,16 +243,38 @@
             storeSession(sessionFromTokenResponse(data));
             return session;
         },
+        /** Zákazník: pošle e-mail s kódem a odkazem. Nový e-mail založí účet. */
+        async sendCode(email, redirectTo) {
+            return raw('/auth/v1/otp' + qs({ redirect_to: redirectTo }), {
+                method: 'POST', body: { email, create_user: true }, withSession: false,
+            });
+        },
+        /** Zákazník: kód z e-mailu. */
+        async verifyCode(email, token) {
+            const data = await raw('/auth/v1/verify', {
+                method: 'POST', body: { type: 'email', email, token }, withSession: false,
+            });
+            storeSession(sessionFromTokenResponse(data));
+            return session;
+        },
+        /** Zákazník: odkaz z e-mailu (?token_hash=…&type=email). */
+        async verifyHash(tokenHash, type) {
+            const data = await raw('/auth/v1/verify', {
+                method: 'POST', body: { type: type || 'email', token_hash: tokenHash }, withSession: false,
+            });
+            storeSession(sessionFromTokenResponse(data));
+            return session;
+        },
         async signOut() {
             const had = session;
-            try { if (had) await raw('/auth/v1/logout', { method: 'POST' }); } catch (_) {}
+            try { if (had) await raw('/auth/v1/logout', { method: 'POST', withSession: true }); } catch (_) {}
             storeSession(null);
         },
         async user() {
-            return raw('/auth/v1/user');
+            return raw('/auth/v1/user', { withSession: true });
         },
         async updatePassword(password) {
-            return raw('/auth/v1/user', { method: 'PUT', body: { password } });
+            return raw('/auth/v1/user', { method: 'PUT', body: { password }, withSession: true });
         },
         async recover(email, redirectTo) {
             return raw('/auth/v1/recover' + qs({ redirect_to: redirectTo }), {
@@ -231,5 +285,5 @@
         onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     };
 
-    window.TeaDB = { configured, DbError, select, insert, update, remove, rpc, upload, publicUrl, removeObjects, auth };
+    window.TeaDB = { configured, DbError, select, insert, update, remove, rpc, upload, publicUrl, removeObjects, auth, account };
 })();

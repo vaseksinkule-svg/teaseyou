@@ -1070,8 +1070,8 @@ function showPage(pageId, opts = {}) {
     if (pageId === 'cart-page')         renderCart();
     if (pageId === 'checkout-page')     renderCheckoutSummary();
     if (pageId === 'cart-page' || pageId === 'checkout-page') applySalesState();
-    if (pageId === 'saved-page')        renderSavedBlends();
-    if (pageId === 'orders-page')       renderOrders();
+    if (pageId === 'account-page')      renderAccountPage();
+    if (pageId === 'checkout-page')     prefillCheckoutFromAccount();
     if (pageId === 'home-page')         setTimeout(initReveal, 50);
     if (pageId === 'quiz-page')         setTimeout(startQuiz, 0);
     if (pageId === 'ingredients-page')  renderIngredientEncyclopedia();
@@ -1105,11 +1105,17 @@ function focusPageHeading(page) {
    jazyk přidá ?lang=… (jen když v adrese už je). */
 const PAGE_SLUGS = {
     'product-page': 'namichat', 'quiz-page': 'kviz', 'ingredients-page': 'suroviny',
-    'about-page': 'o-nas', 'process-page': 'jak-michame', 'saved-page': 'moje-smesi', 'orders-page': 'moje-objednavky',
+    'about-page': 'o-nas', 'process-page': 'jak-michame', 'account-page': 'ucet',
     'cart-page': 'kosik', 'checkout-page': 'pokladna', 'terms-page': 'obchodni-podminky',
     'withdrawal-page': 'odstoupeni', 'privacy-page': 'ochrana-udaju', 'cookies-page': 'cookies',
 };
 const SLUG_PAGES = Object.fromEntries(Object.entries(PAGE_SLUGS).map(([page, slug]) => [slug, page]));
+// Záložky účtu v adrese (?stranka=ucet&karta=smesi) a staré adresy stránek,
+// které se do účtu přestěhovaly.
+const ACCOUNT_TAB_SLUGS = { orders: 'objednavky', blends: 'smesi', details: 'udaje', settings: 'nastaveni' };
+const ACCOUNT_SLUG_TABS = Object.fromEntries(Object.entries(ACCOUNT_TAB_SLUGS).map(([tab, slug]) => [slug, tab]));
+const LEGACY_ACCOUNT_SLUGS = { 'moje-objednavky': 'orders', 'moje-smesi': 'blends' };
+let accountTab = 'orders';
 const SITE_URL = 'https://teaseyou.cz/';
 let detailState = null;    // co je na detailu: { blend: id } nebo celá směs (kvíz, uložené)
 let forcedHistory = null;  // 'replace' / 'none' při obnově stránky
@@ -1121,10 +1127,11 @@ function withHistory(mode, fn) {
     try { return fn(); } finally { forcedHistory = before; }
 }
 
-function queryFor(pageId, lang = URL_LANG) {
+function queryFor(pageId, lang = URL_LANG, tab = accountTab) {
     const q = new URLSearchParams();
     if (pageId === 'product-detail-page' && detailState && detailState.blend) q.set('smes', detailState.blend);
     else if (PAGE_SLUGS[pageId]) q.set('stranka', PAGE_SLUGS[pageId]);
+    if (pageId === 'account-page' && tab && tab !== 'orders' && ACCOUNT_TAB_SLUGS[tab]) q.set('karta', ACCOUNT_TAB_SLUGS[tab]);
     if (lang) q.set('lang', lang);
     const str = q.toString();
     return str ? '?' + str : '';
@@ -1133,6 +1140,7 @@ function queryFor(pageId, lang = URL_LANG) {
 function syncHistory(pageId, mode, leftAt = Math.round(window.scrollY)) {
     if (mode === 'none' || !window.history || typeof history.pushState !== 'function') return;
     const state = { page: pageId };
+    if (pageId === 'account-page') state.tab = accountTab;
     let url = location.pathname + queryFor(pageId);
     if (pageId === 'product-detail-page' && detailState) {
         state.detail = detailState;
@@ -1156,11 +1164,16 @@ function stateFromUrl() {
     const q = new URLSearchParams(location.search);
     const blend = q.get('smes');
     if (blend) return { page: 'product-detail-page', detail: { blend } };
-    return { page: SLUG_PAGES[q.get('stranka')] || 'home-page' };
+    const slug = q.get('stranka');
+    if (LEGACY_ACCOUNT_SLUGS[slug]) return { page: 'account-page', tab: LEGACY_ACCOUNT_SLUGS[slug] };
+    if (slug === 'ucet') return { page: 'account-page', tab: ACCOUNT_SLUG_TABS[q.get('karta')] || 'orders' };
+    return { page: SLUG_PAGES[slug] || 'home-page' };
 }
 
 /* Otevře stránku podle záznamu v historii nebo podle adresy. */
 function routeTo(st, mode) {
+    // Uložené směsi a objednávky jsou od prosince 2026 záložky v účtu.
+    if (st && (st.page === 'saved-page' || st.page === 'orders-page')) st = { page: 'account-page', tab: st.page === 'saved-page' ? 'blends' : 'orders' };
     // Stránka, která už na webu není (třeba starý záznam v historii), vede na úvod.
     if (!st || typeof st !== 'object' || typeof st.page !== 'string' || !document.getElementById(st.page)) st = { page: 'home-page' };
     const keepScroll = st.y > 0 ? { scroll: false } : {};
@@ -1182,6 +1195,7 @@ function routeTo(st, mode) {
             showPage('home-page', keepScroll);
             return false;
         }
+        if (st.page === 'account-page' && typeof st.tab === 'string') accountTab = st.tab;
         showPage(st.page, keepScroll);
         return true;
     });
@@ -1628,8 +1642,10 @@ function saveBlend() {
         && (b.parts || []).join() === blend.parts.join();
     if (savedBlends.some(same)) { showToast(t('toast_already_saved'), '📌'); return; }
     savedBlends.unshift(blend);
-    if (savedBlends.length > 20) savedBlends.pop(); // max 20
-    localStorage.setItem('teaseyou_saved', JSON.stringify(savedBlends));
+    // V prohlížeči nejvýš 20, s účtem až 200 (víc nepustí databáze).
+    if (savedBlends.length > (accountUser() ? 200 : 20)) savedBlends.pop();
+    persistSavedBlends();
+    accountSaveBlend(blend);
     showToast(t('toast_saved').replace('{name}', blend.name), '📌');
 }
 
@@ -1687,8 +1703,10 @@ function loadSavedBlend(id) {
 }
 
 function deleteSavedBlend(id) {
+    const gone = savedBlends.find(b => b.id === id);
     savedBlends = savedBlends.filter(b => b.id !== id);
-    localStorage.setItem('teaseyou_saved', JSON.stringify(savedBlends));
+    persistSavedBlends();
+    if (gone) accountDeleteBlend(gone);
     renderSavedBlends();
     showToast(t('toast_removed'), '🗑️');
 }
@@ -2025,6 +2043,7 @@ function submitOrder(e) {
         orders.unshift(order);
         if (orders.length > 50) orders.pop();
         try { localStorage.setItem('teaseyou_orders', JSON.stringify(orders)); } catch (_) {}
+        accountAfterOrder(form);
 
         const el = document.getElementById('success-order-num');
         if (el) el.textContent = t('order_num_prefix') + order.num;
@@ -2186,7 +2205,7 @@ function renderPaymentBox(box, order) {
    (vyprodaná nebo zrušená surovina, velikost, která se už neprodává),
    vynechá a řekne to. */
 function reorder(num) {
-    const o = orders.find(x => x.num === num);
+    const o = visibleOrders().find(x => x.num === num);
     if (!o) return;
     let added = 0, skipped = 0;
     (Array.isArray(o.items) ? o.items : []).forEach(it => {
@@ -2354,10 +2373,11 @@ function renderOrders() {
     const empty = document.getElementById('orders-empty');
     if (!list) return;
     list.innerHTML = '';
-    if (orders.length === 0) { empty.style.display = 'flex'; return; }
+    const shown = visibleOrders();
+    if (shown.length === 0) { empty.style.display = 'flex'; return; }
     empty.style.display = 'none';
 
-    orders.forEach(o => {
+    shown.forEach(o => {
         const itemsHtml = (o.items || []).map(it => `
             <li><span>${escHtml(it.name)} <span class="order-meta">${escHtml(parseInt(it.weight, 10) + ' g')}, ${Number(it.qty)} ${escHtml(t('pieces'))}</span></span>
             <span>${fmt(it.priceBase * it.qty)}</span></li>`).join('');
@@ -2366,6 +2386,7 @@ function renderOrders() {
         card.innerHTML = `
             <header class="order-head">
                 <h2 class="order-num">${escHtml(t('order_num_prefix'))}${escHtml(o.num)}</h2>
+                ${ORDER_STATUSES.includes(o.status) ? `<span class="order-status order-status--${o.status}">${escHtml(t('order_status_' + o.status))}</span>` : ''}
                 <p class="order-date">${escHtml(o.date)}</p>
             </header>
             <ul class="order-items">${itemsHtml}</ul>
@@ -2522,13 +2543,16 @@ document.addEventListener('click', e => {
     if (a.closest('#sidebar')) closeSidebar();
     if (a.dataset.blend) openBlend(a.dataset.blend);
     else if (a.dataset.go === 'shelf') goToShelf();
-    else showPage(a.dataset.page);
+    else {
+        if (a.dataset.page === 'account-page') accountTab = a.dataset.tab || 'orders';
+        showPage(a.dataset.page);
+    }
 });
 /* Adresy v odkazech: stejné jako v adresním řádku, včetně ?lang=, když ho
    adresa má. Volá se po startu a po vykreslení částí, které odkazy obsahují. */
 function refreshLinks(root = document) {
     root.querySelectorAll('a[data-page]').forEach(a => {
-        a.setAttribute('href', a.dataset.page === 'home-page' ? homeHref() : queryFor(a.dataset.page));
+        a.setAttribute('href', a.dataset.page === 'home-page' ? homeHref() : queryFor(a.dataset.page, URL_LANG, a.dataset.tab || 'orders'));
     });
     root.querySelectorAll('a[data-blend]').forEach(a => a.setAttribute('href', blendHref(a.dataset.blend)));
     root.querySelectorAll('a[data-go="shelf"]').forEach(a => a.setAttribute('href', homeHref() + '#shelf'));
@@ -2618,6 +2642,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPresets();
     renderSavedBlends();
     renderCart();
+    initAccount();
     // sdílený odkaz (?b=…), jinak místo, kde zákazník byl před přepnutím jazyka
     // pak stránka podle adresy (?stranka=…, ?smes=…)
     if (new URLSearchParams(location.search).get('b')) loadBlendFromUrl();
@@ -3866,7 +3891,7 @@ async function revalidateStoredPromo() {
    jsou teď na webu. Ukládá se ke každé objednávce jako záznam o tom, s čím
    zákazník souhlasil. Při změně podmínek ho přepiš a staré znění si nech
    (je v historii gitu). */
-const TERMS_VERSION = '2026-11-09';
+const TERMS_VERSION = '2026-12-02';
 
 function buildOrderPayload(form) {
     const val = name => (form.elements[name] ? String(form.elements[name].value || '').trim() : '');
@@ -5406,3 +5431,538 @@ Object.assign(TRANSLATIONS.en, {
     hero_from:             'from {price}',
 });
 
+
+/* ─── MŮJ ÚČET ───────────────────────────────── */
+/* Přihlášení bez hesla: e-mail → kód a odkaz od Supabase. V účtu jsou
+   objednávky podle ověřeného e-mailu (my_orders), uložené směsi (na všech
+   zařízeních) a údaje pro pokladnu. Bez přihlášení stránka ukazuje, co je
+   v tomhle prohlížeči, stejně jako dřív Moje objednávky a Uložené směsi. */
+const ORDER_STATUSES = ['new', 'paid', 'shipped', 'done', 'cancelled'];
+const ACCOUNT_TABS = ['orders', 'blends', 'details', 'settings'];
+const accountState = { user: null, orders: null, profile: null, email: '', resendAt: 0 };
+
+function accountReady() { return !!(window.TeaDB && TeaDB.configured && TeaDB.account); }
+function accountUser() { return accountState.user; }
+
+// Návrat z odkazu v e-mailu. Musí se přečíst hned, než adresu přepíše
+// přepínání stránek. Nová šablona posílá ?token_hash=…, výchozí šablona
+// Supabase vrací tokeny v #access_token=….
+const accountReturn = (() => {
+    if (!accountReady()) return null;
+    try {
+        TeaDB.auth.restore();
+        const q = new URLSearchParams(location.search);
+        if (q.get('token_hash')) return { tokenHash: q.get('token_hash'), type: q.get('type') || 'email' };
+        const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+        if (h.get('access_token') || h.get('error_description')) return { hash: TeaDB.auth.consumeUrlHash() };
+    } catch (_) {}
+    return null;
+})();
+
+function persistSavedBlends() {
+    try { localStorage.setItem('teaseyou_saved', JSON.stringify(savedBlends)); } catch (_) {}
+}
+
+/* Objednávky na stránce: z účtu (se stavem) a k nim ty z prohlížeče, které
+   v účtu nejsou (třeba na jiný e-mail). */
+function visibleOrders() {
+    if (!accountState.orders) return orders;
+    const nums = new Set(accountState.orders.map(o => o.num));
+    const time = o => { const d = orderDate(o); return d ? d.getTime() : 0; };
+    return [...accountState.orders, ...orders.filter(o => !nums.has(o.num))].sort((a, b) => time(b) - time(a));
+}
+
+function orderFromServer(o) {
+    const local = orders.find(x => x.num === o.num);
+    const created = new Date(o.created_at);
+    return {
+        num: o.num, created: o.created_at,
+        date: isNaN(created) ? '' : created.toLocaleDateString(LOCALE),
+        items: (Array.isArray(o.items) ? o.items : []).map(i => ({
+            name: i.name, ingredients: Array.isArray(i.ingredients) ? i.ingredients : [],
+            parts: Array.isArray(i.parts) ? i.parts : [], colors: [],
+            weight: i.weight_g, priceBase: Number(i.unit_czk) || 0, qty: Number(i.qty) || 1,
+        })),
+        goods: o.goods_czk, discount: o.discount_czk, promo: o.promo_code, shipping: o.shipping_czk,
+        payment: o.payment_czk, gift: o.gift_czk, total: o.total_czk,
+        ship: o.shipping_method, pay: o.payment_method,
+        packetaPoint: local ? local.packetaPoint : null,
+        server: true, status: o.status,
+    };
+}
+
+function blendFromServer(r) {
+    const created = new Date(r.created_at);
+    return withRecipe({
+        id: isNaN(created) ? Date.now() : created.getTime(), sid: r.id, name: String(r.name || ''),
+        ingredients: Array.isArray(r.ingredients) ? r.ingredients : [], parts: Array.isArray(r.parts) ? r.parts : [],
+        colors: [], savedAt: isNaN(created) ? '' : created.toLocaleDateString(LOCALE),
+    });
+}
+const blendSig = b => [b.name, (b.ingredients || []).join('|'), (b.parts || []).join()].join('#');
+
+/* Směsi z účtu + ty z prohlížeče, které v účtu ještě nejsou (ty se nahrají). */
+async function mergeAccountBlends(rows) {
+    const server = rows.map(blendFromServer);
+    const have = new Set(server.map(blendSig));
+    const upload = savedBlends.filter(b => !b.sid && !have.has(blendSig(b)));
+    for (const b of upload) {
+        try {
+            const [row] = await TeaDB.account.insert('customer_blends',
+                { user_id: accountState.user.id, name: b.name.slice(0, 60), ingredients: b.ingredients, parts: b.parts });
+            if (row) server.push(blendFromServer(row));
+        } catch (_) { server.push(b); }   // zkusí se při dalším přihlášení
+    }
+    const ids = new Set();
+    savedBlends = server.sort((a, b) => b.id - a.id).map(b => {
+        while (ids.has(b.id)) b.id += 1;   // onclick pracuje s číselným id
+        ids.add(b.id);
+        return b;
+    });
+    persistSavedBlends();
+}
+
+async function loadAccount() {
+    const s = TeaDB.auth.session();
+    if (!s) return;
+    let user = s.user && s.user.id && s.user.email ? s.user : null;
+    if (!user) {
+        try { const u = await TeaDB.auth.user(); user = { id: u.id, email: u.email }; }
+        catch (_) { accountSignedOut(true); return; }
+    }
+    accountState.user = user;
+    renderAccountPage();
+    const [ord, blends, prof] = await Promise.allSettled([
+        TeaDB.account.rpc('my_orders'),
+        TeaDB.account.select('customer_blends', { order: 'created_at.desc', limit: 200 }),
+        TeaDB.account.select('customer_profiles', { limit: 1 }),
+    ]);
+    if (!accountState.user) return;   // mezitím se odhlásil
+    accountState.orders = ord.status === 'fulfilled' && Array.isArray(ord.value) ? ord.value.map(orderFromServer) : null;
+    accountState.profile = prof.status === 'fulfilled' && Array.isArray(prof.value) ? prof.value[0] || null : null;
+    if (blends.status === 'fulfilled' && Array.isArray(blends.value)) await mergeAccountBlends(blends.value);
+    renderAccountPage();
+    if (document.getElementById('checkout-page')?.classList.contains('active')) prefillCheckoutFromAccount();
+}
+
+function accountSignedOut(quiet) {
+    const was = !!accountState.user;
+    accountState.user = null;
+    accountState.orders = null;
+    accountState.profile = null;
+    // Směsi z účtu v cizím prohlížeči nenecháváme, zůstanou jen v účtu.
+    savedBlends = savedBlends.filter(b => !b.sid);
+    persistSavedBlends();
+    if (!ACCOUNT_TABS.slice(0, 2).includes(accountTab)) accountTab = 'orders';
+    renderAccountPage();
+    if (was && !quiet) showToast(t('account_signed_out'), '👋');
+}
+
+function accountError(key, el = 'account-error') {
+    const box = document.getElementById(el);
+    if (box) box.textContent = key ? t(key) : '';
+}
+
+function showCodeStep(on) {
+    document.getElementById('account-email-form').hidden = on;
+    document.getElementById('account-code-form').hidden = !on;
+    if (on) {
+        document.getElementById('account-sent').textContent = t('account_sent').replace('{email}', accountState.email);
+        const code = document.getElementById('account-code');
+        code.value = '';
+        code.focus();
+    }
+}
+
+async function sendAccountCode() {
+    const input = document.getElementById('account-email');
+    const email = (accountState.email || input.value).trim().toLowerCase();
+    accountError('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+        accountError('account_err_email'); input.focus(); return;
+    }
+    if (!accountReady()) { accountError('account_err_off'); return; }
+    if (Date.now() < accountState.resendAt) { accountError('account_err_rate'); return; }
+    const redirect = location.origin + location.pathname + '?stranka=ucet';
+    try {
+        await TeaDB.auth.sendCode(email, redirect);
+        accountState.email = email;
+        accountState.resendAt = Date.now() + 60000;
+        showCodeStep(true);
+    } catch (err) {
+        accountError(err && err.status === 429 ? 'account_err_rate' : err && err.status === 422 ? 'account_err_email' : 'account_err_off');
+    }
+}
+
+async function verifyAccountCode() {
+    const input = document.getElementById('account-code');
+    const code = input.value.replace(/\s+/g, '');
+    accountError('');
+    if (!/^\d{6,10}$/.test(code)) { accountError('account_err_code'); input.focus(); return; }
+    try {
+        await TeaDB.auth.verifyCode(accountState.email, code);
+        accountSignedIn();
+    } catch (err) {
+        accountError(err && err.status === 429 ? 'account_err_rate' : 'account_err_code');
+        input.focus();
+    }
+}
+
+function accountSignedIn() {
+    showCodeStep(false);
+    document.getElementById('account-email').value = '';
+    accountState.email = '';
+    showToast(t('account_signed_in'), '🌿');
+    loadAccount().then(() => {
+        const title = document.getElementById('account-me-title');
+        if (title && document.getElementById('account-page').classList.contains('active')) {
+            title.setAttribute('tabindex', '-1');
+            title.focus({ preventScroll: true });
+        }
+    });
+}
+
+function renderAccountPage() {
+    const page = document.getElementById('account-page');
+    if (!page) return;
+    const user = accountState.user;
+    document.getElementById('account-login').hidden = !!user;
+    document.getElementById('account-me').hidden = !user;
+    if (user) document.getElementById('account-me-email').textContent = user.email;
+    const lede = document.getElementById('account-lede');
+    lede.textContent = typo(t(user ? 'account_lede_in' : 'account_lede_out'));
+    const ordersNote = document.getElementById('account-orders-note');
+    ordersNote.textContent = typo(user && accountState.orders
+        ? t('account_orders_all').replace('{email}', user.email) : t('account_orders_local'));
+    document.getElementById('account-blends-note').textContent = typo(t(user ? 'account_blends_synced' : 'account_blends_local'));
+    // záložky Údaje a Účet jen po přihlášení
+    ['details', 'settings'].forEach(tab => { document.getElementById('account-tab-' + tab).hidden = !user; });
+    if (!user && !['orders', 'blends'].includes(accountTab)) accountTab = 'orders';
+    if (!ACCOUNT_TABS.includes(accountTab)) accountTab = 'orders';
+    ACCOUNT_TABS.forEach(tab => {
+        const on = tab === accountTab;
+        const btn = document.getElementById('account-tab-' + tab);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+        document.getElementById('account-panel-' + tab).hidden = !on;
+    });
+    if (user) fillAccountDetails();
+    renderOrders();
+    renderSavedBlends();
+    updateAccountIcon();
+}
+
+function updateAccountIcon() {
+    document.querySelectorAll('.nav-account-icon').forEach(a => {
+        a.classList.toggle('is-signed-in', !!accountState.user);
+        a.setAttribute('aria-label', t(accountState.user ? 'nav_account_in' : 'nav_account'));
+    });
+}
+
+function selectAccountTab(tab, focus) {
+    if (!ACCOUNT_TABS.includes(tab) || document.getElementById('account-tab-' + tab).hidden) return;
+    accountTab = tab;
+    renderAccountPage();
+    syncHistory('account-page', 'replace');
+    if (focus) document.getElementById('account-tab-' + tab).focus();
+}
+
+const PROFILE_FIELDS = ['first_name', 'last_name', 'phone', 'street', 'city', 'zip', 'country'];
+function fillAccountDetails() {
+    const form = document.getElementById('account-details-form');
+    if (!form || form.dataset.filled === (accountState.user && accountState.user.id)) return;
+    const p = accountState.profile || {};
+    PROFILE_FIELDS.forEach(f => { form.elements[f].value = p[f] || ''; });
+    form.dataset.filled = accountState.user.id;
+}
+
+function profileFromForm(get) {
+    const row = {};
+    PROFILE_FIELDS.forEach(f => { row[f] = String(get(f) || '').trim(); });
+    row.first_name = row.first_name.slice(0, 60); row.last_name = row.last_name.slice(0, 60);
+    row.phone = row.phone.slice(0, 30); row.street = row.street.slice(0, 120);
+    row.city = row.city.slice(0, 80); row.zip = row.zip.replace(/\s+/g, ' ').slice(0, 12);
+    row.country = ['CZ', 'SK'].includes(row.country) ? row.country : '';
+    return row;
+}
+
+async function saveAccountProfile(row) {
+    const [saved] = await TeaDB.account.upsert('customer_profiles', Object.assign({ user_id: accountState.user.id }, row), 'user_id');
+    accountState.profile = saved || Object.assign({}, row);
+}
+
+function setAccountStatus(key) {
+    const el = document.getElementById('account-details-status');
+    if (el) el.textContent = key ? t(key) : '';
+}
+
+/* Pokladna: prázdná pole doplní z účtu, nic nepřepisuje. */
+function prefillCheckoutFromAccount() {
+    const row = document.getElementById('checkout-save-account');
+    const user = accountState.user;
+    if (row) row.hidden = !user;
+    const form = document.getElementById('checkout-form');
+    if (!user || !form) return;
+    const put = (name, val) => { const el = form.elements[name]; if (el && !el.value && val) el.value = val; };
+    put('email', user.email);
+    const p = accountState.profile;
+    if (!p) return;
+    put('firstName', p.first_name); put('lastName', p.last_name); put('phone', p.phone);
+    put('street', p.street); put('city', p.city); put('zip', p.zip); put('country', p.country);
+}
+
+function accountAfterOrder(form) {
+    if (!accountState.user) return;
+    accountState.orders = null;   // načtou se znovu i se stavem
+    const box = form && form.elements.saveToAccount;
+    const save = box && box.checked;
+    const map = { first_name: 'firstName', last_name: 'lastName', phone: 'phone', street: 'street', city: 'city', zip: 'zip', country: 'country' };
+    const row = save ? profileFromForm(f => form.elements[map[f]] && form.elements[map[f]].value) : null;
+    if (box) box.checked = false;
+    (async () => {
+        try { if (row) await saveAccountProfile(row); } catch (_) {}
+        try {
+            const list = await TeaDB.account.rpc('my_orders');
+            if (accountState.user && Array.isArray(list)) accountState.orders = list.map(orderFromServer);
+        } catch (_) {}
+    })();
+}
+
+async function accountSaveBlend(blend) {
+    if (!accountState.user) return;
+    try {
+        const [row] = await TeaDB.account.insert('customer_blends',
+            { user_id: accountState.user.id, name: blend.name.slice(0, 60), ingredients: blend.ingredients, parts: blend.parts });
+        if (row) { blend.sid = row.id; persistSavedBlends(); }
+    } catch (_) { /* zůstane v prohlížeči, nahraje se při dalším přihlášení */ }
+}
+
+async function accountDeleteBlend(blend) {
+    if (!accountState.user || !blend.sid) return;
+    try { await TeaDB.account.remove('customer_blends', { id: 'eq.' + blend.sid }); }
+    catch (_) { showToast(t('account_err_generic'), '⚠️'); }
+}
+
+async function deleteAccount() {
+    const btn = document.getElementById('account-delete-yes');
+    accountError('', 'account-delete-error');
+    btn.disabled = true;
+    try {
+        const res = await TeaDB.account.rpc('delete_my_account');
+        const complete = !res || res.complete !== false;
+        // Přihlašovací záznam je pryč, odhlášení na serveru už nemusí projít.
+        await TeaDB.auth.signOut();
+        accountSignedOut(true);
+        document.getElementById('account-delete-confirm').hidden = true;
+        document.getElementById('account-delete').setAttribute('aria-expanded', 'false');
+        showToast(t(complete ? 'account_deleted' : 'account_deleted_pending'), '✓');
+    } catch (_) {
+        accountError('account_err_generic', 'account-delete-error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function initAccount() {
+    const page = document.getElementById('account-page');
+    if (!page) return;
+    document.getElementById('account-email-form').addEventListener('submit', e => { e.preventDefault(); accountState.email = ''; sendAccountCode(); });
+    document.getElementById('account-code-form').addEventListener('submit', e => { e.preventDefault(); verifyAccountCode(); });
+    document.getElementById('account-resend').addEventListener('click', () => sendAccountCode());
+    document.getElementById('account-change').addEventListener('click', () => {
+        accountState.email = ''; accountError(''); showCodeStep(false);
+        document.getElementById('account-email').focus();
+    });
+    document.getElementById('account-logout').addEventListener('click', async () => {
+        await TeaDB.auth.signOut();
+        accountSignedOut();
+        document.getElementById('account-email').focus();
+    });
+    const tabs = page.querySelector('.account-tabs');
+    tabs.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) selectAccountTab(b.dataset.tab); });
+    tabs.addEventListener('keydown', e => {
+        const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        const shown = ACCOUNT_TABS.filter(tab => !document.getElementById('account-tab-' + tab).hidden);
+        let i = shown.indexOf(accountTab);
+        if (keys[e.key]) i = (i + keys[e.key] + shown.length) % shown.length;
+        else if (e.key === 'Home') i = 0;
+        else if (e.key === 'End') i = shown.length - 1;
+        else return;
+        e.preventDefault();
+        selectAccountTab(shown[i], true);
+    });
+    document.getElementById('account-details-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const form = e.target;
+        setAccountStatus('');
+        try {
+            await saveAccountProfile(profileFromForm(f => form.elements[f].value));
+            setAccountStatus('account_details_saved');
+        } catch (_) { setAccountStatus('account_err_generic'); }
+    });
+    document.getElementById('account-details-delete').addEventListener('click', async () => {
+        setAccountStatus('');
+        try {
+            await TeaDB.account.remove('customer_profiles', { user_id: 'eq.' + accountState.user.id });
+            accountState.profile = null;
+            const form = document.getElementById('account-details-form');
+            PROFILE_FIELDS.forEach(f => { form.elements[f].value = ''; });
+            setAccountStatus('account_details_deleted');
+        } catch (_) { setAccountStatus('account_err_generic'); }
+    });
+    const del = document.getElementById('account-delete');
+    del.addEventListener('click', () => {
+        const box = document.getElementById('account-delete-confirm');
+        box.hidden = !box.hidden;
+        del.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+        if (!box.hidden) document.getElementById('account-delete-no').focus();
+    });
+    document.getElementById('account-delete-no').addEventListener('click', () => {
+        document.getElementById('account-delete-confirm').hidden = true;
+        del.setAttribute('aria-expanded', 'false');
+        del.focus();
+    });
+    document.getElementById('account-delete-yes').addEventListener('click', deleteAccount);
+
+    renderAccountPage();
+    if (!accountReady()) return;
+    TeaDB.auth.onChange(s => { if (!s && accountState.user) accountSignedOut(); });
+    if (accountReturn && accountReturn.tokenHash) {
+        try {
+            await TeaDB.auth.verifyHash(accountReturn.tokenHash, accountReturn.type);
+            accountSignedIn();
+            return;
+        } catch (_) {
+            accountError('account_err_link');
+        }
+    } else if (accountReturn && accountReturn.hash && accountReturn.hash.error) {
+        accountError('account_err_link');
+    } else if (accountReturn && accountReturn.hash) {
+        accountSignedIn();
+        return;
+    }
+    if (TeaDB.auth.session()) loadAccount();
+}
+
+Object.assign(TRANSLATIONS.cs, {
+    nav_account:            'Můj účet',
+    nav_account_in:         'Můj účet (přihlášeno)',
+    account_title:          'Můj účet',
+    account_lede_out:       'Přihlas se e-mailem a uvidíš svoje objednávky i uložené směsi na mobilu i počítači.',
+    account_lede_in:        'Objednávky, uložené směsi a údaje pro pokladnu na jednom místě.',
+    account_login_title:    'Přihlášení',
+    account_email_label:    'E-mail',
+    account_send:           'Poslat kód',
+    account_send_hint:      'Pošleme ti kód a odkaz, heslo nepotřebuješ. Když u nás účet ještě nemáš, tímhle ho založíš.',
+    account_sent:           'Poslali jsme e-mail na {email}. Klikni v něm na odkaz, nebo sem opiš kód.',
+    account_code_label:     'Kód z e-mailu',
+    account_verify:         'Přihlásit',
+    account_resend:         'Poslat znovu',
+    account_change_email:   'Jiný e-mail',
+    account_terms:          'Účet je zdarma a kdykoli ho zrušíš. Víc v <a href="?stranka=obchodni-podminky" data-page="terms-page">obchodních podmínkách</a> a <a href="?stranka=ochrana-udaju" data-page="privacy-page">zásadách ochrany údajů</a>.',
+    account_your:           'Tvůj účet',
+    account_logout:         'Odhlásit se',
+    account_tab_orders:     'Objednávky',
+    account_tab_blends:     'Směsi',
+    account_tab_details:    'Údaje',
+    account_tab_settings:   'Účet',
+    account_orders_local:   'Objednávky z tohohle prohlížeče. Po přihlášení uvidíš všechny, které přišly na tvůj e-mail.',
+    account_orders_all:     'Všechny objednávky na {email}.',
+    account_blends_local:   'Směsi uložené v tomhle prohlížeči. Po přihlášení je budeš mít i na dalších zařízeních.',
+    account_blends_synced:  'Směsi z tvého účtu, stejné na mobilu i počítači.',
+    account_details_hint:   'Předvyplníme je v pokladně. Vyplň jen to, co chceš mít po ruce.',
+    lbl_firstname_plain:    'Jméno',
+    lbl_lastname_plain:     'Příjmení',
+    lbl_phone_plain:        'Telefon',
+    lbl_street_plain:       'Ulice a číslo',
+    lbl_city_plain:         'Město',
+    lbl_zip_plain:          'PSČ',
+    lbl_country_plain:      'Země',
+    account_details_save:   'Uložit údaje',
+    account_details_delete: 'Smazat údaje',
+    account_details_saved:  'Údaje jsou uložené.',
+    account_details_deleted:'Údaje jsou smazané.',
+    account_delete_title:   'Zrušit účet',
+    account_delete_text:    'Smažeme uložené směsi, údaje i přihlášení. Objednávky si musíme nechat kvůli dokladům a reklamacím, k účtu už ale vázané nebudou.',
+    account_delete_btn:     'Zrušit účet',
+    account_delete_confirm: 'Opravdu? Vrátit to nejde.',
+    account_delete_yes:     'Ano, zrušit účet',
+    account_delete_no:      'Nechat účet',
+    account_deleted:        'Účet je zrušený.',
+    account_deleted_pending:'Směsi a údaje jsou smazané, přihlášení dosmažeme do pár dnů.',
+    account_signed_in:      'Přihlášeno.',
+    account_signed_out:     'Odhlášeno.',
+    account_err_email:      'Zadej platný e-mail.',
+    account_err_code:       'Kód nesedí nebo už vypršel. Opiš ho znovu, nebo si nech poslat nový.',
+    account_err_rate:       'Nový kód jde poslat až za chvíli. Zkus to za minutu.',
+    account_err_link:       'Odkaz už neplatí. Nech si poslat nový kód.',
+    account_err_off:        'Přihlášení teď nejde. Zkus to později, nebo napiš na hello@teaseyou.cz.',
+    account_err_generic:    'Něco se nepovedlo. Zkus to znovu.',
+    order_status_new:       'Přijatá',
+    order_status_paid:      'Zaplacená',
+    order_status_shipped:   'Odeslaná',
+    order_status_done:      'Vyřízená',
+    order_status_cancelled: 'Zrušená',
+    checkout_save_account:  'Uložit kontakt a adresu do účtu, ať je příště nemusím psát',
+});
+Object.assign(TRANSLATIONS.en, {
+    nav_account:            'My account',
+    nav_account_in:         'My account (signed in)',
+    account_title:          'My account',
+    account_lede_out:       'Sign in with your e-mail to see your orders and saved blends on your phone and computer.',
+    account_lede_in:        'Orders, saved blends and checkout details in one place.',
+    account_login_title:    'Sign in',
+    account_email_label:    'E-mail',
+    account_send:           'Send code',
+    account_send_hint:      'We will send you a code and a link, no password needed. If you do not have an account yet, this creates one.',
+    account_sent:           'We sent an e-mail to {email}. Click the link in it or type the code here.',
+    account_code_label:     'Code from the e-mail',
+    account_verify:         'Sign in',
+    account_resend:         'Send again',
+    account_change_email:   'Different e-mail',
+    account_terms:          'The account is free and you can close it any time. More in the <a href="?stranka=obchodni-podminky" data-page="terms-page">terms</a> and the <a href="?stranka=ochrana-udaju" data-page="privacy-page">privacy policy</a>.',
+    account_your:           'Your account',
+    account_logout:         'Sign out',
+    account_tab_orders:     'Orders',
+    account_tab_blends:     'Blends',
+    account_tab_details:    'Details',
+    account_tab_settings:   'Account',
+    account_orders_local:   'Orders placed from this browser. Sign in to see every order sent to your e-mail.',
+    account_orders_all:     'All orders for {email}.',
+    account_blends_local:   'Blends saved in this browser. Sign in to have them on your other devices too.',
+    account_blends_synced:  'Blends from your account, the same on your phone and computer.',
+    account_details_hint:   'We fill them in at checkout. Fill in only what you want to keep handy.',
+    lbl_firstname_plain:    'First name',
+    lbl_lastname_plain:     'Last name',
+    lbl_phone_plain:        'Phone',
+    lbl_street_plain:       'Street and number',
+    lbl_city_plain:         'City',
+    lbl_zip_plain:          'Postcode',
+    lbl_country_plain:      'Country',
+    account_details_save:   'Save details',
+    account_details_delete: 'Delete details',
+    account_details_saved:  'Details saved.',
+    account_details_deleted:'Details deleted.',
+    account_delete_title:   'Close account',
+    account_delete_text:    'We delete your saved blends, details and sign-in. We have to keep orders for invoices and complaints, but they will no longer be linked to an account.',
+    account_delete_btn:     'Close account',
+    account_delete_confirm: 'Are you sure? This cannot be undone.',
+    account_delete_yes:     'Yes, close my account',
+    account_delete_no:      'Keep account',
+    account_deleted:        'Your account is closed.',
+    account_deleted_pending:'Blends and details are deleted, we will remove the sign-in within a few days.',
+    account_signed_in:      'Signed in.',
+    account_signed_out:     'Signed out.',
+    account_err_email:      'Enter a valid e-mail.',
+    account_err_code:       'The code does not match or has expired. Type it again or ask for a new one.',
+    account_err_rate:       'A new code can be sent in a moment. Try again in a minute.',
+    account_err_link:       'The link has expired. Ask for a new code.',
+    account_err_off:        'Sign-in is not working right now. Try again later or write to hello@teaseyou.cz.',
+    account_err_generic:    'Something went wrong. Please try again.',
+    order_status_new:       'Received',
+    order_status_paid:      'Paid',
+    order_status_shipped:   'Shipped',
+    order_status_done:      'Completed',
+    order_status_cancelled: 'Cancelled',
+    checkout_save_account:  'Save contact and address to my account for next time',
+});

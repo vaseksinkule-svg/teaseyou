@@ -6,6 +6,21 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Můj účet (2. 12. 2026)
+- V hlavičce je ikona účtu. Přihlášení je bez hesla: e-mail, pak kód nebo
+  odkaz z e-mailu.
+- V účtu jsou objednávky na tvůj e-mail se stavem (přijatá, zaplacená,
+  odeslaná), uložené směsi na všech zařízeních a údaje, které se předvyplní
+  v pokladně. Účet jde jedním tlačítkem zrušit.
+- Moje objednávky a Uložené směsi jsou záložky v účtu, staré adresy fungují.
+- Administrace: v Ochraně údajů je vidět účet k e-mailu a jde zrušit.
+- Databáze: tabulky `customer_profiles` a `customer_blends`, funkce
+  `my_orders()`, `delete_my_account()`, `admin_account_info()`,
+  `admin_delete_account()`. Je potřeba znovu spustit `supabase/setup.sql`
+  a nastavit e-maily (postup v `supabase/README.md`).
+- Obchodní podmínky mají článek 10 o účtu (verze `2026-12-02`), zásady
+  řádek Zákaznický účet.
+
 ### Bez mýdel (2. 12. 2026)
 - Mýdla a balzámy jsou z webu pryč: z menu, úvodu, patičky, detailu směsi,
   stránky Suroviny i z mapy webu. Stará adresa `?stranka=mydla` vede na úvod.

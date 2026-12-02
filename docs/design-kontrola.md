@@ -43,6 +43,7 @@ přečti a ověř, jestli ještě odpovídá webu.
 - **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky.
 - **Úvod, pás a kvíz jsou zaoblené karty** odsazené od kraje (8 px, na počítači 12 px). V zeleném úvodu je jemná pára (`img/para.svg`), pod ručně psaným řádkem tah (`img/podtrzeni.svg`, na světlém `podtrzeni-rez.svg`).
 - **Karta směsi**: nahoře barevné pole se sáčkem, dole světlý panel se štítky (chvíle dne, bez kofeinu), názvem, složením, cenou a zelenou šipkou.
+- **Můj účet** (od 2. 12. 2026, inspirace profilem na Prager's): ikona postavy v hlavičce vedle košíku, přihlášeného prozradí zelená tečka. Pod 360 px se ikona do hlavičky nevejde (logo by nebylo na středu), účet je tam jen v menu. Na stránce vlevo karta (přihlášení, nebo zvědavá potvora na kraftu jako avatar) a svislé záložky, na telefonu záložky jako vodorovné pilulky. Záložky jsou opravdové `tablist` se šipkami.
 - **Mýdla a balzámy na webu nejsou** (od 2. 12. 2026). Kód je ve větvi `archiv/mydla`, viz `docs/archiv-mydla.md`.
 - **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte. Drobný rezavý text je vždy `--rust-ink` (#a9531f, v tmavém #f0a77d), ne `--rust`.
 - **Nadpisy sekcí** jsou krátké a sebevědomé, klidně ve dvou větách („Pět surovin. Jeden recept.“).
@@ -69,8 +70,12 @@ přečti a ověř, jestli ještě odpovídá webu.
 - Drobné písmo na dekorativních etiketách sáčků (`aria-hidden`). Je to ilustrace, informaci nenese.
 - Vedlejší texty na kartách mají na telefonu 14 px (složení směsi, štítky).
 - Odkaz „Přeskočit na obsah“ má 1 × 1 px, dokud nedostane zaměření.
+- Pod 360 px není v hlavičce ikona účtu (logo by nebylo na středu), účet je v menu.
+- Drobné texty v přihlášení (nápověda, odkaz na podmínky) mají na telefonu 13 px, stejně jako drobný text v pokladně.
 
 ## Poslední hodnocení
+
+2. 12. 2026, Můj účet: účet odhlášený i přihlášený (všechny záložky), hlavička na 320/360/375/390, úvod, menu, pokladna, světlý i tmavý. axe 0, CLS 0. Známky stejné, komponenty a mobilní ergonomie drží (objednávky jsou na telefonu hned pod kartou účtu).
 
 2. 12. 2026, bez mýdel: úvod, detail, suroviny, menu, patička, en, 320/390/1280, světlý i tmavý. Známky stejné. Úvod končí otázkami, menu má čtyři položky.
 

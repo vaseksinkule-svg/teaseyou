@@ -1462,6 +1462,8 @@ body:not([data-page="product-page"]) .mixer-bar { display: none; }
    Dole je jen tlačítko akce dané stránky (mixér, detail směsi). */
 @media (max-width: 899px) {
     .nav-right .lang-select { display: none; }
+    /* vpravo účet a košík: vlevo stejně široký sloupec, ať je logo uprostřed */
+    .nav-container { grid-template-columns: minmax(90px, 1fr) auto minmax(90px, 1fr); }
     /* pokladna bez rušení: žádná akční lišta */
     body[data-page="checkout-page"] .promo-bar { display: none; }
 }
@@ -1738,6 +1740,93 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 .order-sums div { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); font-size: 15px; }
 .order-sums dt, .order-sums dd { margin: 0; }
 .order-sums .order-total { color: var(--ink); font-weight: 700; }
+.order-status {
+    padding: 3px 10px; border-radius: var(--r-pill);
+    background: var(--leaf-pale); color: var(--forest); font: 600 13px/1.3 var(--sans);
+}
+.order-head .order-num { margin-right: auto; }
+.order-status--cancelled { background: var(--paper-2); color: var(--ink-2); }
+.order-status--new { background: color-mix(in srgb, var(--kraft) 45%, var(--surface)); color: var(--ink); }
+
+/* ─── MŮJ ÚČET ───────────────────────────────── */
+/* Na telefonu: přihlášení (nebo karta účtu), pod ním záložky jako pilulky
+   a obsah. Na počítači vlevo karta a svislé záložky, vpravo obsah. */
+.account-layout { display: grid; gap: 20px; }
+.account-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.account-card {
+    display: grid; gap: 12px; padding: 20px;
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+}
+.account-form { display: grid; gap: 10px; }
+.account-form .field-label { margin-bottom: -4px; }
+.account-sent { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.account-code { font: 600 22px/1 var(--sans); letter-spacing: .3em; }
+.account-code-actions { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.account-error:empty { display: none; }
+.account-terms { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.account-terms a { color: inherit; }
+/* na telefonu jeden řádek: avatar, e-mail, odhlásit. Objednávky jsou hned pod ním. */
+.account-me { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 14px 16px; }
+.account-me .account-avatar { width: 44px; height: 44px; }
+.account-me .box-title { font-size: 16px; }
+.account-me-email { font-size: 14px; }
+.account-me-email { color: var(--ink-2); font-size: 15px; overflow-wrap: anywhere; }
+/* avatar: zvědavá potvora na kraftu */
+.account-avatar {
+    position: relative; width: 56px; height: 56px; overflow: hidden;
+    border-radius: 50%; background: var(--kraft);
+}
+.account-avatar::after {
+    content: ''; position: absolute; left: 7px; right: 7px; top: 9px; bottom: -6px;
+    background: #1f3a22;
+    -webkit-mask: url(img/potvory/zvedava.svg) center bottom / contain no-repeat; mask: url(img/potvory/zvedava.svg) center bottom / contain no-repeat;
+}
+.account-tabs {
+    display: flex; gap: 8px; margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter);
+    overflow-x: auto; scrollbar-width: none;
+}
+.account-tabs::-webkit-scrollbar { display: none; }
+.account-tab {
+    flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    border: 1.5px solid var(--line-2); border-radius: var(--r-pill); background: transparent;
+    color: var(--ink-2); font: 600 15px/1 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.account-tab:hover { border-color: var(--ink); color: var(--ink); }
+.account-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.account-tab[hidden] { display: none; }
+.account-main { min-width: 0; }
+.account-panel:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.account-note { margin-bottom: 18px; color: var(--ink-2); font-size: 16px; line-height: 1.5; max-width: 62ch; }
+@media (min-width: 900px) { .account-note { font-size: 15px; } }
+.account-details { max-width: 560px; }
+.account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 4px; }
+.account-status { margin-top: 10px; color: var(--forest); font: 600 15px var(--sans); }
+.account-status:empty { display: none; }
+#account-panel-settings .box-title { margin-bottom: 8px; }
+.account-confirm { display: grid; gap: 10px; margin-top: 14px; padding: 16px; border-radius: var(--r-md); background: var(--paper-2); max-width: 560px; }
+.btn-danger { background: var(--warn); color: var(--paper); }
+.btn-danger:hover { filter: brightness(1.08); }
+.checkout-save-account { margin-top: 4px; }
+.checkout-save-account[hidden] { display: none; }
+@media (max-width: 899px) {
+    .account-tab { padding: 0 14px; }
+}
+@media (min-width: 900px) {
+    .account-layout { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; }
+    .account-me { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; padding: 20px; }
+    .account-me .account-avatar { width: 56px; height: 56px; }
+    .account-me .box-title { font-size: 18px; }
+    .account-me .btn { grid-column: 1 / -1; justify-self: start; }
+    .account-side { position: sticky; top: calc(var(--nav-h) + 24px); }
+    .account-tabs { flex-direction: column; margin: 0; padding: 0; gap: 6px; overflow: visible; }
+    .account-tab { justify-content: flex-start; border-color: transparent; border-radius: var(--r-md); padding: 0 16px; }
+    .account-tab:hover { border-color: var(--line-2); }
+}
+/* přihlášený: tečka u ikony účtu v hlavičce */
+.nav-account-icon.is-signed-in::after {
+    content: ''; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 2px var(--paper);
+}
 
 /* ─── KOŠÍK ──────────────────────────────────── */
 .cart-layout { display: grid; gap: 28px; margin-top: 20px; }
@@ -2118,8 +2207,14 @@ main:focus, .page h1:focus, .page .step-question:focus { outline: none; }
 .lang-select:hover { border-color: var(--ink); }
 /* nejužší telefony: logo uprostřed se nesmí dotknout ikon */
 @media (max-width: 379px) {
-    .nav-container { grid-template-columns: auto 1fr auto; column-gap: 4px; }
+    .nav-container { grid-template-columns: 90px 1fr 90px; column-gap: 4px; }
     .nav-logo { justify-self: center; font-size: 19px; }
+}
+/* Pod 360 px by se logo mezi menu a dvě ikony nevešlo na střed. Účet je
+   tam jen v menu. */
+@media (max-width: 359px) {
+    .nav-account-icon { display: none; }
+    .nav-container { grid-template-columns: auto 1fr auto; }
 }
 .footer-langs { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
 .footer-lang {

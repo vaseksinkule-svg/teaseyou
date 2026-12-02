@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=32">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,12 +69,12 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=31"></script>
-    <script defer src="i18n-sk.js?v=31"></script>
-    <script defer src="bank.js?v=31"></script>
-    <script defer src="recipe.js?v=31"></script>
-    <script defer src="icons.js?v=31"></script>
-    <script defer src="script.js?v=31"></script>
+    <script defer src="db.js?v=32"></script>
+    <script defer src="i18n-sk.js?v=32"></script>
+    <script defer src="bank.js?v=32"></script>
+    <script defer src="recipe.js?v=32"></script>
+    <script defer src="icons.js?v=32"></script>
+    <script defer src="script.js?v=32"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -129,8 +129,7 @@
         <li><a class="sidebar-link" href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a></li>
         <li><a class="sidebar-link" href="?stranka=kviz" data-page="quiz-page" data-i18n="nav_quiz">Kvíz</a></li>
         <li><a class="sidebar-link" href="?stranka=suroviny" data-page="ingredients-page" data-i18n="nav_ingredients">Suroviny</a></li>
-        <li><a class="sidebar-link" href="?stranka=moje-smesi" data-page="saved-page" data-i18n="nav_blends">Uložené směsi</a></li>
-        <li><a class="sidebar-link" href="?stranka=moje-objednavky" data-page="orders-page" data-i18n="nav_orders">Moje objednávky</a></li>
+        <li><a class="sidebar-link" href="?stranka=ucet" data-page="account-page" data-i18n="nav_account">Můj účet</a></li>
         <li><a class="sidebar-link" href="?stranka=jak-michame" data-page="process-page" data-i18n="nav_process">Jak to děláme</a></li>
         <li><a class="sidebar-link" href="?stranka=o-nas" data-page="about-page" data-i18n="nav_about">O&nbsp;nás</a></li>
     </ul>
@@ -171,6 +170,9 @@
                 <svg class="dm-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
                 <svg class="dm-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             </button>
+            <a class="icon-btn nav-account-icon" href="?stranka=ucet" data-page="account-page" aria-label="Můj účet" data-i18n-aria="nav_account">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.9 3.8-6.2 7.5-6.2s6.7 2.3 7.5 6.2"/></svg>
+            </a>
             <a class="icon-btn nav-cart-icon" href="?stranka=kosik" data-page="cart-page" aria-label="Košík" data-i18n-aria="nav_cart">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 01-2 1.9H8.2a2 2 0 01-2-1.9L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
             </a>
@@ -497,36 +499,114 @@
 </section>
 
 
-<!-- ═══ ULOŽENÉ SMĚSI ═══ -->
-<section id="saved-page" class="page">
-    <div class="page-wrap page-narrow">
+<!-- ═══ MŮJ ÚČET ═══ -->
+<section id="account-page" class="page">
+    <div class="page-wrap">
         <header class="page-head">
-            <h1 class="page-title" data-i18n="saved_title">Uložené směsi</h1>
-            <p class="page-lede" data-i18n="saved_lede">Směsi uložené z&nbsp;mixéru. Objednáš je jedním klepnutím.</p>
+            <h1 class="page-title" data-i18n="account_title">Můj účet</h1>
+            <p class="page-lede" id="account-lede" data-i18n="account_lede_out">Přihlas se e-mailem a&nbsp;uvidíš svoje objednávky i&nbsp;uložené směsi na mobilu i&nbsp;počítači.</p>
         </header>
-        <div id="saved-list" class="saved-list"></div>
-        <div id="saved-empty" class="empty-state">
-            <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
-            <p class="empty-title" data-i18n="saved_empty_title">Zatím žádná uložená směs</p>
-            <p data-i18n="saved_empty">V&nbsp;mixéru si můžeš každou směs uložit na později.</p>
-            <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
-        </div>
-    </div>
-</section>
-
-<!-- ═══ OBJEDNÁVKY ═══ -->
-<section id="orders-page" class="page">
-    <div class="page-wrap page-narrow">
-        <header class="page-head">
-            <h1 class="page-title" data-i18n="orders_title">Moje objednávky</h1>
-            <p class="page-lede" data-i18n="orders_lede">Objednávky odeslané z&nbsp;tohohle prohlížeče.</p>
-        </header>
-        <div id="orders-list" class="orders-list"></div>
-        <div id="orders-empty" class="empty-state">
-            <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
-            <p class="empty-title" data-i18n="orders_empty_title">Zatím žádná objednávka</p>
-            <p data-i18n="orders_empty">Až něco objednáš, najdeš to tady i&nbsp;s&nbsp;údaji k&nbsp;platbě.</p>
-            <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
+        <div class="account-layout">
+            <div class="account-side">
+                <section class="account-card" id="account-login" aria-labelledby="account-login-title">
+                    <h2 class="box-title" id="account-login-title" data-i18n="account_login_title">Přihlášení</h2>
+                    <form id="account-email-form" class="account-form" novalidate>
+                        <label class="field-label" for="account-email" data-i18n="account_email_label">E-mail</label>
+                        <input type="email" id="account-email" class="field" required autocomplete="email" inputmode="email" maxlength="200">
+                        <button type="submit" class="btn btn-primary btn-block" data-i18n="account_send">Poslat kód</button>
+                        <p class="field-hint" data-i18n="account_send_hint">Pošleme ti kód a&nbsp;odkaz, heslo nepotřebuješ. Když u&nbsp;nás účet ještě nemáš, tímhle ho založíš.</p>
+                    </form>
+                    <form id="account-code-form" class="account-form" novalidate hidden>
+                        <p class="account-sent" id="account-sent"></p>
+                        <label class="field-label" for="account-code" data-i18n="account_code_label">Kód z&nbsp;e-mailu</label>
+                        <input type="text" id="account-code" class="field account-code" required autocomplete="one-time-code" inputmode="numeric" maxlength="10" spellcheck="false">
+                        <button type="submit" class="btn btn-primary btn-block" data-i18n="account_verify">Přihlásit</button>
+                        <p class="account-code-actions">
+                            <button type="button" class="btn-link" id="account-resend" data-i18n="account_resend">Poslat znovu</button>
+                            <button type="button" class="btn-link" id="account-change" data-i18n="account_change_email">Jiný e-mail</button>
+                        </p>
+                    </form>
+                    <p class="field-error account-error" id="account-error" role="alert"></p>
+                    <p class="account-terms" data-i18n-html="account_terms">Účet je zdarma a&nbsp;kdykoli ho zrušíš. Víc v&nbsp;<a href="?stranka=obchodni-podminky" data-page="terms-page">obchodních podmínkách</a> a&nbsp;<a href="?stranka=ochrana-udaju" data-page="privacy-page">zásadách ochrany údajů</a>.</p>
+                </section>
+                <section class="account-card account-me" id="account-me" hidden aria-labelledby="account-me-title">
+                    <span class="account-avatar" aria-hidden="true"></span>
+                    <div class="account-me-text">
+                        <h2 class="box-title" id="account-me-title" data-i18n="account_your">Tvůj účet</h2>
+                        <p class="account-me-email" id="account-me-email"></p>
+                    </div>
+                    <button type="button" class="btn btn-quiet btn-small" id="account-logout" data-i18n="account_logout">Odhlásit se</button>
+                </section>
+                <div class="account-tabs" role="tablist" aria-label="Můj účet" data-i18n-aria="account_title">
+                    <button type="button" class="account-tab" role="tab" id="account-tab-orders" aria-controls="account-panel-orders" aria-selected="true" data-tab="orders"><span data-i18n="account_tab_orders">Objednávky</span></button>
+                    <button type="button" class="account-tab" role="tab" id="account-tab-blends" aria-controls="account-panel-blends" aria-selected="false" tabindex="-1" data-tab="blends"><span data-i18n="account_tab_blends">Směsi</span></button>
+                    <button type="button" class="account-tab" role="tab" id="account-tab-details" aria-controls="account-panel-details" aria-selected="false" tabindex="-1" data-tab="details" hidden><span data-i18n="account_tab_details">Údaje</span></button>
+                    <button type="button" class="account-tab" role="tab" id="account-tab-settings" aria-controls="account-panel-settings" aria-selected="false" tabindex="-1" data-tab="settings" hidden><span data-i18n="account_tab_settings">Účet</span></button>
+                </div>
+            </div>
+            <div class="account-main">
+                <section class="account-panel" role="tabpanel" id="account-panel-orders" aria-labelledby="account-tab-orders" tabindex="0">
+                    <p class="account-note" id="account-orders-note" data-i18n="account_orders_local">Objednávky z&nbsp;tohohle prohlížeče. Po přihlášení uvidíš všechny, které přišly na tvůj e-mail.</p>
+                    <div id="orders-list" class="orders-list"></div>
+                    <div id="orders-empty" class="empty-state">
+                        <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
+                        <p class="empty-title" data-i18n="orders_empty_title">Zatím žádná objednávka</p>
+                        <p data-i18n="orders_empty">Až něco objednáš, najdeš to tady i&nbsp;s&nbsp;údaji k&nbsp;platbě.</p>
+                        <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
+                    </div>
+                </section>
+                <section class="account-panel" role="tabpanel" id="account-panel-blends" aria-labelledby="account-tab-blends" tabindex="0" hidden>
+                    <p class="account-note" id="account-blends-note" data-i18n="account_blends_local">Směsi uložené v&nbsp;tomhle prohlížeči. Po přihlášení je budeš mít i&nbsp;na dalších zařízeních.</p>
+                    <div id="saved-list" class="saved-list"></div>
+                    <div id="saved-empty" class="empty-state">
+                        <img class="empty-pouch" src="img/sacky-dno/prazdny-480.webp" width="480" height="648" alt="" loading="lazy" decoding="async">
+                        <p class="empty-title" data-i18n="saved_empty_title">Zatím žádná uložená směs</p>
+                        <p data-i18n="saved_empty">V&nbsp;mixéru si můžeš každou směs uložit na později.</p>
+                        <a class="btn btn-primary" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_first">Namíchat směs</a>
+                    </div>
+                </section>
+                <section class="account-panel" role="tabpanel" id="account-panel-details" aria-labelledby="account-tab-details" tabindex="0" hidden>
+                    <form id="account-details-form" class="account-details" novalidate>
+                        <p class="account-note" data-i18n="account_details_hint">Předvyplníme je v&nbsp;pokladně. Vyplň jen to, co chceš mít po ruce.</p>
+                        <div class="form-row">
+                            <div class="form-group"><label class="field-label" for="a-firstName" data-i18n="lbl_firstname_plain">Jméno</label><input type="text" id="a-firstName" name="first_name" class="field" maxlength="60" autocomplete="given-name"></div>
+                            <div class="form-group"><label class="field-label" for="a-lastName" data-i18n="lbl_lastname_plain">Příjmení</label><input type="text" id="a-lastName" name="last_name" class="field" maxlength="60" autocomplete="family-name"></div>
+                        </div>
+                        <div class="form-group"><label class="field-label" for="a-phone" data-i18n="lbl_phone_plain">Telefon</label><input type="tel" id="a-phone" name="phone" class="field" maxlength="30" autocomplete="tel" placeholder="+420 123 456 789"></div>
+                        <div class="form-group"><label class="field-label" for="a-street" data-i18n="lbl_street_plain">Ulice a&nbsp;číslo</label><input type="text" id="a-street" name="street" class="field" maxlength="120" autocomplete="street-address"></div>
+                        <div class="form-row form-row--zip">
+                            <div class="form-group"><label class="field-label" for="a-city" data-i18n="lbl_city_plain">Město</label><input type="text" id="a-city" name="city" class="field" maxlength="80" autocomplete="address-level2"></div>
+                            <div class="form-group"><label class="field-label" for="a-zip" data-i18n="lbl_zip_plain">PSČ</label><input type="text" id="a-zip" name="zip" class="field" maxlength="6" autocomplete="postal-code" inputmode="numeric"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label" for="a-country" data-i18n="lbl_country_plain">Země</label>
+                            <select id="a-country" name="country" class="field field-select" autocomplete="country">
+                                <option value="" data-i18n="country_select">Vyber zemi</option>
+                                <option value="CZ" data-i18n="country_cz">Česko</option>
+                                <option value="SK" data-i18n="country_sk">Slovensko</option>
+                            </select>
+                        </div>
+                        <div class="account-actions">
+                            <button type="submit" class="btn btn-primary" data-i18n="account_details_save">Uložit údaje</button>
+                            <button type="button" class="btn-link" id="account-details-delete" data-i18n="account_details_delete">Smazat údaje</button>
+                        </div>
+                        <p class="account-status" id="account-details-status" role="status"></p>
+                    </form>
+                </section>
+                <section class="account-panel" role="tabpanel" id="account-panel-settings" aria-labelledby="account-tab-settings" tabindex="0" hidden>
+                    <h2 class="box-title" data-i18n="account_delete_title">Zrušit účet</h2>
+                    <p class="account-note" data-i18n="account_delete_text">Smažeme uložené směsi, údaje i&nbsp;přihlášení. Objednávky si musíme nechat kvůli dokladům a&nbsp;reklamacím, k&nbsp;účtu už ale vázané nebudou.</p>
+                    <button type="button" class="btn btn-quiet" id="account-delete" aria-expanded="false" aria-controls="account-delete-confirm" data-i18n="account_delete_btn">Zrušit účet</button>
+                    <div class="account-confirm" id="account-delete-confirm" hidden>
+                        <p data-i18n="account_delete_confirm">Opravdu? Vrátit to nejde.</p>
+                        <div class="account-actions">
+                            <button type="button" class="btn btn-danger" id="account-delete-yes" data-i18n="account_delete_yes">Ano, zrušit účet</button>
+                            <button type="button" class="btn-link" id="account-delete-no" data-i18n="account_delete_no">Nechat účet</button>
+                        </div>
+                    </div>
+                    <p class="field-error" id="account-delete-error" role="alert"></p>
+                </section>
+            </div>
         </div>
     </div>
 </section>
@@ -651,6 +731,10 @@
                             <option value="SK" data-i18n="country_sk">Slovensko</option>
                         </select>
                     </div>
+                    <label class="check-row checkout-save-account" id="checkout-save-account" hidden>
+                        <input type="checkbox" id="f-save-account" name="saveToAccount">
+                        <span data-i18n="checkout_save_account">Uložit kontakt a&nbsp;adresu do účtu, ať je příště nemusím psát</span>
+                    </label>
                 </fieldset>
                 <fieldset class="form-step">
                     <legend class="form-step-title"><span class="form-step-num">4</span><span data-i18n="pay_title">Platba</span></legend>
@@ -698,7 +782,7 @@
         </ol>
         <div class="success-actions">
             <a class="btn btn-primary btn-lg" href="?stranka=namichat" data-page="product-page" data-i18n="btn_create_another">Namíchat další směs</a>
-            <a class="btn btn-link" href="?stranka=moje-objednavky" data-page="orders-page" data-i18n="nav_orders">Moje objednávky</a>
+            <a class="btn btn-link" href="?stranka=ucet" data-page="account-page" data-tab="orders" data-i18n="nav_orders">Moje objednávky</a>
         </div>
     </div>
 </section>
@@ -813,9 +897,14 @@
             <p>S čímkoli nespokojeným se nejdřív ozvi nám, vyřešíme to. Spor, na kterém se nedohodneme, můžeš řešit mimosoudně u České obchodní inspekce (Štěpánská 567/15, 120 00 Praha 2, <a href="https://coi.gov.cz" rel="noopener" target="_blank">coi.gov.cz</a>, sekce Mimosoudní řešení sporů). Je to zdarma.</p>
             <p>Dozor nad dodržováním pravidel na ochranu spotřebitele má Česká obchodní inspekce, nad potravinami Státní zemědělská a potravinářská inspekce (szpi.gov.cz) a nad živností živnostenský úřad.</p>
 
-            <h2>10. Závěrem</h2>
+            <h2>10. Zákaznický účet</h2>
+            <p>Na stránce <a href="?stranka=ucet" data-page="account-page">Můj účet</a> si můžeš zdarma založit účet. Přihlašuješ se e-mailem: pošleme ti na něj kód a&nbsp;odkaz, heslo nepotřebuješ. Nakupovat jde stejně i&nbsp;bez účtu.</p>
+            <p>V&nbsp;účtu uvidíš objednávky na svůj e-mail, uložené směsi a&nbsp;údaje, které si tam sám uložíš. Hlídej si, ať se k&nbsp;tvému e-mailu nedostane nikdo další, kdo by se pak mohl přihlásit za tebe.</p>
+            <p>Účet můžeš kdykoli zrušit tamtéž. Účet, do kterého se 3 roky nikdo nepřihlásí, zrušíme sami. Zrušit ho můžeme i&nbsp;tehdy, když ho někdo zneužívá nebo porušuje tyto podmínky. Objednávky po zrušení účtu zůstávají po dobu uvedenou v&nbsp;<a href="?stranka=ochrana-udaju" data-page="privacy-page">zásadách ochrany osobních údajů</a>.</p>
+
+            <h2>11. Závěrem</h2>
             <p>Podmínky se řídí českým právem. Platí ve znění, které bylo na webu, když jsi objednávku odeslal. Pozdější změny se tvé objednávky netýkají. Předchozí znění ti na požádání pošleme.</p>
-            <p class="legal-updated">Znění ze dne 9. 11. 2026, platné od <span data-shop="terms_date">[doplnit při spuštění prodeje]</span></p>
+            <p class="legal-updated">Znění ze dne 2. 12. 2026, platné od <span data-shop="terms_date">[doplnit při spuštění prodeje]</span></p>
         </div>
         <a class="btn btn-quiet" href="./" data-page="home-page" data-i18n="back_home">Zpět na úvod</a>
     </div>
@@ -899,7 +988,8 @@
                     <tr><td data-label="Kdy">Ochrana proti zneužití</td><td data-label="Jaké údaje">e-mail a čas objednávky nebo odstoupení</td><td data-label="Proč a podle čeho">Oprávněný zájem: omezujeme počet objednávek a odstoupení z jednoho e-mailu (čl. 6 odst. 1 písm. f) GDPR).</td><td data-label="Jak dlouho">Stejně jako objednávka</td></tr>
                     <tr><td data-label="Kdy">Žádosti o osobní údaje</td><td data-label="Jaké údaje">e-mail, druh žádosti, kdy a jak jsme ji vyřídili</td><td data-label="Proč a podle čeho">Musíme umět doložit, že jsme žádost vyřídili (čl. 5 odst. 2 a čl. 6 odst. 1 písm. c) GDPR).</td><td data-label="Jak dlouho">5 let</td></tr>
                     <tr><td data-label="Kdy">Když nám napíšeš</td><td data-label="Jaké údaje">e-mail a obsah zprávy</td><td data-label="Proč a podle čeho">Oprávněný zájem odpovědět ti (čl. 6 odst. 1 písm. f) GDPR).</td><td data-label="Jak dlouho">Dokud věc neuzavřeme, nejdéle 2 roky</td></tr>
-                    <tr><td data-label="Kdy">Návštěva webu</td><td data-label="Jaké údaje">IP adresa, čas a typ prohlížeče v technických záznamech serverů</td><td data-label="Proč a podle čeho">Oprávněný zájem na bezpečném a funkčním webu (čl. 6 odst. 1 písm. f) GDPR).</td><td data-label="Jak dlouho">Krátce, podle nastavení poskytovatelů (GitHub, Supabase)</td></tr>
+                    <tr><td data-label="Kdy">Zákaznický účet (když si ho založíš)</td><td data-label="Jaké údaje">e-mail, kdy jsi účet založil a kdy ses naposledy přihlásil, uložené směsi a údaje, které si do účtu sám uložíš (jméno, telefon, adresa). Objednávky ti v účtu ukážeme podle e-mailu, nic dalšího k nim neukládáme.</td><td data-label="Proč a podle čeho">Abychom ti účet mohli poskytovat podle obchodních podmínek, článek 10 (čl. 6 odst. 1 písm. b) GDPR). Údaje pro pokladnu jsou dobrovolné, můžeš je kdykoli smazat.</td><td data-label="Jak dlouho">Do zrušení účtu. Účet, do kterého se 3 roky nikdo nepřihlásí, smažeme. Nedokončené přihlášení po 7 dnech.</td></tr>
+                    <tr><td data-label="Kdy">Návštěva webu a přihlášení</td><td data-label="Jaké údaje">IP adresa, čas a typ prohlížeče v technických záznamech serverů</td><td data-label="Proč a podle čeho">Oprávněný zájem na bezpečném a funkčním webu (čl. 6 odst. 1 písm. f) GDPR).</td><td data-label="Jak dlouho">Krátce, podle nastavení poskytovatelů (GitHub, Supabase)</td></tr>
                 </tbody>
             </table></div>
             <p>Newsletter ani reklamní e-maily neposíláme.</p>
@@ -907,9 +997,10 @@
             <h2>3. Kdo další se k údajům dostane</h2>
             <ul>
                 <li><strong>Dopravce, kterého si vybereš</strong> (Zásilkovna s.r.o., Česká pošta, s.p., nebo DPD CZ s.r.o.): jméno, adresa nebo výdejní místo, telefon a e-mail, aby ti mohl zásilku doručit.</li>
-                <li><strong>Supabase, Inc.</strong>: provozuje databázi s objednávkami, odstoupeními a seznamem zájemců a ukládá fotky produktů. Data leží v datovém centru v Irsku, tedy v EU. Je náš zpracovatel, smlouvu o zpracování osobních údajů máme jako součást jejích podmínek.</li>
+                <li><strong>Supabase, Inc.</strong>: provozuje databázi s objednávkami, odstoupeními, seznamem zájemců a zákaznickými účty, stará se o přihlašování a ukládá fotky produktů. Data leží v datovém centru v Irsku, tedy v EU. Je náš zpracovatel, smlouvu o zpracování osobních údajů máme jako součást jejích podmínek.</li>
                 <li><strong>GitHub, Inc.</strong>: hostuje web. Jako každý server si krátce ukládá technické záznamy o návštěvách, například IP adresu. U GitHubu jsou taky noční zálohy databáze, zašifrované heslem, které GitHub nezná. Po 30 dnech se samy mažou.</li>
                 <li><strong>Zásilkovna</strong>: když v pokladně otevřeš výběr výdejního místa, načte se mapa z jejích serverů.</li>
+                <li><strong>Poskytovatel e-mailové služby</strong>, přes kterou posíláme přihlašovací kódy: dostane jen e-mail, na který kód posíláme, a samotnou zprávu.</li>
                 <li>Účetní nebo daňový poradce, pokud ho budeme mít, a úřady, když nám to ukládá zákon.</li>
             </ul>
             <p>Supabase a GitHub jsou americké firmy. I když databáze běží v EU, údaje se mohou dostat i mimo ni, třeba když s ní pracuje jejich podpora, nebo u GitHubu, který web a noční zálohy ukládá i jinde. Děje se to na základě standardních smluvních doložek schválených Evropskou komisí, případně rámce EU a USA pro ochranu osobních údajů. Kopii nebo popis těchto záruk ti na požádání pošleme.</p>
@@ -950,7 +1041,8 @@
                     <tr><td>teaseyou_cart</td><td>Obsah košíku</td><td>Dokud ho nesmažeš</td></tr>
                     <tr><td>teaseyou_promo</td><td>Zadaný slevový kód</td><td>Do dokončení objednávky</td></tr>
                     <tr><td>teaseyou_saved</td><td>Směsi uložené na později</td><td>Dokud je nesmažeš</td></tr>
-                    <tr><td>teaseyou_orders</td><td>Seznam tvých objednávek na stránce Moje objednávky</td><td>Posledních 50 objednávek</td></tr>
+                    <tr><td>teaseyou_account_session</td><td>Přihlášení do tvého účtu (přístupový klíč, ne heslo)</td><td>Do odhlášení nebo zrušení účtu</td></tr>
+                    <tr><td>teaseyou_orders</td><td>Seznam objednávek z&nbsp;tohohle prohlížeče v&nbsp;Můj účet</td><td>Posledních 50 objednávek</td></tr>
                     <tr><td>teaseyou_promo_dismissed</td><td>Že jsi zavřel lištu nahoře</td><td>Dokud ho nesmažeš</td></tr>
                     <tr><td>theme</td><td>Světlý nebo tmavý vzhled</td><td>Dokud ho nesmažeš</td></tr>
                     <tr><td>teaseyou_reviewed</td><td>Které objednávky už jsi ohodnotil, ať se formulář neukazuje znovu</td><td>Dokud ho nesmažeš</td></tr>
@@ -1034,8 +1126,8 @@
                 <li><a href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a></li>
                 <li><a href="?stranka=kviz" data-page="quiz-page" data-i18n="nav_quiz">Kvíz</a></li>
                 <li><a href="?stranka=suroviny" data-page="ingredients-page" data-i18n="nav_ingredients">Suroviny</a></li>
-                <li><a href="?stranka=moje-smesi" data-page="saved-page" data-i18n="nav_blends">Uložené směsi</a></li>
-                <li><a href="?stranka=moje-objednavky" data-page="orders-page" data-i18n="nav_orders">Moje objednávky</a></li>
+                <li><a href="?stranka=ucet" data-page="account-page" data-i18n="nav_account">Můj účet</a></li>
+                <li><a href="?stranka=ucet&amp;karta=smesi" data-page="account-page" data-tab="blends" data-i18n="nav_blends">Uložené směsi</a></li>
             </ul>
         </div>
         <div class="footer-col">
