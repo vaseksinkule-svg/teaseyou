@@ -14,13 +14,24 @@ přečti a ověř, jestli ještě odpovídá webu.
   - kraft `#d9c4a0`.
 
   Stíny jen z tokenů (`--shadow`, `--shadow-bar`).
+- **Značka Wisp & Moss** (od prosince 2026, dřív Tease you):
+  - logo je slovo „Wisp & Moss“ v Unbounded, znak & je Fraunces SemiBold Italic v rezavé `#b4652e` (`--rust`), na zelené a tmavé světlejší `#e9a07a`;
+  - logo se píše vždy přes `<span class="wm">` (v JS `BRAND_HTML`), jinak ve flexu zmizí mezery kolem &;
+  - interní klíče (`teaseyou_*`, `TEASEYOU_CONFIG`), doména a e-mail zůstávají, dokud nebude nová doména.
 - **Písma**:
   - Unbounded 600–700 jen na logo a krátké nadpisy;
-  - Albert Sans 400–700 na text.
+  - Albert Sans 400–700 na text;
+  - Fraunces jen na znak & v logu (podmnožina `fonts/fraunces-amp-600-italic.woff2`).
 
   Jiné řezy na webu nejsou.
+- **Potvory** (styl podle inspirace Kofio): každá hotová směs má svou potvoru z páry a lístků v jedné barvě `#1f3a22`.
+  - Na sáčku se tisknou přes kraft: `mix-blend-mode: multiply`, maska z obrysu renderu, bílá místa jsou „díry“, kterými prosvítá papír.
+  - Perspektivu přední stěny počítá web z etikety (`POUCH_FACE_UV`), malá bílá etiketa hotové směsi má `POUCH_READY_UV`.
+  - Soubory jsou `img/potvory/<slug>.svg` (poměr 4 : 7). Václavovy kresby z Affinity je jen nahradí.
+  - Dekorativní potvory mimo sáček (pruh kvízu, 404, offline) jsou CSS maska s barvou z CSS, oči a pusa jsou skutečné díry. V tmavém režimu jsou kraftové.
+  - Potvory jsou vždy `aria-hidden`, informaci nenesou.
 - **Hierarchie**: na jednom pohledu je jedna hlavní akce. Vedlejší tlačítka jsou obrysová nebo textová, na zelené ploše `btn-cream-line`.
-- **Sáčky** jsou rendery z Blenderu (`tools/rendery/`) a stín je přímo v obrázku. Platí pro ně:
+- **Sáčky** jsou rendery z Blenderu (`tools/rendery/`) a stín je přímo v obrázku. Staré rendery a scény mají na etiketě Tease you, proto teď všude jde prázdný sáček s potvorou a etiketou z webu (`SCENES_CURRENT = false`), dokud nebudou nové rendery. Platí pro ně:
   - v CSS se nenaklánějí, protože stín by se naklonil s nimi;
   - kontejner je neořezává, sáček je vždy vidět celý i se stínem.
 - **Lepivé lišty dole** (mixér, Do košíku na telefonu):
@@ -42,6 +53,7 @@ přečti a ověř, jestli ještě odpovídá webu.
   - sáčky byly „moc vymodelované“ → rendery mají texturu papíru;
   - stíny „neseděly“ → stín je v renderu, žádné CSS elipsy.
 - **28. 11. 2026, „pořád to je nic moc“** → laťka je prémiový e-shop s čajem, ne „funguje to“.
+- **Prosinec 2026, přejmenování na Wisp & Moss:** Tease you má dvojí význam, vyhledávání ukazovalo nevhodné stránky. Václav chce výrazný styl jako Kofio (tmavé potvory přes kraft), ne obyčejné zvíře ani „bezduchý“ jednoduchý maskot.
 
 ## Vědomě přijaté odchylky
 
@@ -50,6 +62,18 @@ přečti a ověř, jestli ještě odpovídá webu.
 - Odkaz „Přeskočit na obsah“ má 1 × 1 px, dokud nedostane zaměření.
 
 ## Poslední hodnocení
+
+2. 12. 2026, přejmenování (#51): úvod, detail, O nás, košík, menu, mýdla, en a sk, šířky 320/390/1280, světlý i tmavý režim. Ostatní oblasti beze změny proti #50.
+
+| Oblast | Po #50 | Po #51 |
+|---|---|---|
+| První dojem | 3 | 4 |
+| Obrázky a rendery | 4 | 4 |
+| Prémiovost celku | 3 | 4 |
+
+Posun dělají potvory: 14 sáčků už není jednotvárných a značka má vlastní tvář. Dole drží hlavně chybějící skutečné fotky a to, že potvory jsou zatím zástupné skici.
+
+### Celý web 29. 11. 2026
 
 29. 11. 2026, celý web: 17 stránek, šířky 320–1920 px, světlý i tmavý režim, cs/en/sk. Známky 1–5, 5 = úroveň nejlepších e-shopů v oboru.
 
@@ -74,4 +98,4 @@ Co drží celek dole:
 
 - Na webu nejsou žádné skutečné fotky (čaj v hrnku, sypaný čaj zblízka, ruce při míchání).
 - Úvod skládá běžné bloky šablony pod sebou.
-- 14 stejných kraftových sáčků na pastelových plochách působí jednotvárně.
+- 14 stejných kraftových sáčků na pastelových plochách působí jednotvárně (od #51 je řeší potvory).

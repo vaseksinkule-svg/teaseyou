@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Potvora, která vykukuje zpoza novin</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<circle cx="92" cy="84" r="28" fill="#1f3a22"/>
+<circle cx="252" cy="84" r="28" fill="#1f3a22"/>
+<circle cx="172" cy="176" r="112" fill="#1f3a22"/>
+<circle cx="136" cy="150" r="20" fill="#ffffff"/>
+<circle cx="206" cy="150" r="20" fill="#ffffff"/>
+<circle cx="138" cy="160" r="9" fill="#1f3a22"/>
+<circle cx="208" cy="160" r="9" fill="#1f3a22"/>
+<circle cx="141" cy="155" r="3" fill="#ffffff"/>
+<circle cx="211" cy="155" r="3" fill="#ffffff"/>
+<path d="M116 120 L154 126 M190 126 L228 120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(-6 175 280)">
+<rect x="22" y="196" width="300" height="172" rx="3" fill="#ffffff" stroke="#1f3a22" stroke-width="6"/>
+<path d="M172 202 L172 362" fill="none" stroke="#1f3a22" stroke-width="2"/>
+<path d="M44 228 L150 228" fill="none" stroke="#1f3a22" stroke-width="10" stroke-linecap="round"/>
+<path d="M44 254 L154 254 M44 272 L150 272 M44 290 L154 290 M44 308 L140 308 M44 326 L150 326" fill="none" stroke="#1f3a22" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="192" y="218" width="108" height="64" fill="#1f3a22"/>
+<path d="M192 300 L300 300 M192 318 L292 318 M192 336 L300 336" fill="none" stroke="#1f3a22" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<circle cx="28" cy="262" r="15" fill="#1f3a22"/>
+<circle cx="316" cy="232" r="15" fill="#1f3a22"/>
+</svg>

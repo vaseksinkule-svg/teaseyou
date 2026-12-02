@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+<title>Zvědavá potvora z páry, nad hlavou se jí kroutí otazník</title>
+<!-- Web ji používá jako masku (barvu dává CSS), takže oči a pusa jsou skutečné díry (evenodd), ne bílá. -->
+<path fill="#1f3a22" fill-rule="evenodd" d="
+  M30 480 C30 330 82 192 200 186 C318 180 370 322 370 480 Z
+  M126 280 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z
+  M216 276 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z
+  M193 345 a12 15 0 1 0 24 0 a12 15 0 1 0 -24 0 Z
+  M84 404 l12 -22 l9 5 l-12 22 Z
+  M110 430 l12 -22 l9 5 l-12 22 Z
+  M300 418 l12 -22 l9 5 l-12 22 Z"/>
+<circle cx="150" cy="268" r="15" fill="#1f3a22"/>
+<circle cx="240" cy="264" r="15" fill="#1f3a22"/>
+<path fill="#1f3a22" d="M200 192 C188 150 204 118 232 106 C238 140 224 172 200 192 Z"/>
+<path fill="#1f3a22" d="M196 192 C176 174 160 162 148 138 C174 138 192 160 196 192 Z"/>
+<path d="M282 104 C280 60 352 52 354 100 C356 132 320 132 320 166" fill="none" stroke="#1f3a22" stroke-width="15" stroke-linecap="round"/>
+<circle cx="320" cy="198" r="10" fill="#1f3a22"/>
+<path d="M60 230 C52 210 64 196 56 178 M344 236 C352 216 340 202 348 184" fill="none" stroke="#1f3a22" stroke-width="6" stroke-linecap="round"/>
+</svg>

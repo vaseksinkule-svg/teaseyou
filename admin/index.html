@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Administrace — Tease you</title>
+    <title>Administrace — Wisp &amp; Moss</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="color-scheme" content="light dark">
@@ -11,14 +11,14 @@
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="admin.css?v=27">
+    <link rel="stylesheet" href="admin.css?v=28">
 </head>
 <body>
 
 <!-- Chybí napojení na Supabase -->
 <main id="screen-setup" class="screen gate" hidden>
     <div class="gate-card">
-        <p class="wordmark">Tease you</p>
+        <p class="wordmark"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></p>
         <h1>Administrace ještě není napojená</h1>
         <p>Do souboru <code>config.js</code> v kořeni webu doplň adresu projektu a publishable klíč ze Supabase (Project Settings → API Keys). Postup krok za krokem je v <code>supabase/README.md</code>.</p>
     </div>
@@ -27,7 +27,7 @@
 <!-- Přihlášení -->
 <main id="screen-login" class="screen gate" hidden>
     <form id="login-form" class="gate-card" novalidate>
-        <p class="wordmark">Tease you</p>
+        <p class="wordmark"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></p>
         <h1>Přihlášení do administrace</h1>
         <label class="field">
             <span>E-mail</span>
@@ -46,7 +46,7 @@
 <!-- Nastavení nového hesla (odkaz z e-mailu) -->
 <main id="screen-password" class="screen gate" hidden>
     <form id="password-form" class="gate-card" novalidate>
-        <p class="wordmark">Tease you</p>
+        <p class="wordmark"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></p>
         <h1>Nastav si nové heslo</h1>
         <label class="field">
             <span>Nové heslo</span>
@@ -61,7 +61,7 @@
 <!-- Účet bez práv admina -->
 <main id="screen-denied" class="screen gate" hidden>
     <div class="gate-card">
-        <p class="wordmark">Tease you</p>
+        <p class="wordmark"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></p>
         <h1>Tenhle účet nemá přístup</h1>
         <p>Přihlášený jako <strong id="denied-email"></strong>. Aby mohl do administrace, musí být v tabulce <code>admins</code> — návod je v <code>supabase/README.md</code>.</p>
         <button type="button" class="btn btn-secondary btn-wide" data-action="logout">Odhlásit se</button>
@@ -71,7 +71,7 @@
 <!-- Administrace -->
 <div id="screen-app" class="screen app" hidden>
     <header class="topbar">
-        <a class="wordmark" href="../" title="Otevřít web">Tease you</a>
+        <a class="wordmark" href="../" title="Otevřít web"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></a>
         <span class="topbar-title">Administrace</span>
         <span class="env-badge" id="env-badge" hidden></span>
         <span class="env-badge" id="sales-badge" hidden></span>
@@ -354,10 +354,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../config.js"></script>
-<script src="../db.js?v=27"></script>
-<script src="../bank.js?v=27"></script>
-<script src="../recipe.js?v=27"></script>
-<script src="../icons.js?v=27"></script>
-<script src="admin.js?v=27"></script>
+<script src="../db.js?v=28"></script>
+<script src="../bank.js?v=28"></script>
+<script src="../recipe.js?v=28"></script>
+<script src="../icons.js?v=28"></script>
+<script src="admin.js?v=28"></script>
 </body>
 </html>

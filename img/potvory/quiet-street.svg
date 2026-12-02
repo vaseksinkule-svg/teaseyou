@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Plachý lipový lístek ve tvaru srdce s křidélkem a kvítky lípy</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M240 116 C 270 66, 306 34, 334 20 C 324 62, 292 104, 252 126 Z" fill="#1f3a22"/>
+<path d="M268 96 L288 124" fill="none" stroke="#1f3a22" stroke-width="2" stroke-linecap="round"/>
+<circle cx="282" cy="128" r="5" fill="#1f3a22"/>
+<circle cx="294" cy="122" r="5" fill="#1f3a22"/>
+<circle cx="289" cy="137" r="5" fill="#1f3a22"/>
+<circle cx="299" cy="133" r="4" fill="#1f3a22"/>
+<path d="M180 334 C 100 274, 40 214, 60 144 C 80 84, 150 84, 180 134 C 210 84, 280 84, 300 144 C 320 214, 260 274, 180 334 Z" fill="#1f3a22"/>
+<path d="M180 332 C 182 360, 196 378, 214 388" fill="none" stroke="#1f3a22" stroke-width="6" stroke-linecap="round"/>
+<path d="M180 262 L180 326 M180 282 L158 268 M180 300 L202 286" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="140" cy="176" rx="12" ry="16" fill="#ffffff"/>
+<ellipse cx="220" cy="176" rx="12" ry="16" fill="#ffffff"/>
+<circle cx="146" cy="182" r="6" fill="#1f3a22"/>
+<circle cx="226" cy="182" r="6" fill="#1f3a22"/>
+<circle cx="120" cy="208" r="6" fill="#ffffff" opacity="0.45"/>
+<circle cx="240" cy="208" r="6" fill="#ffffff" opacity="0.45"/>
+<path d="M172 214 Q180 220 188 214" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

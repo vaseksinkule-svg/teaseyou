@@ -1,4 +1,4 @@
-# Právní kontrola webu Tease you
+# Právní kontrola webu Wisp & Moss (dřív Tease you)
 
 Kontrola podle checklistu „The App Launch Checklist“ (35 bodů, stav k říjnu 2026),
 přepočítaná na český e-shop se sypaným čajem. U každého bodu je, jestli se nás týká,

@@ -1,7 +1,7 @@
-Licence věcí třetích stran použitých na webu Tease you
-======================================================
+Licence věcí třetích stran použitých na webu Wisp & Moss
+========================================================
 
-1) Písma Unbounded a Albert Sans
+1) Písma Unbounded, Albert Sans a Fraunces (z Fraunces jen znak & v logu)
    SIL Open Font License 1.1, celý text je v souboru fonts/OFL.txt.
 
 2) Část ikon (menu, košík, šipky, sociální sítě) vychází z Feather Icons
@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 3) Loga Instagramu, TikToku a Facebooku jsou ochranné známky svých vlastníků.
-   Na webu slouží jen jako odkazy na profily Tease you.
+   Na webu slouží jen jako odkazy na profily Wisp & Moss.
 
 4) Písmo Caveat (jen na etiketách vlastních směsí, tools/rendery/pisma/)
    Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)

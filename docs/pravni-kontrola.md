@@ -6,7 +6,7 @@ přečti a porovnej s kódem. Co nesedí, oprav ve stejném PR.
 Podrobný checklist po bodech je v [`PRAVNI-KONTROLA.md`](../PRAVNI-KONTROLA.md).
 Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje projít advokát.
 
-- **Naposledy zkontrolováno:** 24. 11. 2026 (větev `suroviny-caje`: fotky čajů v kolečkách surovin)
+- **Naposledy zkontrolováno:** 2. 12. 2026 (větev `rebrand-wisp-moss`: přejmenování na Wisp & Moss, potvory na sáčcích)
 
 ## Trh a rozhodné právo
 
@@ -20,7 +20,10 @@ Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje pr
 - Jméno, IČO a adresa zatím nejsou. Vyplní se v administraci (Nastavení →
   Prodávající) po ohlášení živnosti. Dokud chybí, databáze nedovolí spustit
   prodej a web ukazuje „Připravujeme spuštění“.
-- Kontakt: hello@teaseyou.cz. Doména teaseyou.cz, pošta u Zoneru.
+- Značka: **Wisp & Moss** (od 2. 12. 2026, dřív Tease you). Je to jen obchodní
+  označení: prodávající se dál identifikuje jménem, IČO a sídlem.
+- Kontakt: hello@teaseyou.cz. Doména teaseyou.cz, pošta u Zoneru. Novou doménu
+  registruje a přepojuje Václav sám.
 
 ## Osobní údaje a kde leží
 
@@ -75,10 +78,14 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
   prodáváme jen vlastní zboží.
 - **Tvrzení o čajích:** prodáváme podle chuti a chvíle dne, ne podle účinků
   na zdraví (nařízení (ES) č. 1924/2006, čl. 10).
-- **Obrázky produktů:** rendery sáčku s plochým dnem z Blenderu
-  (`img/sacky-dno/`, všech 14 hotových směsí a prázdný sáček pro vlastní
-  směs, na který web kreslí etiketu) a scény sáčku s hromádkami surovin
-  (`img/sceny-dno/`, úvod a detail) jsou ilustrační a detail to u nich píše. Musí odpovídat
+- **Příběh značky:** stará Moss a její potvory jsou pohádka („prý“, „legend
+  has it“), Moss míchá „podle chuti“. Nesmí tvrdit, že směsi léčí, ani že je
+  skutečně míchá bylinkářka: odstavec před ním říká, kdo obchod založil
+  (§ 4 a 5 zákona o ochraně spotřebitele, nařízení (ES) č. 1924/2006).
+- **Obrázky produktů:** prázdný render sáčku s plochým dnem z Blenderu
+  (`img/sacky-dno/prazdny`), na který web tiskne potvoru směsi
+  (`img/potvory/`) a kreslí etiketu. Staré rendery a scény se jménem Tease you
+  se od 2. 12. 2026 nepoužívají. Obrázky jsou ilustrační a detail to u nich píše. Musí odpovídat
   skutečnému sáčku, etiketě a surovinám (§ 5 zákona o ochraně spotřebitele;
   u potravin i obrázky a vzhled podle nařízení (EU) č. 1169/2011, čl. 7
   odst. 1 a 4). Datum, šarže a trvanlivost na renderu jsou ukázkové.
@@ -135,10 +142,18 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
   s potravinami (nařízení (EU) č. 10/2011, čl. 15) a skladbu vrstev kvůli
   EKO-KOM.
 - 23. 11. 2026: na etiketě chybí jméno a adresa provozovatele (nařízení
-  (EU) č. 1169/2011, čl. 9 odst. 1 písm. h)), zatím jen „Tease you ·
+  (EU) č. 1169/2011, čl. 9 odst. 1 písm. h)), zatím jen „Wisp & Moss ·
   teaseyou.cz“. Po vyplnění v administraci (Nastavení → Prodávající) znovu
   spustit `etikety.py` a `blender_dno_rendery.py`. Skutečné etikety bez adresy
   tisknout nejde.
+- 2. 12. 2026: potvory na sáčcích na webu zatím nejsou na skutečných
+  sáčcích. Před spuštěním prodeje musí sáček, který zákazník dostane,
+  vypadat jako na webu (potištěný nebo s nálepkou potvory), jinak obrázky
+  upravit (§ 5 zákona o ochraně spotřebitele, nařízení (EU) č. 1169/2011,
+  čl. 7).
+- 2. 12. 2026: jméno Wisp & Moss zatím nikdo neprověřil v rejstřících
+  ochranných známek (TMview, ÚPV) pro čaj (třída 30). Ověřit před tiskem
+  sáčků a zvážit vlastní přihlášku.
 - Před spuštěním prodeje (viz checklist): živnost, oznámení SZPI, HACCP
   a šarže, údaje prodávajícího, kontrola advokátem, slovenské překlady
   právních stránek, EKO-KOM, u kosmetiky posudek bezpečnosti a CPNP.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Noční záloha Tease you.
+"""Noční záloha Wisp & Moss.
 
 Stáhne celou databázi obchodu (stejný formát jako „Stáhnout zálohu“ v
 administraci), přibalí fotky z úložiště, soubor zabalí a zašifruje heslem.

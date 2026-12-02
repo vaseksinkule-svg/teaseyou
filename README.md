@@ -1,4 +1,6 @@
-# Tease you
+# Wisp & Moss
+
+(dřív Tease you)
 
 Zdrojový kód webu [teaseyou.cz](https://teaseyou.cz) — e-shopu, kde si
 zákazník namíchá vlastní čajovou směs ze 6 základů, 9 příchutí a 9 doplňků,

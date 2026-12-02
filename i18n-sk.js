@@ -163,8 +163,9 @@ self.TEASEYOU_I18N_SK = {
     // O nás
     about_hero_title:       'Čaj je osobný.',
     about_hero_subtitle:    'Každému chutí iný. Preto si u nás každý mieša ten svoj.',
-    about_story_p1:         'Tease you začalo ako maturitná práca. Zakladateľ kvôli nej mesiace obchádzal čajovne a zisťoval, prečo sa k niektorej šálke vraciaš a k inej nie.',
+    about_story_p1:         'Wisp & Moss vzniklo ako maturitná práca. Zakladateľ kvôli nej mesiace obchádzal čajovne a zisťoval, prečo sa k niektorej šálke vraciaš a k inej nie.',
     about_story_p2:         'Vyšlo mu, že to za teba nikto neurčí. Preto tu nie je jedna „najlepšia“ zmes, ale mixér: vyberieš základ, príchuť a doplnok, nastavíš pomer a zmes pomenuješ.',
+    about_story_p3:         'A tie potvory na vreckách? Na kraji lesa vraj žije stará Moss. Mieša zmesi podľa chuti a z pary nad jej kanvicou vyliezajú malé potvory, wispovia. Každá hotová zmes má toho svojho a nájdeš ho na vrecku.',
     about_callout_text:     'Každú zmes miešame až po objednaní. Nie skôr.',
     about_card1_title:      'Miešané na objednávku',
     about_card1_desc:       'Zmes vzniká, až keď si ju objednáš. Nič nečaká namiešané v sklade.',
@@ -174,7 +175,7 @@ self.TEASEYOU_I18N_SK = {
     about_card3_desc:       'Čaje, byliny, ovocie a korenie od overených dodávateľov. Pri každej zmesi nájdeš celé zloženie v percentách, alergény aj trvanlivosť.',
     about_cta:              'Chceš si jednu namiešať?',
     btn_start_creating2:    'Namiešať zmes',
-    page_title:             'Tease you – Namiešaj si vlastný čaj',
+    page_title:             'Wisp & Moss – Namiešaj si vlastný čaj',
     meta_desc:              'Namiešaj si vlastný sypaný čaj až z piatich surovín v pomere, aký chceš. Miešame až po objednaní. Doprava zadarmo nad 500 Kč.',
 
     // Suroviny, ktoré už nepredávame (staré košíky a objednávky)
@@ -245,7 +246,7 @@ self.TEASEYOU_I18N_SK = {
     promo_expired:          'Zľavový kód z minula už neplatí, odobrali sme ho.',
 
     // Úvod
-    hero_title:             'Namiešaj si čaj. Pomenuj ho.',
+    hero_title:             'Namixuj si svoju zmes.',
     hero_lede:              'Vyber až päť surovín a pomer, aký chceš. Zmes namiešame až po objednaní a pošleme ti ju vo vrecku s menom, ktoré jej dáš.',
     hero_quiz_link:         'Nevieš, čo vybrať? Poradí ti kvíz',
     how_result_note:        'Namiešame po objednaní, zvyčajne odošleme do 24 hodín.',
@@ -481,7 +482,7 @@ self.TEASEYOU_I18N_SK = {
     reviews_n_few:          'hodnotenia',
     reviews_n_many:         'hodnotení',
     reviews_stars:          '{n} z 5 hviezdičiek',
-    reviews_reply:          'Odpoveď Tease you:',
+    reviews_reply:          'Odpoveď Wisp & Moss:',
     review_btn:             'Ohodnotiť',
     review_legend:          'Ako ti chutilo?',
     review_star_n:          '{n} z 5',
@@ -506,7 +507,7 @@ self.TEASEYOU_I18N_SK = {
     orders_empty_title:  'Zatiaľ žiadna objednávka',
     saved_empty_title:   'Zatiaľ žiadna uložená zmes',
     toast_promo:         'Kód {code} je použitý.',
-    share_text:          'Pozri môj čaj „{name}“: {ings}. Namiešaný na Tease you.',
+    share_text:          'Pozri môj čaj „{name}“: {ings}. Namiešaný na Wisp & Moss.',
     reorder_some_one:    'V košíku. {n} položka sa už nedá objednať (vypredaná surovina alebo veľkosť).',
     reorder_some_few:    'V košíku. {n} položky sa už nedajú objednať (vypredaná surovina alebo veľkosť).',
     reorder_some_many:   'V košíku. {n} položiek sa už nedá objednať (vypredaná surovina alebo veľkosť).',

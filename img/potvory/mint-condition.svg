@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Hadovitá potvora z páry s lístky na hlavě a zuby jako okraj mátového lístku</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M-60 470 C 60 470, 320 430, 270 300 C 225 185, 60 250, 110 120" fill="none" stroke="#1f3a22" stroke-width="104" stroke-linecap="round"/>
+<ellipse cx="140" cy="104" rx="94" ry="70" transform="rotate(-12 140 104)" fill="#1f3a22"/>
+<path d="M96 52 Q100 6 134 -12 Q136 30 96 52 Z" fill="#1f3a22"/>
+<path d="M146 40 Q164 -2 204 -10 Q194 30 146 40 Z" fill="#1f3a22"/>
+<path d="M196 50 Q226 18 262 22 Q244 54 196 50 Z" fill="#1f3a22"/>
+<circle cx="170" cy="86" r="27" fill="#ffffff"/>
+<circle cx="178" cy="91" r="12" fill="#1f3a22"/>
+<circle cx="182" cy="86" r="3.5" fill="#ffffff"/>
+<path d="M62 134 L76 121 L89 136 L103 121 L116 136 L130 121 L143 136 L157 123 L170 134" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M232 390 L246 372 L260 390 M262 300 L276 284 L290 302 M218 216 L234 204 L246 222" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

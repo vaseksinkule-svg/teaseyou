@@ -134,7 +134,7 @@ def etiketa(web: dict, b: dict, druh: str, den: dt.date, poradi: int, cislo: str
         'poznamky': poznamky,
         'vyrobil_popis': web['makerLabel'] + ':',
         # Dokud nejsou v administraci jméno a adresa, je tu jen značka a web.
-        'vyrobil': web['maker'] or f"Tease you · {web['web']}",
+        'vyrobil': web['maker'] or f"Wisp & Moss · {web['web']}",
         'cislo': f'Směs č. {cislo}' if cislo else '',
     }
 
