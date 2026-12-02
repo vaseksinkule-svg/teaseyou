@@ -112,8 +112,11 @@ jsi změnil v administraci, nepřepíše.
 Mýdla a balzámy (listopad 2026) přidaly tabulky `craft_products`
 (produkty) a `craft_waitlist` (e-maily lidí, kteří chtějí vědět, až bude
 produkt k mání). Do seznamu zájemců web zapisuje jen přes funkci
-`join_craft_waitlist()`; číst a mazat ho smí jen admin. Dokud tabulky
-v databázi nejsou, web ukazuje vestavěné ukázky a zbytek jede normálně.
+`join_craft_waitlist()`; číst a mazat ho smí jen admin.
+
+Od 2. 12. 2026 web mýdla neukazuje a tabulky nepoužívá (viz
+`docs/archiv-mydla.md`). V databázi i v administraci zůstávají, nic
+nemaž ani nespouštěj znovu kvůli tomu.
 
 Než se mýdla nebo balzámy začnou prodávat: kosmetika v EU potřebuje
 bezpečnostní posouzení od odborníka, registraci v portálu CPNP

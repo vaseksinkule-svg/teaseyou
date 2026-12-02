@@ -24,7 +24,7 @@
         celý text v THIRD-PARTY-LICENSES.txt)
     Loga Instagramu, TikToku a Facebooku jsou ochranné známky
         jejich vlastníků, slouží jen jako odkazy na naše profily
-    Ilustrace sáčku, mýdel a balzámů: vlastní SVG, žádné fotobanky
+    Ilustrace sáčku a potvor: vlastní SVG, žádné fotobanky
     Zásilkovna (Packeta): mapa výdejních míst, načte se až po kliknutí
     Supabase: databáze objednávek a fotek
     GitHub Pages: hosting webu

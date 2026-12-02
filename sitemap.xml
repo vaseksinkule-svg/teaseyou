@@ -99,30 +99,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teaseyou.cz/?stranka=suroviny"/>
   </url>
   <url>
-    <loc>https://teaseyou.cz/?stranka=mydla&amp;lang=cs</loc>
-    <lastmod>2026-11-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://teaseyou.cz/?stranka=mydla&amp;lang=cs"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://teaseyou.cz/?stranka=mydla&amp;lang=sk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://teaseyou.cz/?stranka=mydla&amp;lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://teaseyou.cz/?stranka=mydla"/>
-  </url>
-  <url>
-    <loc>https://teaseyou.cz/?stranka=mydla&amp;lang=sk</loc>
-    <lastmod>2026-11-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://teaseyou.cz/?stranka=mydla&amp;lang=cs"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://teaseyou.cz/?stranka=mydla&amp;lang=sk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://teaseyou.cz/?stranka=mydla&amp;lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://teaseyou.cz/?stranka=mydla"/>
-  </url>
-  <url>
-    <loc>https://teaseyou.cz/?stranka=mydla&amp;lang=en</loc>
-    <lastmod>2026-11-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://teaseyou.cz/?stranka=mydla&amp;lang=cs"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://teaseyou.cz/?stranka=mydla&amp;lang=sk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://teaseyou.cz/?stranka=mydla&amp;lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://teaseyou.cz/?stranka=mydla"/>
-  </url>
-  <url>
     <loc>https://teaseyou.cz/?stranka=o-nas&amp;lang=cs</loc>
     <lastmod>2026-11-09</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://teaseyou.cz/?stranka=o-nas&amp;lang=cs"/>
