@@ -97,6 +97,14 @@
 }
 
 /* ─── TOKENY ─────────────────────────────────── */
+/* Pravidla barev (design-kontrola.md, 2. 12. 2026):
+   - plochy: papír, papír-2, bílá karta, jeden světlý kraft (karty a
+     obrázky), plný kraft (pás a kvíz), zelená scéna a černá patička;
+   - zelená je pro akce a důraz, světle zelená pro vybraný a hotový stav,
+     rezavá pro chyby (--warn);
+   - rez značky (--rust) je jen v ampersandu loga;
+   - text má tři odstíny: --ink, --ink-2, --muted;
+   - jinde v CSS žádné barvy natvrdo, jen tyhle proměnné. */
 :root {
     --paper:      #f7f5ef;
     --paper-2:    #ece9e0;
@@ -110,14 +118,27 @@
     --forest-2:   #2e4d30;
     --leaf:       #87ab68;
     --leaf-pale:  #e5eddb;
-    --kraft:      #d9c4a0;
-    --kraft-ink:  #4f3d27;
-    --glass:      rgba(255, 255, 255, .5);
+    --kraft:      #d9c4a0;  /* barva sáčku */
+    --kraft-bg:   #d9c4a0;  /* velké kraftové plochy: pás pod úvodem, kvíz */
+    --kraft-pale: #ede4d4;  /* jeden světlý kraft pro karty a obrázky */
+    --creature:   #1f3a22;  /* potvora nakreslená přímo na ploše webu */
     --on-forest:  #f5f1e9;
     --warn:       #9a4a1c;
     --warn-pale:  #fbefe6;
-    --rust:       #b4652e;  /* ampersand v logu */
-    --rust-ink:   #a9531f;  /* rez na drobný text (kontrast 4,5 : 1 na papíře) */
+    --rust:       #b4652e;  /* jen ampersand v logu */
+    --rust-light: #e9a07a;  /* ampersand na tmavé a zelené ploše */
+    --night:      #1a1a18;  /* horní lišta a patička */
+    --on-night:   #f0ede8;
+    --scrim:      rgba(20, 20, 18, .42);
+
+    /* Etiketa a tisk na sáčku jsou předmět, ne web: v tmavém režimu
+       zůstávají stejné. */
+    --label-paper: #fbf8f1;
+    --label-ink:   #1a1a18;
+    --label-ink-2: #45443e;
+    --label-muted: #6c695f;
+    --label-forest: #3a5f3c;
+    --print:       #1f3a22;
 
     --head:    'Unbounded', 'Arial Black', system-ui, sans-serif;
     --sans:    'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -126,6 +147,7 @@
 
     --stage:      #3a5f3c;  /* zelené pozadí, na kterém stojí sáček */
     --on-stage:   #f5f1e9;
+    --on-stage-2: color-mix(in srgb, var(--on-stage) 85%, var(--stage));
 
     --r-sm: 6px;
     --r-md: 8px;
@@ -154,7 +176,9 @@
     :root { --gutter: 32px; --nav-h: 72px; }
 }
 
-body.dark {
+/* Tmavý režim. Patička je tmavá i ve světlém režimu, proto dostane
+   stejné barvy (šedé textu, čáry, světlejší rez). */
+body.dark, .site-footer {
     --paper:      #151513;
     --paper-2:    #1d1d1a;
     --surface:    #1f1f1c;
@@ -168,18 +192,21 @@ body.dark {
     --leaf:       #87ab68;
     --leaf-pale:  #1f2b1d;
     --kraft:      #bba37c;
-    --kraft-ink:  #2a2015;
-    --glass:      rgba(255, 255, 255, .06);
+    --kraft-bg:   #383024;
+    --kraft-pale: #29261f;
+    --creature:   #bba37c;
     --on-forest:  #10170f;
     --warn:       #f0b48f;
     --warn-pale:  #33231a;
-    --rust-ink:   #f0a77d;
+    --rust:       var(--rust-light);
     --stage:      #22382a;
     --on-stage:   #eef3ea;
+    --on-stage-2: color-mix(in srgb, var(--on-stage) 85%, var(--stage));
     --shadow: 0 18px 40px rgba(0, 0, 0, .45);
     --shadow-bar: 0 -6px 18px rgba(0, 0, 0, .35);
     color-scheme: dark;
 }
+body.dark { --night: #0d0d0c; }
 
 /* ─── ZÁKLAD ─────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -263,13 +290,16 @@ a { color: var(--forest); }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
 .btn-text { background: transparent; color: var(--ink-2); padding-inline: 8px; min-height: 40px; }
 .btn-text:hover { color: var(--ink); }
-.btn-cream { background: #f5f1e9; color: #1a1a18; }
-.btn-cream:hover { background: #fff; }
+/* Hlavní akce je vždy zelená. Na zelené ploše (úvod, výzva na konci
+   stránek) je naopak světlá se zeleným písmem. */
+.hero .btn-primary, .page-cta .btn-primary { background: var(--on-stage); color: var(--stage); }
+.hero .btn-primary:hover, .page-cta .btn-primary:hover { background: var(--surface); }
+body.dark .hero .btn-primary:hover, body.dark .page-cta .btn-primary:hover { background: var(--ink); }
 /* vedlejší tlačítko na zelené ploše: jen obrys, ať hlavní akce zůstane jedna */
-.btn-cream-line { background: transparent; color: #f5f1e9; border-color: rgba(245, 241, 233, .6); }
-.btn-cream-line:hover { border-color: #f5f1e9; background: rgba(255, 255, 255, .08); }
+.btn-cream-line { background: transparent; color: var(--on-stage); border-color: color-mix(in srgb, var(--on-stage) 60%, transparent); }
+.btn-cream-line:hover { border-color: var(--on-stage); background: color-mix(in srgb, var(--on-stage) 8%, transparent); }
 .btn-on-dark { background: transparent; color: inherit; padding-inline: 10px; }
-.btn-on-dark:hover { background: rgba(255,255,255,.1); }
+.btn-on-dark:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .btn-link {
     background: none; border: 0; padding: 4px 0; min-height: 40px;
     color: var(--ink); font-weight: 500;
@@ -307,26 +337,20 @@ a { color: var(--forest); }
 .chip:hover { border-color: var(--ink); }
 .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip-count { color: var(--muted); font-weight: 500; }
-/* tečka v barvě pruhu na etiketě (chvíle dne) */
-.chip[style*="--band"]::before {
-    content: ''; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--band); flex-shrink: 0;
-}
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips[hidden] { display: none; }
 
 /* ─── PROMO LIŠTA ────────────────────────────── */
 .promo-bar {
     position: relative;
-    background: #1a1a18;
-    color: #f5f1e9;
+    background: var(--night);
+    color: var(--on-night);
     font-size: 12.5px;
     line-height: 1.4;
     text-align: center;
     padding: 7px 40px;
 }
 @media (min-width: 900px) { .promo-bar { font-size: 13px; padding: 8px 48px; } }
-body.dark .promo-bar { background: #26402a; color: #e8f0e4; }
 /* Na telefonu jen první věta (jeden řádek), celý text zůstane čtečce. */
 .promo-short { display: none; }
 @media (max-width: 699px) {
@@ -340,8 +364,8 @@ body.dark .promo-bar { background: #26402a; color: #e8f0e4; }
 
 /* Před spuštěním prodeje (zapíná se v administraci). Nejde zavřít. */
 .launch-bar {
-    background: var(--kraft);
-    color: var(--kraft-ink);
+    background: var(--kraft-bg);
+    color: var(--ink);
     font-size: 12.5px;
     font-weight: 600;
     line-height: 1.4;
@@ -350,7 +374,6 @@ body.dark .promo-bar { background: #26402a; color: #e8f0e4; }
 }
 .launch-bar[hidden] { display: none; }
 @media (min-width: 900px) { .launch-bar { font-size: 13px; padding: 8px 48px; } }
-body.dark .launch-bar { background: #4f3d27; color: #f5ead6; }
 .sales-closed-note {
     margin: 4px 0 10px;
     padding: 10px 12px;
@@ -361,13 +384,12 @@ body.dark .launch-bar { background: #4f3d27; color: #f5ead6; }
     line-height: 1.45;
 }
 .sales-closed-note[hidden] { display: none; }
-body.dark .sales-closed-note { background: #33231a; color: #f0b48f; }
 .promo-close {
     position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
     width: 32px; height: 32px; display: grid; place-items: center;
     border: 0; background: transparent; color: inherit; opacity: .8; cursor: pointer; border-radius: 50%;
 }
-.promo-close:hover { opacity: 1; background: rgba(255,255,255,.12); }
+.promo-close:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
 
 /* ─── HLAVIČKA ───────────────────────────────── */
 .main-nav {
@@ -397,7 +419,7 @@ body.dark .sales-closed-note { background: #33231a; color: #f0b48f; }
 .nav-links a::before, .sidebar-link::before {
     counter-increment: nav;
     content: counter(nav, decimal-leading-zero) / "";
-    color: var(--rust-ink); letter-spacing: .04em;
+    color: var(--muted); letter-spacing: .04em;
 }
 .nav-links a::before { margin-right: 5px; font: 600 10px/1 var(--sans); vertical-align: 5px; }
 .sidebar-link::before { display: inline-block; min-width: 28px; font: 600 12px/1 var(--sans); vertical-align: 4px; }
@@ -436,7 +458,7 @@ body.dark svg.dm-dark { display: block; }
 /* ─── POSTRANNÍ MENU ─────────────────────────── */
 .sidebar-overlay {
     position: fixed; inset: 0; z-index: 90;
-    background: rgba(20, 20, 18, .4);
+    background: var(--scrim);
     opacity: 0; pointer-events: none; transition: opacity .25s;
 }
 .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
@@ -579,8 +601,8 @@ body.dark svg.dm-dark { display: block; }
     display: flex; flex-direction: column; align-items: center;
     gap: calc(var(--w) * .024);
     padding: calc(var(--w) * .06) calc(var(--w) * .05) calc(var(--w) * .044);
-    background: #fbf8f1;
-    color: #1a1a18;
+    background: var(--label-paper);
+    color: var(--label-ink);
     border-radius: calc(var(--w) * .018);
     /* nalepená papírová etiketa: tenký stín dole, světlá hrana nahoře */
     box-shadow: 0 calc(var(--w) * .006) calc(var(--w) * .014) rgba(58, 38, 12, .3), inset 0 0 0 1px rgba(0,0,0,.045), inset 0 1px 0 rgba(255,255,255,.7);
@@ -612,7 +634,7 @@ body.dark svg.dm-dark { display: block; }
 /* delší jméno: menší písmo (nejdelší se vejde na tři řádky), výška zůstává */
 .pouch-label.is-long-name .pouch-name { font-size: calc(var(--w) * .068); }
 .pouch-label.is-xl-name .pouch-name { font-size: calc(var(--w) * .054); }
-.pouch-name.is-empty { color: #75716a; }   /* zástupný text, ale čitelný (4,6 : 1) */
+.pouch-name.is-empty { color: var(--label-muted); }   /* zástupný text, ale čitelný */
 .pouch-ings {
     display: grid; gap: calc(var(--w) * .016);
     width: 100%;
@@ -626,11 +648,11 @@ body.dark svg.dm-dark { display: block; }
 .pouch-ing { flex: 1; min-width: 0; line-height: 1.1; overflow-wrap: break-word; }
 .pouch-ing.is-long-ing { font-size: .88em; }
 .pouch-ing.is-xl-ing { font-size: .8em; }
-.pouch-ings b { flex-shrink: 0; font-weight: 600; color: #6c695f; font-variant-numeric: tabular-nums; }
+.pouch-ings b { flex-shrink: 0; font-weight: 600; color: var(--label-muted); font-variant-numeric: tabular-nums; }
 /* 5 surovin: řádky trochu nižší, ať se vejdou nad gramáž */
 .pouch-ings.is-long { gap: calc(var(--w) * .01); font-size: calc(var(--w) * .045); }
 .pouch-ings.is-long li { min-height: calc(var(--w) * .056); }
-.pouch-ings li.is-empty { color: #75716a; font-weight: 400; }
+.pouch-ings li.is-empty { color: var(--label-muted); font-weight: 400; }
 .pouch-ings i, .pouch-dots i, .how-dots i, .bar-dots i, .checkout-dots i, .quiz-runnerup-dots i {
     display: block; flex-shrink: 0; border-radius: 50%;
     background: var(--c, transparent);
@@ -641,8 +663,8 @@ body.dark svg.dm-dark { display: block; }
 .pouch-ings .pouch-ico svg { width: 74%; height: 74%; stroke-width: 2; }
 .pouch-ings.is-long .pouch-ico { width: calc(var(--w) * .056); height: calc(var(--w) * .056); }
 body.dark .pouch-label .ing-ico {
-    background-color: color-mix(in srgb, var(--c) 30%, #fffdf8);
-    color: color-mix(in oklab, var(--c) 52%, #231f1a);
+    background-color: color-mix(in srgb, var(--c) 30%, var(--label-paper));
+    color: color-mix(in oklab, var(--c) 52%, var(--label-ink));
 }
 .pouch-ings li.is-empty i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
 .pouch-dots { display: none; gap: calc(var(--w) * .03); }
@@ -650,7 +672,7 @@ body.dark .pouch-label .ing-ico {
 .pouch-weight {
     margin-top: auto;
     font: 600 calc(var(--w) * .046)/1 var(--sans);
-    color: #6c695f;
+    color: var(--label-muted);
 }
 
 /* malé sáčky na polici a v návodu: jen jméno a tečky */
@@ -696,14 +718,14 @@ body.dark .pouch-label .ing-ico {
     text-align: left;
 }
 .pouch-face.is-warped, .pouch-label--ready.is-warped { visibility: visible; }
-.pouch-label--ready .pouch-brand { font-size: calc(var(--w) * .032); letter-spacing: -.01em; color: #3a5f3c; }
+.pouch-label--ready .pouch-brand { font-size: calc(var(--w) * .032); letter-spacing: -.01em; color: var(--label-forest); }
 .pouch-label--ready .pouch-name {
     display: block; height: auto; padding: 0; border: 0;
     font: 700 calc(var(--w) * .07)/1.02 var(--head); letter-spacing: -.03em;
     text-align: left; text-wrap: balance;
 }
-.pouch-sub { font: 500 calc(var(--w) * .033)/1.3 var(--sans); color: #4a4a45; }
-.pouch-label--ready .pouch-weight { font-size: calc(var(--w) * .036); color: #1a1a18; }
+.pouch-sub { font: 500 calc(var(--w) * .033)/1.3 var(--sans); color: var(--label-ink-2); }
+.pouch-label--ready .pouch-weight { font-size: calc(var(--w) * .036); color: var(--label-ink); }
 .pouch-strip { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--w) * .03); background: var(--band); }
 /* malé sáčky: na etiketě jen jméno, nejmenší bez textu */
 .pouch--sm .pouch-label--ready .pouch-sub, .pouch--sm .pouch-label--ready .pouch-brand, .pouch--sm .pouch-label--ready .pouch-weight { display: none; }
@@ -734,27 +756,36 @@ body.dark .pouch-label .ing-ico {
     background: url(img/para.svg) center / cover no-repeat, var(--stage);
     color: var(--on-stage);
 }
-/* Ručně psaný řádek pod nadpisem s tahem pod ním */
+/* na zelené ploše světlejší rez v logu a světlý rámeček zaměření */
+.hero-band, .page-cta { --rust: var(--rust-light); }
+.hero-band :focus-visible, .page-cta :focus-visible { outline-color: var(--on-stage); }
+/* Ručně psaný řádek pod nadpisem s tahem pod ním. Tah je v barvě kraftu
+   (obrázek slouží jen jako tvar), rez je jen v logu. */
 .hero-hand {
+    position: relative;
     display: inline-block; margin: -2px 0 14px; padding-bottom: 10px;
-    font: 700 30px/1.05 'Hand', 'Segoe Print', cursive; color: #f5f1e9;
-    background: url(img/podtrzeni.svg) left bottom / 100% 12px no-repeat;
+    font: 700 30px/1.05 'Hand', 'Segoe Print', cursive; color: var(--on-stage);
     transform: rotate(-2deg); transform-origin: left center;
+}
+.hero-hand::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    background: var(--kraft);
+    -webkit-mask: url(img/podtrzeni.svg) center / 100% 100% no-repeat; mask: url(img/podtrzeni.svg) center / 100% 100% no-repeat;
 }
 .kicker {
     justify-self: start; margin-bottom: -8px;
-    font: 700 25px/1.05 'Hand', 'Segoe Print', cursive; color: var(--rust-ink);
+    font: 700 25px/1.05 'Hand', 'Segoe Print', cursive; color: var(--forest);
     transform: rotate(-2deg); transform-origin: left center;
 }
-.hand-u { padding-bottom: 3px; background: url(img/podtrzeni-rez.svg) left bottom / 100% 9px no-repeat; }
-body.dark .hand-u { background-image: url(img/podtrzeni.svg); }
+/* zdůrazněná slova v textu: obyčejné zelené podtržení */
+.hand-u { text-decoration: underline; text-decoration-color: var(--forest); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding-top: 36px;
     padding-bottom: 40px;
 }
-.hero-title { font-size: clamp(34px, 9.4vw, 68px); color: #f5f1e9; }
+.hero-title { font-size: clamp(34px, 9.4vw, 68px); color: var(--on-stage); }
 /* na telefonu je tlačítko výš než sáček, ať je vidět bez posouvání */
 .hero-copy { order: 1; }
 .hero-stage {
@@ -775,18 +806,16 @@ body.dark .hand-u { background-image: url(img/podtrzeni.svg); }
     display: grid; justify-items: center; gap: 8px;
     text-align: center;
 }
-.hero-blend-name { font: 700 19px/1.2 var(--head); letter-spacing: -.02em; color: #f5f1e9; }
+.hero-blend-name { font: 700 19px/1.2 var(--head); letter-spacing: -.02em; color: var(--on-stage); }
 .hero-blend-name:empty { visibility: hidden; min-height: 1.2em; }
 .hero-blend-mix { font: 500 15px/1.4 var(--sans); min-height: 2.8em; max-width: 40ch; text-wrap: balance; }
 .hero-blend-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; align-items: center; }
 .hero-copy { margin-top: 16px; }
-.hero-lede { color: rgba(245, 241, 233, .86); font-size: 17px; line-height: 1.5; max-width: 44ch; }
+.hero-lede { color: var(--on-stage-2); font-size: 17px; line-height: 1.5; max-width: 44ch; }
 .hero-actions { display: grid; gap: 4px; margin-top: 20px; }
 .hero-actions .btn-link { justify-self: center; }
-.hero-note { margin-top: 10px; color: rgba(245, 241, 233, .82); font-size: 14px; }
-.hero .btn-primary { background: #f5f1e9; color: #1a1a18; }
-.hero .btn-primary:hover { background: #fff; }
-.hero .btn-link { color: #f5f1e9; }
+.hero-note { margin-top: 10px; color: var(--on-stage-2); font-size: 14px; }
+.hero .btn-link { color: var(--on-stage); }
 .hero-note:empty { display: none; }
 
 @media (min-width: 560px) {
@@ -875,17 +904,15 @@ body.dark .hand-u { background-image: url(img/podtrzeni.svg); }
 .usp-band {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
     margin: 8px 8px 0; padding: 13px var(--gutter); list-style: none; border-radius: 14px;
-    background: var(--kraft); color: #1a1a18;
+    background: var(--kraft-bg); color: var(--ink);
     font: 600 14px/1.35 var(--sans); text-align: center;
 }
 .usp-band li { display: inline-flex; align-items: center; gap: 9px; }
 .usp-band li::before {
-    content: ""; flex: none; width: 10px; height: 10px; background: #8e3f15;
+    content: ""; flex: none; width: 10px; height: 10px; background: var(--forest);
     -webkit-mask: var(--sparkle) center / contain no-repeat; mask: var(--sparkle) center / contain no-repeat;
 }
 :root { --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.4 3.2 6.8 4.6 10 5 6.8 5.4 5.4 6.8 5 10 4.6 6.8 3.2 5.4 0 5 3.2 4.6 4.6 3.2 5 0Z'/%3E%3C/svg%3E"); }
-body.dark .usp-band { background: #3b3023; color: #f0e8dc; }
-body.dark .usp-band li::before { background: #f0a77d; }
 
 /* Odkud začneš: tři stejné karty, celá karta je odkaz */
 .ways { max-width: var(--wrap); margin: 0 auto; padding: 56px var(--gutter) 40px; }
@@ -894,13 +921,8 @@ body.dark .usp-band li::before { background: #f0a77d; }
     position: relative; overflow: hidden;
     display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr;
     column-gap: 14px; padding: 16px 16px 16px 0; align-items: start;
-    border-radius: var(--r-lg); background: var(--way-bg);
+    border-radius: var(--r-lg); background: var(--kraft-pale);
 }
-.way--mix { --way-bg: #efe5d1; }
-.way--ready { --way-bg: var(--leaf-pale); }
-.way--quiz { --way-bg: #f2dfd1; }
-body.dark .way--mix { --way-bg: #2b251b; }
-body.dark .way--quiz { --way-bg: #33231a; }
 .way-visual {
     grid-row: 1 / span 3; align-self: stretch;
     display: flex; align-items: flex-end; justify-content: center; min-height: 132px;
@@ -910,10 +932,9 @@ body.dark .way--quiz { --way-bg: #33231a; }
 .way--ready .way-visual .pouch:first-child { display: none; }
 .way-creature {
     flex: none; width: 88px; aspect-ratio: 400 / 480; margin-bottom: -16px;
-    background: #1f3a22;
+    background: var(--creature);
     -webkit-mask: url(img/potvory/zvedava.svg) center / contain no-repeat; mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
 }
-body.dark .way-creature { background: #d9c4a0; opacity: .85; }
 .way-title { margin: 0; font: 600 18px/1.2 var(--head); letter-spacing: -.02em; }
 .way-link { color: inherit; text-decoration: none; }
 .way-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
@@ -952,11 +973,9 @@ body.dark .way-creature { background: #d9c4a0; opacity: .85; }
 .story-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-md); }
 .tile--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tile--creature { background: var(--tile-bg); }
-.tile--kraft { --tile-bg: var(--kraft); }
-.tile--leaf { --tile-bg: #dfe6d1; }
-.tile--clay { --tile-bg: #f0d9c8; }
-body.dark .tile--creature { --tile-bg: #bba37c; }
+/* potvora je tisk na papíře (multiply), proto i v tmavém režimu na světlém kraftu */
+.tile--creature { background: var(--kraft-pale); }
+body.dark .tile--creature { background: var(--kraft); }
 .tile--creature img {
     position: absolute; left: 4%; top: 10%; width: 92%; height: auto; aspect-ratio: 320 / 560;
     mix-blend-mode: multiply;
@@ -1002,7 +1021,7 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
     height: 208px;
     display: flex; align-items: center; justify-content: center;
     border-radius: 0;
-    background: color-mix(in srgb, var(--tint, var(--kraft)) 18%, var(--paper-2));
+    background: var(--kraft-pale);
     overflow: hidden;
 }
 .ready-visual .pouch { transition: transform .3s var(--ease); }
@@ -1018,12 +1037,12 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 .ready-mix { margin-top: 3px; margin-bottom: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .ready-info { flex: 1; display: flex; flex-direction: column; padding: 12px; }
 .ready-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+/* chvíle dne jen jako text, bez barvy */
 .ready-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 8px; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2);
+    display: inline-flex; align-items: center;
+    padding: 3px 6px 3px 0; color: var(--muted);
     font: 600 12px/1.3 var(--sans);
 }
-.ready-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--band); }
 .ready-foot { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 .ready-go {
     flex: none; display: grid; place-items: center; width: 32px; height: 32px;
@@ -1035,8 +1054,8 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 /* malý štítek u směsi: bez kofeinu */
 .ready-tag {
     display: inline-flex; align-items: center;
-    padding: 3px 8px; border-radius: var(--r-pill);
-    background: var(--leaf-pale); color: var(--ink-2);
+    padding: 2px 8px; border-radius: var(--r-pill);
+    box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2);
     font: 600 12px/1.3 var(--sans);
 }
 .shelf-filter { margin: -8px 0 20px; }
@@ -1072,19 +1091,16 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
     white-space: nowrap;
 }
 
-/* Kvíz — kraftová barva jako sáček */
+/* Kvíz: kraftová barva jako sáček, tlačítko zelené jako všechny hlavní akce */
 .quiz-band {
-    background: #dcc7a1;
-    color: #1a1a18;
+    background: var(--kraft-bg);
+    color: var(--ink);
     padding: 48px var(--gutter);
     display: grid; gap: 24px; justify-items: start;
 }
-body.dark .quiz-band { background: #3b3023; color: #f0e8dc; }
 .quiz-band-copy { max-width: 620px; }
 .quiz-band h2 { font-size: clamp(26px, 6.6vw, 40px); }
 .quiz-band p { margin-top: 14px; font-size: 17px; line-height: 1.5; }
-.quiz-band .btn { background: #1a1a18; color: #f5f1e9; }
-body.dark .quiz-band .btn { background: #f0e8dc; color: #1a1a18; }
 /* Potvora vykukuje ze spodní hrany jako tisk na kraftu. Barvu dává maska, oči jsou díry. */
 .quiz-band { grid-template-columns: 1fr auto; overflow: hidden; margin: 0 8px; border-radius: 22px; }
 .quiz-band-copy { grid-column: 1 / -1; }
@@ -1092,12 +1108,11 @@ body.dark .quiz-band .btn { background: #f0e8dc; color: #1a1a18; }
 .band-creature {
     grid-column: 2; grid-row: 2; align-self: end;
     width: 108px; aspect-ratio: 400 / 480; margin: -24px 0 -48px;
-    background: #1f3a22;
+    background: var(--creature);
     -webkit-mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
             mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
     pointer-events: none;
 }
-body.dark .band-creature { background: #d9c4a0; opacity: .85; }
 @media (min-width: 900px) {
     .quiz-band {
         padding: 72px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
@@ -1136,19 +1151,19 @@ body.dark .band-creature { background: #d9c4a0; opacity: .85; }
    jako podklad, kresba v tmavším odstínu. Vlastní ikonka z administrace
    (.has-img) se nijak neořezává, fotka (.has-photo) vyplní kruh. */
 .ing-ico {
-    --c: #cccccc;
+    --c: var(--line-2);
     display: grid; place-items: center; flex-shrink: 0;
     width: 40px; height: 40px; border-radius: 50%;
-    background-color: color-mix(in srgb, var(--c) 30%, #fffdf8);
-    color: color-mix(in oklab, var(--c) 52%, #231f1a);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 45%, #231f1a 15%);
+    background-color: color-mix(in srgb, var(--c) 30%, var(--label-paper));
+    color: color-mix(in oklab, var(--c) 52%, var(--label-ink));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 45%, var(--label-ink) 15%);
 }
 .ing-ico svg { display: block; width: 62%; height: 62%; }
 .ing-ico.has-img img { display: block; width: 80%; height: 80%; object-fit: contain; }
 .ing-ico.has-photo { background-size: cover; background-position: center; }
 body.dark .ing-ico {
-    background-color: color-mix(in srgb, var(--c) 32%, #1f1f1c);
-    color: color-mix(in oklab, var(--c) 62%, #fff);
+    background-color: color-mix(in srgb, var(--c) 32%, var(--surface));
+    color: color-mix(in oklab, var(--c) 62%, var(--ink));
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 50%, transparent);
 }
 .ing-ico--xs { width: 22px; height: 22px; }
@@ -1247,8 +1262,7 @@ body.dark .ingredient-btn.selected::after {
 .ingredient-btn.is-out::after { display: none; }
 .ingredient-btn.is-out .ing-out-badge { grid-column: 3; justify-self: end; }
 
-.ing-tag--premium { color: var(--kraft-ink); }
-body.dark .ing-tag--premium { color: var(--kraft); }
+.ing-tag--premium { color: var(--ink-2); }   /* od běžného štítku ho liší kosočtverec, ne další barva */
 .ing-tag--premium::before { border-radius: 1px; transform: rotate(45deg); }
 
 /* rychlý start z hotové směsi */
@@ -1358,7 +1372,6 @@ body.dark .seg-btn[aria-pressed="true"] { background: var(--line); }
 .mix-verdict:empty { display: none; }
 .mix-taste { display: block; margin: 2px 0; }
 .mix-verdict.is-error { background: var(--warn-pale); color: var(--warn); }
-body.dark .mix-verdict.is-error { background: #3a2417; color: #f1b48d; }
 /* krok 4: panel až pod jménem a velikostí */
 .mixer[data-step="4"] .mix-recipe { margin-top: 26px; }
 /* tlačítko „Přeskočit“ vypadá klidněji než „Dál“ */
@@ -1469,8 +1482,8 @@ body:not([data-page="product-page"]) .mixer-bar { display: none; }
 }
 
 /* ─── PATIČKA ────────────────────────────────── */
-.site-footer { background: #1a1a18; color: #e9e5dc; }
-body.dark .site-footer { background: #0d0d0c; }
+/* barvy textu a čar má patička z tmavého režimu (blok tokenů nahoře) */
+.site-footer { background: var(--night); color: var(--ink); }
 .footer-inner {
     max-width: var(--wrap); margin: 0 auto;
     padding: 48px var(--gutter) 32px;
@@ -1478,29 +1491,28 @@ body.dark .site-footer { background: #0d0d0c; }
     grid-template-columns: 1fr 1fr;
 }
 .footer-brand, .footer-col-wide { grid-column: 1 / -1; }
-.footer-logo { font: 700 34px/1 var(--display); letter-spacing: -.04em; color: #f5f1e9; white-space: nowrap; }
-.footer-logo .amp, .hero-band .amp { color: #e9a07a; }   /* na zelené světlejší rez */
-.footer-tagline { margin-top: 12px; color: #b9b4a9; max-width: 32ch; }
+.footer-logo { font: 700 34px/1 var(--display); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+.footer-tagline { margin-top: 12px; color: var(--ink-2); max-width: 32ch; }
 .footer-socials { display: flex; gap: 8px; margin-top: 20px; }
 .social-icon {
     width: 40px; height: 40px; display: grid; place-items: center;
-    border: 1px solid #3a3933; border-radius: 50%; color: #e9e5dc;
+    border: 1px solid var(--line-2); border-radius: 50%; color: var(--ink);
 }
-.social-icon:hover { border-color: #e9e5dc; }
-.footer-col-title { font: 600 15px var(--sans); color: #f5f1e9; margin-bottom: 12px; }
+.social-icon:hover { border-color: var(--ink); }
+.footer-col-title { font: 600 15px var(--sans); color: var(--ink); margin-bottom: 12px; }
 .footer-links { display: grid; gap: 8px; }
-.footer-links a { color: #b9b4a9; text-decoration: none; font-size: 15px; }
-.footer-links a:hover { color: #f5f1e9; }
-.footer-contact a { color: #e9e5dc; font-weight: 700; }
-.footer-seller { margin-top: 12px; color: #b9b4a9; font-size: 14px; line-height: 1.6; }
-.footer-seller-note { margin-top: 8px; color: #8d887d; font-size: 13px; }
-.site-footer .is-missing { color: #d9a77c; }
+.footer-links a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.footer-links a:hover { color: var(--ink); }
+.footer-contact a { color: var(--ink); font-weight: 700; }
+.footer-seller { margin-top: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.footer-seller-note { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.site-footer .is-missing { color: var(--warn); }
 .footer-bottom {
     max-width: var(--wrap); margin: 0 auto;
     padding: 20px var(--gutter) 28px;
-    border-top: 1px solid #2e2d29;
+    border-top: 1px solid var(--line);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-    color: #8d887d; font-size: 13px;
+    color: var(--muted); font-size: 13px;
 }
 @media (min-width: 900px) {
     .footer-inner { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 48px; padding-top: 72px; padding-bottom: 48px; }
@@ -1615,10 +1627,9 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 }
 /* detail hotové směsi: chvíle dne nad názvem a proč to funguje */
 .detail-moment {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
-    color: var(--ink-2); font: 600 14px/1.3 var(--sans);
+    display: inline-flex; align-items: center; margin-bottom: 10px;
+    color: var(--muted); font: 600 14px/1.3 var(--sans);
 }
-.detail-moment::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--band); }
 .detail-moment[hidden] { display: none; }
 .blend-story { margin-top: 22px; max-width: 52ch; }
 .blend-story[hidden], .brew-tip[hidden] { display: none; }
@@ -1746,7 +1757,7 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 }
 .order-head .order-num { margin-right: auto; }
 .order-status--cancelled { background: var(--paper-2); color: var(--ink-2); }
-.order-status--new { background: color-mix(in srgb, var(--kraft) 45%, var(--surface)); color: var(--ink); }
+.order-status--new { background: var(--kraft-pale); color: var(--ink); }
 
 /* ─── MŮJ ÚČET ───────────────────────────────── */
 /* Na telefonu: přihlášení (nebo karta účtu), pod ním záložky jako pilulky
@@ -1778,7 +1789,7 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 }
 .account-avatar::after {
     content: ''; position: absolute; left: 7px; right: 7px; top: 9px; bottom: -6px;
-    background: #1f3a22;
+    background: var(--print);
     -webkit-mask: url(img/potvory/zvedava.svg) center bottom / contain no-repeat; mask: url(img/potvory/zvedava.svg) center bottom / contain no-repeat;
 }
 .account-tabs {
@@ -1973,7 +1984,6 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
     border-radius: var(--r-lg); background: var(--stage); color: var(--on-stage);
 }
 .page-cta p { font-size: clamp(22px, 5.6vw, 30px); }
-.page-cta .btn-primary { background: #f5f1e9; color: #1a1a18; }
 .process-list { display: grid; counter-reset: proc; }
 .process-list li {
     counter-increment: proc;
@@ -2114,10 +2124,10 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 .toast-mark {
     flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
     display: grid; place-items: center;
-    background: #7fb383; color: #10200f;
+    background: var(--leaf); color: var(--night);
 }
 .toast-mark svg { width: 14px; height: 14px; }
-.toast-mark--warn { background: #e9b45c; color: #2b1c05; }
+.toast-mark--warn { background: var(--kraft); color: var(--night); }
 /* na telefonu nad spodní lištou mixéru a detailu */
 @media (max-width: 899px) {
     body[data-page="product-page"] .toast,
@@ -2135,7 +2145,7 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
 .modal {
     display: none;
     position: fixed; inset: 0; z-index: 130;
-    background: rgba(20, 20, 18, .45);
+    background: var(--scrim);
     align-items: flex-end; justify-content: center;
     padding: 16px;
 }
@@ -2221,7 +2231,7 @@ main:focus, .page h1:focus, .page .step-question:focus { outline: none; }
     padding: 6px 0; min-height: 32px; border: 0; background: none;
     color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
 }
-.footer-lang[aria-current="true"] { color: #f5f1e9; text-decoration: none; font-weight: 600; cursor: default; }
+.footer-lang[aria-current="true"] { color: var(--ink); text-decoration: none; font-weight: 600; cursor: default; }
 .legal-lang-note {
     margin: 0 0 22px; padding: 12px 14px; border-radius: var(--r-md);
     background: var(--paper-2); color: var(--ink); font-size: 15px; line-height: 1.5;

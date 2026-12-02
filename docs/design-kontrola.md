@@ -14,6 +14,16 @@ přečti a ověř, jestli ještě odpovídá webu.
   - kraft `#d9c4a0`.
 
   Stíny jen z tokenů (`--shadow`, `--shadow-bar`).
+- **Jak se barvy používají** (varianta B „Kraft a les“, od 2. 12. 2026):
+  - plochy: papír, papír-2, bílá karta, jeden světlý kraft `--kraft-pale` (karty Odkud začneš, obrázky u směsí, dlaždice s potvorami, stav Přijatá), plný kraft `--kraft-bg` (pás pod úvodem, kvíz, lišta před spuštěním), zelená scéna `--stage` a černá `--night` (horní lišta, patička);
+  - zelená je pro akce a důraz: hlavní tlačítko je vždy `btn-primary`, na zelené ploše světlé se zeleným písmem;
+  - světle zelená `--leaf-pale` jen pro vybraný a hotový stav, rezavá `--warn` jen pro chyby;
+  - rez značky `--rust` je jen v ampersandu loga;
+  - text má tři odstíny: `--ink`, `--ink-2`, `--muted`;
+  - chvíle dne se na webu píše jen textem, bez barvy (barevný pruh zůstává jen tištěný na etiketě sáčku);
+  - patička má barvy tmavého režimu (sdílený blok tokenů `body.dark, .site-footer`);
+  - etiketa a potvory na sáčku mají vlastní tokeny `--label-*` a `--print`, které se v tmavém režimu nemění;
+  - ve `style.css` nejsou barvy natvrdo, jen tokeny. Výjimka: tisk a QR kód (černá na bílé) a průhledné stíny.
 - **Značka Wisp & Moss** (od prosince 2026, dřív Tease you):
   - logo je slovo „Wisp & Moss“ v Unbounded, znak & je Fraunces SemiBold Italic v rezavé `#b4652e` (`--rust`), na zelené a tmavé světlejší `#e9a07a`;
   - logo se píše vždy přes `<span class="wm">` (v JS `BRAND_HTML`), jinak ve flexu zmizí mezery kolem &;
@@ -22,7 +32,7 @@ přečti a ověř, jestli ještě odpovídá webu.
   - Unbounded 600–700 jen na logo a krátké nadpisy;
   - Albert Sans 400–700 na text;
   - Fraunces jen na znak & v logu (podmnožina `fonts/fraunces-amp-600-italic.woff2`).
-  - Caveat 700 (`'Hand'`) jen na ručně psané řádky: řádek pod nadpisem úvodu a krátké nadpisky nad sekcemi (`.kicker`, rezavě), podtržení `.hand-u`. Je to stejné písmo jako jméno na etiketě vlastní směsi.
+  - Caveat 700 (`'Hand'`) jen na ručně psané řádky: řádek pod nadpisem úvodu a krátké nadpisky nad sekcemi (`.kicker`, zeleně). Je to stejné písmo jako jméno na etiketě vlastní směsi. Zdůraznění v textu (`.hand-u`) je obyčejné zelené podtržení.
 
   Jiné řezy na webu nejsou.
 - **Potvory** (styl podle inspirace Kofio): každá hotová směs má svou potvoru z páry a lístků v jedné barvě `#1f3a22`.
@@ -41,11 +51,11 @@ přečti a ověř, jestli ještě odpovídá webu.
 - **Animace** nesmí posouvat obsah do strany. Na telefonu by na chvíli rozšířily stránku a ta by zůstala oddálená. Používej průhlednost nebo svislý posun.
 - **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii. Název směsi je v Unbounded 600.
 - **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky.
-- **Úvod, pás a kvíz jsou zaoblené karty** odsazené od kraje (8 px, na počítači 12 px). V zeleném úvodu je jemná pára (`img/para.svg`), pod ručně psaným řádkem tah (`img/podtrzeni.svg`, na světlém `podtrzeni-rez.svg`).
-- **Karta směsi**: nahoře barevné pole se sáčkem, dole světlý panel se štítky (chvíle dne, bez kofeinu), názvem, složením, cenou a zelenou šipkou.
+- **Úvod, pás a kvíz jsou zaoblené karty** odsazené od kraje (8 px, na počítači 12 px). V zeleném úvodu je jemná pára (`img/para.svg`), pod ručně psaným řádkem kraftový tah (`img/podtrzeni.svg` jako maska).
+- **Karta směsi**: nahoře světlý kraft se sáčkem (u všech stejný), dole bílý panel s chvílí dne (šedý text), štítkem bez kofeinu (obrys), názvem, složením, cenou a zelenou šipkou.
 - **Můj účet** (od 2. 12. 2026, inspirace profilem na Prager's): ikona postavy v hlavičce vedle košíku, přihlášeného prozradí zelená tečka. Pod 360 px se ikona do hlavičky nevejde (logo by nebylo na středu), účet je tam jen v menu. Na stránce vlevo karta (přihlášení, nebo zvědavá potvora na kraftu jako avatar) a svislé záložky, na telefonu záložky jako vodorovné pilulky. Záložky jsou opravdové `tablist` se šipkami.
 - **Mýdla a balzámy na webu nejsou** (od 2. 12. 2026). Kód je ve větvi `archiv/mydla`, viz `docs/archiv-mydla.md`.
-- **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte. Drobný rezavý text je vždy `--rust-ink` (#a9531f, v tmavém #f0a77d), ne `--rust`.
+- **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte, a jsou šedá (`--muted`).
 - **Nadpisy sekcí** jsou krátké a sebevědomé, klidně ve dvou větách („Pět surovin. Jeden recept.“).
 - **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč. Právní stránky, které jsou v `index.html` natvrdo, upraví `typoStatic()`.
 - **Prázdné stavy** ukazují skutečný prázdný sáček (`img/sacky-dno/prazdny`), ne čárkovaný obrys.
@@ -64,6 +74,7 @@ přečti a ověř, jestli ještě odpovídá webu.
 - **Prosinec 2026, přejmenování na Wisp & Moss:** Tease you má dvojí význam, vyhledávání ukazovalo nevhodné stránky. Václav chce výrazný styl jako Kofio (tmavé potvory přes kraft), ne obyčejné zvíře ani „bezduchý“ jednoduchý maskot.
 - **2. 12. 2026:** navržené palety (A–G) odmítl, barvy zůstávají. Jako inspiraci na úpravu webu dal web Prager's (kombucha), jen inspirace, žádná kopie.
 - **2. 12. 2026:** mýdla a balzámy úplně pryč z webu, zatím neví, jak budou pokračovat. Uložené jsou ve větvi `archiv/mydla`.
+- **2. 12. 2026, „barvy vypadají přeplácaně a nezkontrolovaně, je to mega AI“:** na úvodu bylo 22 barev pozadí a 16 barev textu, 73 barev natvrdo v CSS, tři barvy hlavních tlačítek, pět pastelových odstínů u směsí a rez rozesetá po celém webu. Vybral variantu B „Kraft a les“ → pravidla v části Jak se barvy používají. Každý blok nesmí mít vlastní barevný trik: nová plocha dostane barvu jen z tokenů výše, jinak se paleta neroztahuje.
 
 ## Vědomě přijaté odchylky
 
