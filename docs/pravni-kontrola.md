@@ -31,7 +31,7 @@ Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje pr
 |---|---|---|---|
 | Objednávky | jméno, e-mail, telefon, adresa nebo výdejní místo, obsah, poznámka, vzkaz k dárku, slevový kód, znění podmínek | Supabase (EU, Irsko) | kontakty 5 let, zbytek nejdéle 10 let |
 | Odstoupení | číslo objednávky, jméno, e-mail, co se vrací, číslo účtu, poznámka | Supabase | 10 let |
-| Upozornění na mýdla a balzámy | e-mail, produkt (souhlas) | Supabase | do odeslání, nejdéle 2 roky |
+| Upozornění na mýdla a balzámy (od 2. 12. 2026 se nové přihlášky neberou, formulář z webu zmizel; zásady řádek drží, dokud jsou v databázi staré záznamy) | e-mail, produkt (souhlas) | Supabase | do odeslání, nejdéle 2 roky |
 | Recenze | jméno nebo přezdívka, hodnocení, text, číslo objednávky. E-mail jen k ověření, neukládá se | Supabase | do odvolání, neschválené 6 měsíců |
 | Žádosti o osobní údaje | e-mail, druh žádosti, vyřízení | Supabase | 5 let |
 | Noční zálohy databáze | vše výše | GitHub Actions, šifrované | 30 dní |
@@ -158,4 +158,8 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
   sáčků a zvážit vlastní přihlášku.
 - Před spuštěním prodeje (viz checklist): živnost, oznámení SZPI, HACCP
   a šarže, údaje prodávajícího, kontrola advokátem, slovenské překlady
-  právních stránek, EKO-KOM, u kosmetiky posudek bezpečnosti a CPNP.
+  právních stránek, EKO-KOM. Kosmetika (posudek bezpečnosti, CPNP) až
+  ve chvíli, kdy se mýdla vrátí.
+- 2. 12. 2026: mýdla a balzámy jsou z webu pryč (kód ve větvi
+  `archiv/mydla`). Až v administraci nebudou žádní zájemci (nebo je
+  Václav smaže), může z ochrany osobních údajů zmizet i řádek o upozornění.

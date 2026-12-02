@@ -6,6 +6,13 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Bez mýdel (2. 12. 2026)
+- Mýdla a balzámy jsou z webu pryč: z menu, úvodu, patičky, detailu směsi,
+  stránky Suroviny i z mapy webu. Stará adresa `?stranka=mydla` vede na úvod.
+- Web smaže z prohlížeče e-mail a výběr z formuláře „Dej mi vědět“.
+- Všechno je uložené ve větvi `archiv/mydla`, postup návratu je
+  v `docs/archiv-mydla.md`. Administrace a tabulky v databázi zůstávají.
+
 ### Ruční písmo a nové karty (2. 12. 2026)
 - Pod nadpisem úvodu je ručně psané „…a dej jí jméno.“ s tahem pod ním,
   nad sekcemi krátké ručně psané nadpisky (tři cesty k šálku, každá se svou

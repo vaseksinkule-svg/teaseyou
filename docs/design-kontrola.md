@@ -40,9 +40,10 @@ přečti a ověř, jestli ještě odpovídá webu.
   - stránka má pod nimi `scroll-padding-bottom`, ať je klávesnice nezakryje (WCAG 2.4.11).
 - **Animace** nesmí posouvat obsah do strany. Na telefonu by na chvíli rozšířily stránku a ta by zůstala oddálená. Používej průhlednost nebo svislý posun.
 - **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii. Název směsi je v Unbounded 600.
-- **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky, mýdla.
+- **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky.
 - **Úvod, pás a kvíz jsou zaoblené karty** odsazené od kraje (8 px, na počítači 12 px). V zeleném úvodu je jemná pára (`img/para.svg`), pod ručně psaným řádkem tah (`img/podtrzeni.svg`, na světlém `podtrzeni-rez.svg`).
 - **Karta směsi**: nahoře barevné pole se sáčkem, dole světlý panel se štítky (chvíle dne, bez kofeinu), názvem, složením, cenou a zelenou šipkou.
+- **Mýdla a balzámy na webu nejsou** (od 2. 12. 2026). Kód je ve větvi `archiv/mydla`, viz `docs/archiv-mydla.md`.
 - **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte. Drobný rezavý text je vždy `--rust-ink` (#a9531f, v tmavém #f0a77d), ne `--rust`.
 - **Nadpisy sekcí** jsou krátké a sebevědomé, klidně ve dvou větách („Pět surovin. Jeden recept.“).
 - **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč. Právní stránky, které jsou v `index.html` natvrdo, upraví `typoStatic()`.
@@ -61,14 +62,17 @@ přečti a ověř, jestli ještě odpovídá webu.
 - **28. 11. 2026, „pořád to je nic moc“** → laťka je prémiový e-shop s čajem, ne „funguje to“.
 - **Prosinec 2026, přejmenování na Wisp & Moss:** Tease you má dvojí význam, vyhledávání ukazovalo nevhodné stránky. Václav chce výrazný styl jako Kofio (tmavé potvory přes kraft), ne obyčejné zvíře ani „bezduchý“ jednoduchý maskot.
 - **2. 12. 2026:** navržené palety (A–G) odmítl, barvy zůstávají. Jako inspiraci na úpravu webu dal web Prager's (kombucha), jen inspirace, žádná kopie.
+- **2. 12. 2026:** mýdla a balzámy úplně pryč z webu, zatím neví, jak budou pokračovat. Uložené jsou ve větvi `archiv/mydla`.
 
 ## Vědomě přijaté odchylky
 
-- Drobné písmo na dekorativních etiketách mýdel, plechovek a sáčků (`aria-hidden`). Je to ilustrace, informaci nenese.
+- Drobné písmo na dekorativních etiketách sáčků (`aria-hidden`). Je to ilustrace, informaci nenese.
 - Vedlejší texty na kartách mají na telefonu 14 px (složení směsi, štítky).
 - Odkaz „Přeskočit na obsah“ má 1 × 1 px, dokud nedostane zaměření.
 
 ## Poslední hodnocení
+
+2. 12. 2026, bez mýdel: úvod, detail, suroviny, menu, patička, en, 320/390/1280, světlý i tmavý. Známky stejné. Úvod končí otázkami, menu má čtyři položky.
 
 2. 12. 2026, ručně psané řádky a karty (#53): úvod, detail, en, sk, 320/390/1280, světlý i tmavý. Známky stejné, úvod má víc charakteru (ruční písmo, pára, karty). Řezů písma je 8 (přibyl Caveat).
 

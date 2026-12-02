@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,12 +69,12 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=30"></script>
-    <script defer src="i18n-sk.js?v=30"></script>
-    <script defer src="bank.js?v=30"></script>
-    <script defer src="recipe.js?v=30"></script>
-    <script defer src="icons.js?v=30"></script>
-    <script defer src="script.js?v=30"></script>
+    <script defer src="db.js?v=31"></script>
+    <script defer src="i18n-sk.js?v=31"></script>
+    <script defer src="bank.js?v=31"></script>
+    <script defer src="recipe.js?v=31"></script>
+    <script defer src="icons.js?v=31"></script>
+    <script defer src="script.js?v=31"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -101,20 +101,6 @@
             <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .14  0 0 0 0 .06  0 0 0 .55 0"/>
         </filter>
-        <pattern id="soap-speck" width="22" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="5" r="1.3" fill="#3d2a14" fill-opacity=".22"/>
-            <circle cx="15" cy="12" r="1" fill="#3d2a14" fill-opacity=".18"/>
-            <circle cx="11" cy="3" r=".8" fill="#fff" fill-opacity=".35"/>
-        </pattern>
-        <linearGradient id="soap-shade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-            <stop offset="1" stop-color="#000" stop-opacity=".12"/>
-        </linearGradient>
-        <clipPath id="tin-clip"><circle cx="70" cy="70" r="54"/></clipPath>
-        <clipPath id="soap-clip"><rect x="2" y="2" width="196" height="146" rx="34"/></clipPath>
-        <linearGradient id="tin-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e6e3dd"/><stop offset=".5" stop-color="#b9b5ad"/><stop offset="1" stop-color="#8f8b83"/>
-        </linearGradient>
     </defs>
 </svg>
 
@@ -143,7 +129,6 @@
         <li><a class="sidebar-link" href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a></li>
         <li><a class="sidebar-link" href="?stranka=kviz" data-page="quiz-page" data-i18n="nav_quiz">Kvíz</a></li>
         <li><a class="sidebar-link" href="?stranka=suroviny" data-page="ingredients-page" data-i18n="nav_ingredients">Suroviny</a></li>
-        <li><a class="sidebar-link" href="?stranka=mydla" data-page="craft-page" data-i18n="nav_craft">Mýdla a&nbsp;balzámy</a></li>
         <li><a class="sidebar-link" href="?stranka=moje-smesi" data-page="saved-page" data-i18n="nav_blends">Uložené směsi</a></li>
         <li><a class="sidebar-link" href="?stranka=moje-objednavky" data-page="orders-page" data-i18n="nav_orders">Moje objednávky</a></li>
         <li><a class="sidebar-link" href="?stranka=jak-michame" data-page="process-page" data-i18n="nav_process">Jak to děláme</a></li>
@@ -175,7 +160,6 @@
             <a href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a>
             <a href="?stranka=kviz" data-page="quiz-page" data-i18n="nav_quiz_short">Kvíz</a>
             <a href="?stranka=suroviny" data-page="ingredients-page" data-i18n="nav_ingredients">Suroviny</a>
-            <a href="?stranka=mydla" data-page="craft-page" data-i18n="nav_craft_short">Mýdla</a>
         </nav>
         <div class="nav-right">
             <select id="lang-select" class="lang-select" onchange="setLanguage(this.value)" aria-label="Jazyk webu / Language">
@@ -371,17 +355,6 @@
         </div>
     </section>
 
-    <section class="craft-band" id="craft-home" aria-labelledby="craft-home-title">
-        <div class="craft-band-copy">
-            <h2 class="section-title" id="craft-home-title" data-i18n="craft_home_title">Ze stejných bylinek i&nbsp;mýdla</h2>
-            <p class="section-lede" data-i18n="craft_home_lede">Levanduli, heřmánek nebo zelený čaj nedáváme jen do čaje. Ručně z&nbsp;nich vyrábíme mýdla a&nbsp;balzámy na rty, v&nbsp;malých várkách.</p>
-        </div>
-        <div class="craft-flatlay" id="craft-home-items" aria-hidden="true"></div>
-        <div class="craft-band-cta">
-            <a class="btn btn-quiet" href="?stranka=mydla" data-page="craft-page" data-i18n="craft_home_btn">Prohlédnout mýdla a&nbsp;balzámy</a>
-        </div>
-    </section>
-
 </section>
 
 
@@ -429,10 +402,6 @@
                     <p class="reviews-summary" id="detail-reviews-summary"></p>
                     <div class="reviews-list" id="detail-reviews-list"></div>
                     <p class="reviews-note" data-i18n="reviews_note">Recenze píšou jen zákazníci, kteří u&nbsp;nás nakoupili: ověřujeme je číslem objednávky a&nbsp;e-mailem z&nbsp;ní a&nbsp;hodnotit jde až po odeslání. Zveřejňujeme kladné i&nbsp;kritické, nezveřejníme jen vulgární, nesouvisející nebo s&nbsp;cizími osobními údaji. Za recenze nic nedáváme.</p>
-                </section>
-                <section class="detail-craft" id="detail-craft" hidden aria-labelledby="detail-craft-title">
-                    <h2 class="brew-title" id="detail-craft-title" data-i18n="craft_same_title">Ze stejných surovin</h2>
-                    <div id="detail-craft-list"></div>
                 </section>
             </div>
         </div>
@@ -925,7 +894,7 @@
                     <tr><td data-label="Kdy">Objednávka</td><td data-label="Jaké údaje">jméno a příjmení, e-mail, telefon, doručovací adresa nebo výdejní místo, obsah objednávky, poznámka, u dárku vzkaz na kartičku, slevový kód, datum a znění obchodních podmínek</td><td data-label="Proč a podle čeho">Abychom smlouvu splnili: namíchali, poslali a vyřídili případnou reklamaci (čl. 6 odst. 1 písm. b) GDPR). Bez těchto údajů objednávku vyřídit nejde. U výdejního místa Zásilkovny adresu nechceme.</td><td data-label="Jak dlouho">E-mail, telefon a poznámku smažeme 5 let po objednávce. Jméno, adresu a obsah objednávky si necháme kvůli daním a reklamacím, nejdéle 10 let.</td></tr>
                     <tr><td data-label="Kdy">Doklady</td><td data-label="Jaké údaje">jméno, adresa, obsah a cena objednávky</td><td data-label="Proč a podle čeho">Povinnost uchovávat daňové záznamy (čl. 6 odst. 1 písm. c) GDPR).</td><td data-label="Jak dlouho">Po dobu, kterou ukládají daňové předpisy, nejdéle 10 let</td></tr>
                     <tr><td data-label="Kdy">Odstoupení od smlouvy</td><td data-label="Jaké údaje">číslo objednávky, jméno, e-mail, co vracíš, číslo účtu, poznámka, datum a čas</td><td data-label="Proč a podle čeho">Zákon nám ukládá odstoupení přijmout, potvrdit a vrátit peníze (čl. 6 odst. 1 písm. c) GDPR).</td><td data-label="Jak dlouho">10 let</td></tr>
-                    <tr><td data-label="Kdy">Upozornění na mýdla a balzámy</td><td data-label="Jaké údaje">e-mail a vybraný produkt</td><td data-label="Proč a podle čeho">Tvůj souhlas, když e-mail necháš (čl. 6 odst. 1 písm. a) GDPR). Můžeš ho kdykoli odvolat e-mailem. Souhlas může dát člověk od 15 let (§ 7 zákona č. 110/2019 Sb.).</td><td data-label="Jak dlouho">Do odeslání upozornění, nejdéle 2 roky, pak se smaže sám</td></tr>
+                    <tr><td data-label="Kdy">Upozornění na mýdla a balzámy (nové přihlášky už nebereme)</td><td data-label="Jaké údaje">e-mail a vybraný produkt, pokud jsi nám ho dřív nechal</td><td data-label="Proč a podle čeho">Tvůj souhlas, když jsi e-mail nechal (čl. 6 odst. 1 písm. a) GDPR). Můžeš ho kdykoli odvolat e-mailem. Souhlas může dát člověk od 15 let (§ 7 zákona č. 110/2019 Sb.).</td><td data-label="Jak dlouho">Do odeslání upozornění, nejdéle 2 roky, pak se smaže sám</td></tr>
                     <tr><td data-label="Kdy">Recenze</td><td data-label="Jaké údaje">jméno nebo přezdívka, hodnocení, text, jazyk, datum a číslo objednávky, ke které recenze patří. E-mail z formuláře použijeme jen k ověření nákupu a neukládáme ho.</td><td data-label="Proč a podle čeho">Tvůj souhlas se zveřejněním (čl. 6 odst. 1 písm. a) GDPR). Recenzi i souhlas můžeš kdykoli odvolat e-mailem, recenzi pak smažeme.</td><td data-label="Jak dlouho">Dokud je zveřejněná nebo do odvolání souhlasu. Nezveřejněné mažeme po 6 měsících.</td></tr>
                     <tr><td data-label="Kdy">Ochrana proti zneužití</td><td data-label="Jaké údaje">e-mail a čas objednávky nebo odstoupení</td><td data-label="Proč a podle čeho">Oprávněný zájem: omezujeme počet objednávek a odstoupení z jednoho e-mailu (čl. 6 odst. 1 písm. f) GDPR).</td><td data-label="Jak dlouho">Stejně jako objednávka</td></tr>
                     <tr><td data-label="Kdy">Žádosti o osobní údaje</td><td data-label="Jaké údaje">e-mail, druh žádosti, kdy a jak jsme ji vyřídili</td><td data-label="Proč a podle čeho">Musíme umět doložit, že jsme žádost vyřídili (čl. 5 odst. 2 a čl. 6 odst. 1 písm. c) GDPR).</td><td data-label="Jak dlouho">5 let</td></tr>
@@ -960,7 +929,7 @@
 
             <h2>7. Změny</h2>
             <p>Když zásady podstatně změníme, upozorníme na to tady na webu. Předchozí znění ti na požádání pošleme.</p>
-            <p class="legal-updated">Znění ze dne 9. 11. 2026, platné od <span data-shop="terms_date">[doplnit při spuštění prodeje]</span></p>
+            <p class="legal-updated">Znění ze dne 2. 12. 2026, platné od <span data-shop="terms_date">[doplnit při spuštění prodeje]</span></p>
         </div>
         <a class="btn btn-quiet" href="./" data-page="home-page" data-i18n="back_home">Zpět na úvod</a>
     </div>
@@ -982,7 +951,6 @@
                     <tr><td>teaseyou_promo</td><td>Zadaný slevový kód</td><td>Do dokončení objednávky</td></tr>
                     <tr><td>teaseyou_saved</td><td>Směsi uložené na později</td><td>Dokud je nesmažeš</td></tr>
                     <tr><td>teaseyou_orders</td><td>Seznam tvých objednávek na stránce Moje objednávky</td><td>Posledních 50 objednávek</td></tr>
-                    <tr><td>teaseyou_notify_email, teaseyou_notified</td><td>E-mail a produkty, u kterých chceš upozornit, až budou k mání</td><td>Dokud je nesmažeš</td></tr>
                     <tr><td>teaseyou_promo_dismissed</td><td>Že jsi zavřel lištu nahoře</td><td>Dokud ho nesmažeš</td></tr>
                     <tr><td>theme</td><td>Světlý nebo tmavý vzhled</td><td>Dokud ho nesmažeš</td></tr>
                     <tr><td>teaseyou_reviewed</td><td>Které objednávky už jsi ohodnotil, ať se formulář neukazuje znovu</td><td>Dokud ho nesmažeš</td></tr>
@@ -999,26 +967,6 @@
             <p class="legal-updated">Platné od <span data-shop="terms_date">[doplnit při spuštění prodeje]</span></p>
         </div>
         <a class="btn btn-quiet" href="./" data-page="home-page" data-i18n="back_home">Zpět na úvod</a>
-    </div>
-</section>
-
-<!-- ═══ MÝDLA A BALZÁMY ═══ -->
-<section id="craft-page" class="page">
-    <div class="page-wrap">
-        <header class="page-head">
-            <h1 class="page-title" data-i18n="craft_title">Mýdla a&nbsp;balzámy</h1>
-            <p class="page-lede" data-i18n="craft_lede">Ze stejných bylinek, čajů a&nbsp;koření, ze kterých mícháme čaj. Vyrábíme je ručně v&nbsp;malých várkách.</p>
-            <p class="craft-soon-note" data-i18n="craft_soon_note">Zatím je připravujeme. Nech nám e-mail u&nbsp;toho, co tě láká, a&nbsp;dáme ti vědět, až bude.</p>
-        </header>
-        <section class="craft-section" aria-labelledby="craft-h-soap">
-            <h2 class="section-title ing-cat-title" id="craft-h-soap" data-i18n="craft_soaps">Mýdla</h2>
-            <div class="craft-grid" id="craft-grid-soap"></div>
-        </section>
-        <section class="craft-section" aria-labelledby="craft-h-balm">
-            <h2 class="section-title ing-cat-title" id="craft-h-balm" data-i18n="craft_balms">Balzámy na rty</h2>
-            <div class="craft-grid" id="craft-grid-balm"></div>
-        </section>
-        <p class="craft-empty" id="craft-empty" hidden data-i18n="craft_empty">Teď tu nic není. Brzy přidáme.</p>
     </div>
 </section>
 
@@ -1086,7 +1034,6 @@
                 <li><a href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a></li>
                 <li><a href="?stranka=kviz" data-page="quiz-page" data-i18n="nav_quiz">Kvíz</a></li>
                 <li><a href="?stranka=suroviny" data-page="ingredients-page" data-i18n="nav_ingredients">Suroviny</a></li>
-                <li><a href="?stranka=mydla" data-page="craft-page" data-i18n="nav_craft">Mýdla a&nbsp;balzámy</a></li>
                 <li><a href="?stranka=moje-smesi" data-page="saved-page" data-i18n="nav_blends">Uložené směsi</a></li>
                 <li><a href="?stranka=moje-objednavky" data-page="orders-page" data-i18n="nav_orders">Moje objednávky</a></li>
             </ul>
