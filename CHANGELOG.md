@@ -6,6 +6,16 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Nový úvod (2. 12. 2026)
+- Pod úvodem je kraftový pás: mícháme až po objednání, až pět surovin,
+  každá hotová směs má svou potvoru.
+- Nová sekce „Odkud začneš?“ se třemi kartami: namíchat si vlastní,
+  vybrat hotovou, nechat si poradit kvízem.
+- Nová sekce „Z páry a lístků“ s mozaikou surovin a potvor a krátkým
+  příběhem o staré Moss, odkaz na O nás.
+- Menu je číslované (01–05), názvy směsí na kartách jsou v písmu loga.
+- „Jak to funguje“ se jmenuje „Pět surovin. Jeden recept.“ a je níž.
+
 ### Nové jméno: Wisp & Moss (2. 12. 2026)
 - Obchod se jmenuje Wisp & Moss (dřív Tease you): logo, titulky stránek,
   náhled pro sdílení, ikony, e-maily, administrace, etikety a právní texty.

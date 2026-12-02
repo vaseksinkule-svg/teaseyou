@@ -113,6 +113,7 @@
     --warn:       #9a4a1c;
     --warn-pale:  #fbefe6;
     --rust:       #b4652e;  /* ampersand v logu */
+    --rust-ink:   #a9531f;  /* rez na drobný text (kontrast 4,5 : 1 na papíře) */
 
     --head:    'Unbounded', 'Arial Black', system-ui, sans-serif;
     --sans:    'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -168,6 +169,7 @@ body.dark {
     --on-forest:  #10170f;
     --warn:       #f0b48f;
     --warn-pale:  #33231a;
+    --rust-ink:   #f0a77d;
     --stage:      #22382a;
     --on-stage:   #eef3ea;
     --shadow: 0 18px 40px rgba(0, 0, 0, .45);
@@ -386,6 +388,15 @@ body.dark .sales-closed-note { background: #33231a; color: #f0b48f; }
 .nav-menu-icon { grid-column: 1; justify-self: start; }
 .nav-right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 2px; }
 .nav-links { display: none; }
+/* Číslované menu (01, 02 …): čísla jsou jen ozdoba, čtečka je nečte */
+.nav-links, .sidebar-nav { counter-reset: nav; }
+.nav-links a::before, .sidebar-link::before {
+    counter-increment: nav;
+    content: counter(nav, decimal-leading-zero) / "";
+    color: var(--rust-ink); letter-spacing: .04em;
+}
+.nav-links a::before { margin-right: 5px; font: 600 10px/1 var(--sans); vertical-align: 5px; }
+.sidebar-link::before { display: inline-block; min-width: 28px; font: 600 12px/1 var(--sans); vertical-align: 4px; }
 .dark-mode-btn { display: none; }
 .dm-dark { display: none; }
 body.dark .dm-light { display: none; }
@@ -838,6 +849,96 @@ body.dark .pouch-label .ing-ico {
     .formula-result { margin-top: 0; }
 }
 
+/* Pás pod úvodem: tři věci, které o nás platí */
+.usp-band {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
+    margin: 0; padding: 13px var(--gutter); list-style: none;
+    background: var(--kraft); color: #1a1a18;
+    font: 600 14px/1.35 var(--sans); text-align: center;
+}
+.usp-band li { display: inline-flex; align-items: center; gap: 9px; }
+.usp-band li::before {
+    content: ""; flex: none; width: 10px; height: 10px; background: #8e3f15;
+    -webkit-mask: var(--sparkle) center / contain no-repeat; mask: var(--sparkle) center / contain no-repeat;
+}
+:root { --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.4 3.2 6.8 4.6 10 5 6.8 5.4 5.4 6.8 5 10 4.6 6.8 3.2 5.4 0 5 3.2 4.6 4.6 3.2 5 0Z'/%3E%3C/svg%3E"); }
+body.dark .usp-band { background: #3b3023; color: #f0e8dc; }
+body.dark .usp-band li::before { background: #f0a77d; }
+
+/* Odkud začneš: tři stejné karty, celá karta je odkaz */
+.ways { max-width: var(--wrap); margin: 0 auto; padding: 56px var(--gutter) 40px; }
+.ways-grid { display: grid; gap: 12px; }
+.way {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+    column-gap: 14px; padding: 16px 16px 16px 0; align-items: start;
+    border-radius: var(--r-lg); background: var(--way-bg);
+}
+.way--mix { --way-bg: #efe5d1; }
+.way--ready { --way-bg: var(--leaf-pale); }
+.way--quiz { --way-bg: #f2dfd1; }
+body.dark .way--mix { --way-bg: #2b251b; }
+body.dark .way--quiz { --way-bg: #33231a; }
+.way-visual {
+    grid-row: 1 / span 3; align-self: stretch;
+    display: flex; align-items: flex-end; justify-content: center; min-height: 132px;
+}
+.way-visual .pouch { flex: none; transition: transform .3s var(--ease); }
+.pouch--way { --w: 88px; }
+.way--ready .way-visual .pouch:first-child { display: none; }
+.way-creature {
+    flex: none; width: 88px; aspect-ratio: 400 / 480; margin-bottom: -16px;
+    background: #1f3a22;
+    -webkit-mask: url(img/potvory/zvedava.svg) center / contain no-repeat; mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
+}
+body.dark .way-creature { background: #d9c4a0; opacity: .85; }
+.way-title { margin: 0; font: 600 18px/1.2 var(--head); letter-spacing: -.02em; }
+.way-link { color: inherit; text-decoration: none; }
+.way-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.way-link:focus-visible { outline: none; }
+.way:has(.way-link:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.way-text { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.way-cta { display: inline-flex; align-items: center; gap: 6px; padding-top: 10px; font: 600 15px/1.2 var(--sans); color: var(--ink); }
+.way-cta svg { transition: transform .2s var(--ease); }
+@media (hover: hover) {
+    .way:hover .way-cta svg { transform: translateX(4px); }
+    .way:hover .way-visual .pouch:last-child { transform: translateY(-4px) rotate(-2deg); }
+}
+@media (min-width: 700px) {
+    .ways { padding-top: 72px; padding-bottom: 48px; }
+    .ways-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .way { display: flex; flex-direction: column; padding: 0 0 22px; }
+    .way-visual { height: 236px; min-height: 0; padding-top: 24px; }
+    .pouch--way { --w: 140px; }
+    .way--ready .way-visual .pouch:first-child { display: block; --w: 120px; margin-right: -34px; transform: rotate(-4deg); }
+    .way-creature { width: 156px; margin-bottom: 0; }
+    .way--quiz .way-visual { overflow: hidden; }
+    .way-title { margin: 20px 22px 0; font-size: 21px; }
+    .way-text { margin: 6px 22px 0; font-size: 16px; line-height: 1.5; }
+    .way-cta { margin: auto 22px 0; padding-top: 16px; }
+}
+
+/* Z páry a lístků: mozaika surovin a potvor, vedle krátký příběh */
+.story { max-width: var(--wrap); margin: 0 auto; padding: 8px var(--gutter) 48px; display: grid; gap: 28px; align-items: center; }
+.story-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-md); }
+.tile--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile--creature { background: var(--tile-bg); }
+.tile--kraft { --tile-bg: var(--kraft); }
+.tile--leaf { --tile-bg: #dfe6d1; }
+.tile--clay { --tile-bg: #f0d9c8; }
+body.dark .tile--creature { --tile-bg: #bba37c; }
+.tile--creature img {
+    position: absolute; left: 4%; top: 10%; width: 92%; height: auto; aspect-ratio: 320 / 560;
+    mix-blend-mode: multiply;
+}
+.story-copy { display: grid; gap: 14px; justify-items: start; max-width: 46ch; }
+.story-copy .btn { margin-top: 6px; }
+@media (min-width: 700px) { .story-mosaic { gap: 12px; } }
+@media (min-width: 900px) {
+    .story { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; padding-top: 16px; padding-bottom: 72px; }
+}
+
 /* Naše směsi */
 .shelf-section { padding-top: 24px; padding-bottom: 64px; }
 .shelf { margin-inline: calc(var(--gutter) * -1); }
@@ -877,7 +978,7 @@ body.dark .pouch-label .ing-ico {
 .ready-card:focus-visible .ready-visual .pouch { transform: translateY(-4px) rotate(-2deg); }
 .ready-photo { width: 100%; height: 100%; }
 .ready-photo img { width: 100%; height: 100%; object-fit: cover; }
-.ready-name { font: 700 17px/1.25 var(--sans); }
+.ready-name { font: 600 15px/1.25 var(--head); letter-spacing: -.015em; }
 .ready-mix { margin-top: 3px; margin-bottom: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .ready-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ready-price { font-weight: 600; color: var(--forest); font-size: 15px; }

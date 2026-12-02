@@ -38,7 +38,10 @@ přečti a ověř, jestli ještě odpovídá webu.
   - jsou neprůhledné, pod nimi nesmí prosvítat text;
   - stránka má pod nimi `scroll-padding-bottom`, ať je klávesnice nezakryje (WCAG 2.4.11).
 - **Animace** nesmí posouvat obsah do strany. Na telefonu by na chvíli rozšířily stránku a ta by zůstala oddálená. Používej průhlednost nebo svislý posun.
-- **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii.
+- **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii. Název směsi je v Unbounded 600.
+- **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky, mýdla.
+- **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte. Drobný rezavý text je vždy `--rust-ink` (#a9531f, v tmavém #f0a77d), ne `--rust`.
+- **Nadpisy sekcí** jsou krátké a sebevědomé, klidně ve dvou větách („Pět surovin. Jeden recept.“).
 - **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč. Právní stránky, které jsou v `index.html` natvrdo, upraví `typoStatic()`.
 - **Prázdné stavy** ukazují skutečný prázdný sáček (`img/sacky-dno/prazdny`), ne čárkovaný obrys.
 - **Dlouhé texty** (podmínky, zásady) mají řádek kolem 75 znaků (`max-width: 60ch`).
@@ -54,6 +57,7 @@ přečti a ověř, jestli ještě odpovídá webu.
   - stíny „neseděly“ → stín je v renderu, žádné CSS elipsy.
 - **28. 11. 2026, „pořád to je nic moc“** → laťka je prémiový e-shop s čajem, ne „funguje to“.
 - **Prosinec 2026, přejmenování na Wisp & Moss:** Tease you má dvojí význam, vyhledávání ukazovalo nevhodné stránky. Václav chce výrazný styl jako Kofio (tmavé potvory přes kraft), ne obyčejné zvíře ani „bezduchý“ jednoduchý maskot.
+- **2. 12. 2026:** navržené palety (A–G) odmítl, barvy zůstávají. Jako inspiraci na úpravu webu dal web Prager's (kombucha), jen inspirace, žádná kopie.
 
 ## Vědomě přijaté odchylky
 
@@ -62,6 +66,8 @@ přečti a ověř, jestli ještě odpovídá webu.
 - Odkaz „Přeskočit na obsah“ má 1 × 1 px, dokud nedostane zaměření.
 
 ## Poslední hodnocení
+
+2. 12. 2026, nový úvod (#52): úvod, menu, en úvod a detail, šířky 320/390/1280, světlý i tmavý režim. Známky zůstávají (první dojem 4, hierarchie 4, prémiovost 4). Úvod má víc rytmu a hned nabídne tři cesty, na 5 chybí skutečné fotky a finální kresby potvor.
 
 2. 12. 2026, přejmenování (#51): úvod, detail, O nás, košík, menu, mýdla, en a sk, šířky 320/390/1280, světlý i tmavý režim. Ostatní oblasti beze změny proti #50.
 

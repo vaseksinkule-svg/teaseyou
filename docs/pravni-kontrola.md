@@ -6,7 +6,7 @@ přečti a porovnej s kódem. Co nesedí, oprav ve stejném PR.
 Podrobný checklist po bodech je v [`PRAVNI-KONTROLA.md`](../PRAVNI-KONTROLA.md).
 Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje projít advokát.
 
-- **Naposledy zkontrolováno:** 2. 12. 2026 (větev `rebrand-wisp-moss`: přejmenování na Wisp & Moss, potvory na sáčcích)
+- **Naposledy zkontrolováno:** 2. 12. 2026 (větev `uvod-inspirace`: nový úvod, pás „Mícháme až po objednání“, mozaika surovin)
 
 ## Trh a rozhodné právo
 
@@ -78,6 +78,8 @@ administrace. Žádosti o přístup a výmaz řeší záložka *Osobní údaje* 
   prodáváme jen vlastní zboží.
 - **Tvrzení o čajích:** prodáváme podle chuti a chvíle dne, ne podle účinků
   na zdraví (nařízení (ES) č. 1924/2006, čl. 10).
+- **Pás pod úvodem a karty:** „Mícháme až po objednání“ a „ručně“ musí platit (sedí s etiketou „Namícháno ručně“). „Potvoru“ má jen hotová směs, proto „každá hotová směs“; vlastní směs zatím potvoru nemá.
+- **Mozaika na úvodu:** fotky surovin jsou stejné ilustrační rendery jako v kolečkách surovin, jen dekorace bez tvrzení.
 - **Příběh značky:** stará Moss a její potvory jsou pohádka („prý“, „legend
   has it“), Moss míchá „podle chuti“. Nesmí tvrdit, že směsi léčí, ani že je
   skutečně míchá bylinkářka: odstavec před ním říká, kdo obchod založil

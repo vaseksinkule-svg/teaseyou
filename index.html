@@ -9,7 +9,7 @@
     <meta property="og:description" content="Namíchej si vlastní sypaný čaj až z&nbsp;pěti surovin v&nbsp;poměru, jaký chceš. Mícháme až po objednání. Doprava zdarma nad 500&nbsp;Kč.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://teaseyou.cz/">
-    <meta property="og:image" content="https://teaseyou.cz/og-image.jpg?v=5">
+    <meta property="og:image" content="https://teaseyou.cz/og-image.jpg?v=6">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="style.css?v=29">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,12 +69,12 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=28"></script>
-    <script defer src="i18n-sk.js?v=28"></script>
-    <script defer src="bank.js?v=28"></script>
-    <script defer src="recipe.js?v=28"></script>
-    <script defer src="icons.js?v=28"></script>
-    <script defer src="script.js?v=28"></script>
+    <script defer src="db.js?v=29"></script>
+    <script defer src="i18n-sk.js?v=29"></script>
+    <script defer src="bank.js?v=29"></script>
+    <script defer src="recipe.js?v=29"></script>
+    <script defer src="icons.js?v=29"></script>
+    <script defer src="script.js?v=29"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -83,7 +83,7 @@
         "description": "Namíchej si vlastní sypaný čaj až z pěti surovin v poměru, jaký chceš. Mícháme až po objednání.",
         "url": "https://teaseyou.cz/",
         "logo": "https://teaseyou.cz/icon-512.png",
-        "image": "https://teaseyou.cz/og-image.jpg?v=5",
+        "image": "https://teaseyou.cz/og-image.jpg?v=6",
         "email": "hello@teaseyou.cz",
         "areaServed": ["CZ", "SK"]
     }
@@ -227,13 +227,38 @@
     </div>
     </div>
 
-    <section class="how" aria-labelledby="how-title">
+
+    <ul class="usp-band" aria-label="Proč u&nbsp;nás" data-i18n-aria="usp_aria">
+        <li data-i18n="usp_1">Mícháme až po objednání</li>
+        <li data-i18n="usp_2">Až pět surovin v&nbsp;jedné směsi</li>
+        <li data-i18n="usp_3">Každá hotová směs má svou potvoru</li>
+    </ul>
+
+    <section class="ways" aria-labelledby="ways-title">
         <div class="section-head">
-            <h2 class="section-title" id="how-title" data-i18n="how_title">Jak to funguje</h2>
-            <p class="section-lede" id="how-lede"></p>
+            <h2 class="section-title" id="ways-title" data-i18n="ways_title">Odkud začneš?</h2>
+            <p class="section-lede" data-i18n="ways_lede">Namíchej si vlastní, vyber hotovou, nebo se nech vést kvízem.</p>
         </div>
-        <ol class="formula" id="how-formula"></ol>
-        <a class="btn btn-primary how-cta" href="?stranka=namichat" data-page="product-page" data-i18n="how_cta">Začít míchat</a>
+        <div class="ways-grid">
+            <article class="way way--mix">
+                <div class="way-visual" id="way-mix-visual" aria-hidden="true"></div>
+                <h3 class="way-title"><a class="way-link" href="?stranka=namichat" data-page="product-page" data-i18n="way_mix_title">Namíchej si vlastní</a></h3>
+                <p class="way-text" data-i18n="way_mix_text">Až pět surovin, poměr podle sebe a&nbsp;tvoje jméno na sáčku.</p>
+                <span class="way-cta" aria-hidden="true"><span data-i18n="way_mix_cta">Do mixéru</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </article>
+            <article class="way way--ready">
+                <div class="way-visual" id="way-ready-visual" aria-hidden="true"></div>
+                <h3 class="way-title"><a class="way-link" href="./#shelf" data-go="shelf" data-i18n="way_ready_title">Vyber hotovou</a></h3>
+                <p class="way-text" data-i18n="way_ready_text">Hotové recepty s&nbsp;vlastní potvorou, na každou chvíli dne.</p>
+                <span class="way-cta" aria-hidden="true"><span data-i18n="way_ready_cta">Naše směsi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </article>
+            <article class="way way--quiz">
+                <div class="way-visual" aria-hidden="true"><span class="way-creature"></span></div>
+                <h3 class="way-title"><a class="way-link" href="?stranka=kviz" data-page="quiz-page" data-i18n="way_quiz_title">Nech si poradit</a></h3>
+                <p class="way-text" data-i18n="way_quiz_text">Pět krátkých otázek a&nbsp;víš, co ti bude chutnat.</p>
+                <span class="way-cta" aria-hidden="true"><span data-i18n="way_quiz_cta">Spustit kvíz</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </article>
+        </div>
     </section>
 
     <section class="ready-made-section shelf-section" id="shelf" aria-labelledby="shelf-title">
@@ -245,6 +270,31 @@
         <div class="shelf">
             <div class="ready-grid"></div>
         </div>
+    </section>
+
+    <section class="story" aria-labelledby="story-title">
+        <div class="story-mosaic" aria-hidden="true">
+            <span class="tile tile--img"><img src="img/suroviny/zeleny-caj-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+            <span class="tile tile--creature tile--kraft"><img src="img/potvory/morning-window.svg" alt="" loading="lazy" decoding="async"></span>
+            <span class="tile tile--img"><img src="img/suroviny/hermanek-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+            <span class="tile tile--creature tile--leaf"><img src="img/potvory/deep-winter.svg" alt="" loading="lazy" decoding="async"></span>
+            <span class="tile tile--img"><img src="img/suroviny/skorice-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+            <span class="tile tile--creature tile--clay"><img src="img/potvory/garden-party.svg" alt="" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="story-copy">
+            <h2 class="section-title" id="story-title" data-i18n="story_title">Z&nbsp;páry a&nbsp;lístků.</h2>
+            <p class="section-lede" data-i18n="story_text">Na kraji lesa prý žije stará Moss a&nbsp;míchá směsi podle chuti. Z&nbsp;páry nad její konvicí lezou potvory a&nbsp;každá hotová směs má tu svou. My mícháme stejně poctivě: ručně a&nbsp;až po objednání.</p>
+            <a class="btn btn-quiet" href="?stranka=o-nas" data-page="about-page" data-i18n="story_cta">Víc o&nbsp;nás</a>
+        </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+        <div class="section-head">
+            <h2 class="section-title" id="how-title" data-i18n="how_title">Pět surovin. Jeden recept.</h2>
+            <p class="section-lede" id="how-lede"></p>
+        </div>
+        <ol class="formula" id="how-formula"></ol>
+        <a class="btn btn-primary how-cta" href="?stranka=namichat" data-page="product-page" data-i18n="how_cta">Začít míchat</a>
     </section>
 
     <section class="reviews-section" id="reviews-home" hidden aria-labelledby="reviews-title">
