@@ -9,7 +9,8 @@
 --  Bezpečnost stojí na Row Level Security. Web má veřejný (anon) klíč,
 --  a ten smí jen číst katalog a založit objednávku přes funkci
 --  place_order(). Měnit cokoliv smí jen přihlášený uživatel, který je
---  v tabulce admins. Samotné přihlášení nestačí.
+--  v tabulce admins. Samotné přihlášení nestačí. Zákazník s účtem vidí
+--  a mění jen svoje směsi a údaje (sekce ZÁKAZNICKÉ ÚČTY na konci).
 -- ════════════════════════════════════════════════════════════════════
 
 
@@ -1205,7 +1206,7 @@ security definer
 set search_path = public
 as $$
 declare
-    v_wait int; v_contacts int; v_names int; v_wd int; v_req int;
+    v_wait int; v_contacts int; v_names int; v_wd int; v_req int; v_acc int := 0;
 begin
     if not public.is_admin() then
         raise exception 'not_admin' using errcode = '42501';
@@ -1232,12 +1233,23 @@ begin
     get diagnostics v_req = row_count;
     -- Recenze, které se nezveřejnily (čekají nebo jsou odmítnuté), po půl roce.
     delete from public.reviews where status <> 'approved' and created_at < now() - interval '6 months';
+    -- Zákaznické účty: nepoužívané 3 roky, nebo nikdy nepotvrzené po 7 dnech
+    -- (někdo si nechal poslat kód a nepřihlásil se). Admini nikdy.
+    begin
+        delete from auth.users u
+         where not exists (select 1 from public.admins a where a.user_id = u.id)
+           and ((u.email_confirmed_at is null and u.created_at < now() - interval '7 days')
+                or coalesce(u.last_sign_in_at, u.created_at) < now() - interval '3 years');
+        get diagnostics v_acc = row_count;
+    exception when others then
+        v_acc := -1;  -- Supabase mazání nedovolil, účty zůstávají
+    end;
     -- Koš: smazané položky držíme 30 dní, pak zmizí úplně.
     if to_regclass('public.deleted_rows') is not null then
         delete from public.deleted_rows where deleted_at < now() - interval '30 days';
     end if;
     return jsonb_build_object('waitlist', v_wait, 'order_contacts', v_contacts, 'order_names', v_names,
-                              'withdrawals', v_wd, 'privacy_requests', v_req);
+                              'withdrawals', v_wd, 'privacy_requests', v_req, 'accounts', v_acc);
 end;
 $$;
 revoke all on function public.purge_expired_data() from public;
@@ -2205,3 +2217,228 @@ grant execute on function public.restore_deleted(bigint) to authenticated;
 grant execute on function public.erase_waitlist_email(text) to authenticated;
 grant execute on function public.export_backup() to authenticated;
 grant execute on function public.restore_backup(jsonb, boolean, boolean) to authenticated;
+
+
+-- ─── ZÁKAZNICKÉ ÚČTY (prosinec 2026) ───────────────────────────────
+-- Přihlášení bez hesla: zákazník zadá e-mail, Supabase mu pošle kód
+-- a odkaz. Účet je obyčejný uživatel v auth.users. Do adminu se tím
+-- nedostane: všechno administrátorské hlídá is_admin() (tabulka admins).
+--
+-- V účtu je jen to, co zákazník sám vyplní: uložené směsi a údaje pro
+-- pokladnu. Objednávky se k účtu nepřipojují, my_orders() je najde podle
+-- ověřeného e-mailu. Každý vidí a mění jen svoje řádky (auth.uid()).
+-- Účty nejsou v zálohách: bez přihlašovacích záznamů ze Supabase Auth by
+-- se stejně nedaly obnovit.
+
+create table if not exists public.customer_profiles (
+    user_id    uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+    first_name text not null default '' check (length(first_name) <= 60),
+    last_name  text not null default '' check (length(last_name) <= 60),
+    phone      text not null default '' check (length(phone) <= 30),
+    street     text not null default '' check (length(street) <= 120),
+    city       text not null default '' check (length(city) <= 80),
+    zip        text not null default '' check (length(zip) <= 12),
+    country    text not null default '' check (length(country) <= 2),
+    updated_at timestamptz not null default now()
+);
+
+create table if not exists public.customer_blends (
+    id          uuid primary key default gen_random_uuid(),
+    user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
+    name        text not null check (length(btrim(name)) between 1 and 60),
+    ingredients jsonb not null check (jsonb_typeof(ingredients) = 'array'
+                                      and jsonb_array_length(ingredients) between 1 and 5),
+    parts       jsonb check (parts is null or (jsonb_typeof(parts) = 'array'
+                                               and jsonb_array_length(parts) = jsonb_array_length(ingredients))),
+    created_at  timestamptz not null default now()
+);
+create index if not exists customer_blends_user_idx on public.customer_blends (user_id, created_at desc);
+-- my_orders() hledá podle e-mailu bez ohledu na velikost písmen.
+create index if not exists orders_email_lower_idx on public.orders (lower(email));
+
+drop trigger if exists customer_profiles_updated_at on public.customer_profiles;
+create trigger customer_profiles_updated_at before update on public.customer_profiles
+    for each row execute function public.set_updated_at();
+
+-- Nejvýš 200 uložených směsí na účet, ať tabulku nejde zahltit.
+create or replace function public.customer_blends_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+    if (select count(*) from public.customer_blends where user_id = new.user_id) >= 200 then
+        raise exception 'too_many' using errcode = 'P0001';
+    end if;
+    return new;
+end;
+$$;
+drop trigger if exists customer_blends_limit on public.customer_blends;
+create trigger customer_blends_limit before insert on public.customer_blends
+    for each row execute function public.customer_blends_limit();
+
+alter table public.customer_profiles enable row level security;
+alter table public.customer_blends   enable row level security;
+do $$
+declare t text;
+begin
+    foreach t in array array['customer_profiles', 'customer_blends'] loop
+        execute format('drop policy if exists "%s_own" on public.%I', t, t);
+        execute format('create policy "%s_own" on public.%I for all to authenticated
+                        using (user_id = auth.uid()) with check (user_id = auth.uid())', t, t);
+    end loop;
+end $$;
+revoke all on public.customer_profiles, public.customer_blends from anon;
+grant select, insert, update, delete on public.customer_profiles to authenticated;
+grant select, insert, update, delete on public.customer_blends   to authenticated;
+
+-- Ověřený e-mail přihlášeného. Bez potvrzení (třeba účet založený heslem
+-- bez ověření) vrátí null, takže cizí objednávky nikdo neuvidí.
+create or replace function public.my_verified_email()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+    select lower(u.email) from auth.users u
+     where u.id = auth.uid() and u.email_confirmed_at is not null and u.email is not null;
+$$;
+
+-- Objednávky na e-mail účtu, nejnovější nahoře. Bez kontaktních údajů.
+create or replace function public.my_orders()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare v_email text := public.my_verified_email();
+begin
+    if v_email is null then
+        raise exception 'not_signed_in' using errcode = '42501';
+    end if;
+    return coalesce((
+        select jsonb_agg(jsonb_build_object(
+                   'num', o.num, 'created_at', o.created_at, 'status', o.status,
+                   'items', (select coalesce(jsonb_agg(jsonb_build_object(
+                                 'name', i ->> 'name', 'ingredients', i -> 'ingredients', 'parts', i -> 'parts',
+                                 'weight_g', i -> 'weight_g', 'qty', i -> 'qty', 'unit_czk', i -> 'unit_czk',
+                                 'line_czk', i -> 'line_czk') order by n), '[]'::jsonb)
+                               from jsonb_array_elements(o.items) with ordinality as e(i, n)),
+                   'goods_czk', o.goods_czk, 'discount_czk', o.discount_czk, 'shipping_czk', o.shipping_czk,
+                   'payment_czk', o.payment_czk, 'gift_czk', o.gift_czk, 'total_czk', o.total_czk,
+                   'promo_code', o.promo_code, 'payment_method', o.payment_method,
+                   'shipping_method', o.shipping_method, 'shipping_name', o.shipping_name)
+               order by o.created_at desc)
+          from (select * from public.orders
+                 where lower(email) = v_email and contacts_purged_at is null
+                 order by created_at desc limit 100) o), '[]'::jsonb);
+end;
+$$;
+
+-- Zrušení účtu zákazníkem. Smaže směsi, údaje i přihlašovací záznam.
+-- Objednávky zůstávají (daně, reklamace), jen už k nim nevede žádný účet.
+-- Kdyby Supabase nedovolil smazat záznam v auth.users, zapíše se žádost
+-- o výmaz a dokončí ji admin (Authentication → Users).
+create or replace function public.delete_my_account()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    v_uid   uuid := auth.uid();
+    v_email text;
+    v_done  boolean := true;
+begin
+    if v_uid is null or public.is_admin() then
+        raise exception 'not_allowed' using errcode = '42501';
+    end if;
+    select email into v_email from auth.users where id = v_uid;
+    delete from public.customer_blends   where user_id = v_uid;
+    delete from public.customer_profiles where user_id = v_uid;
+    begin
+        delete from auth.users where id = v_uid;
+    exception when others then
+        v_done := false;
+    end;
+    insert into public.privacy_requests (email, kind, note, done_at)
+    values (coalesce(v_email, ''), 'erasure',
+            case when v_done then 'zrušení účtu na webu (směsi, údaje i přihlášení smazané)'
+                 else 'zrušení účtu na webu: směsi a údaje smazané, přihlašovací záznam smaž v Authentication → Users' end,
+            case when v_done then now() end);
+    return jsonb_build_object('ok', true, 'complete', v_done);
+end;
+$$;
+
+-- Pro administraci: je k e-mailu účet? (žádosti o přístup a výmaz)
+create or replace function public.admin_account_info(p_email text)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare u record;
+begin
+    if not public.is_admin() then
+        raise exception 'not_admin' using errcode = '42501';
+    end if;
+    select id, created_at, last_sign_in_at into u from auth.users
+     where lower(email) = lower(btrim(p_email)) limit 1;
+    if u.id is null then
+        return jsonb_build_object('exists', false);
+    end if;
+    -- Všechno, co účet obsahuje, ať jde žádost o přístup vyřídit jednou kopií.
+    return jsonb_build_object('exists', true, 'created_at', u.created_at, 'last_sign_in_at', u.last_sign_in_at,
+        'is_admin', exists (select 1 from public.admins a where a.user_id = u.id),
+        'profile', (select to_jsonb(p) - 'user_id' from public.customer_profiles p where p.user_id = u.id),
+        'blends', coalesce((select jsonb_agg(jsonb_build_object('name', b.name, 'ingredients', b.ingredients,
+                                                                'parts', b.parts, 'created_at', b.created_at)
+                                             order by b.created_at desc)
+                              from public.customer_blends b where b.user_id = u.id), '[]'::jsonb));
+end;
+$$;
+
+create or replace function public.admin_delete_account(p_email text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare v_uid uuid; v_done boolean := true;
+begin
+    if not public.is_admin() then
+        raise exception 'not_admin' using errcode = '42501';
+    end if;
+    select id into v_uid from auth.users where lower(email) = lower(btrim(p_email)) limit 1;
+    if v_uid is null then
+        return jsonb_build_object('ok', false, 'error', 'not_found');
+    end if;
+    if exists (select 1 from public.admins where user_id = v_uid) then
+        raise exception 'is_admin_account' using errcode = 'P0001';
+    end if;
+    delete from public.customer_blends   where user_id = v_uid;
+    delete from public.customer_profiles where user_id = v_uid;
+    begin
+        delete from auth.users where id = v_uid;
+    exception when others then
+        v_done := false;
+    end;
+    return jsonb_build_object('ok', true, 'complete', v_done);
+end;
+$$;
+
+revoke all on function public.my_verified_email()        from public, anon;
+revoke all on function public.my_orders()                from public, anon;
+revoke all on function public.delete_my_account()        from public, anon;
+revoke all on function public.admin_account_info(text)   from public, anon;
+revoke all on function public.admin_delete_account(text) from public, anon;
+revoke all on function public.customer_blends_limit()    from public, anon, authenticated;
+grant execute on function public.my_verified_email()        to authenticated;
+grant execute on function public.my_orders()                to authenticated;
+grant execute on function public.delete_my_account()        to authenticated;
+grant execute on function public.admin_account_info(text)   to authenticated;
+grant execute on function public.admin_delete_account(text) to authenticated;

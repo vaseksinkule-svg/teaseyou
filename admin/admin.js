@@ -261,8 +261,10 @@
     async function purgeExpired() {
         try {
             const r = await db.rpc('purge_expired_data');
-            const n = r ? Object.values(r).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
+            const n = r ? Object.values(r).reduce((a, b) => a + Math.max(0, Number(b) || 0), 0) : 0;
             if (n) toast(`Úklid osobních údajů: smazáno nebo anonymizováno ${n} záznamů po uplynutí lhůty.`);
+            // -1: Supabase nedovolil smazat staré zákaznické účty (auth.users)
+            if (r && r.accounts === -1) console.warn('[admin] Staré zákaznické účty se nepovedlo smazat, smaž je v Authentication → Users.');
         } catch (err) {
             console.warn('[admin] Úklid osobních údajů se nespustil (je spuštěný nový setup.sql?):', err);
         }
@@ -2659,7 +2661,10 @@
         ]);
         const ids = orders.map(o => o.id).filter(Number.isInteger);
         const reviews = ids.length ? await db.select('reviews', { order_id: `in.(${ids.join(',')})` }).catch(() => []) : [];
-        return { orders, waitlist, withdrawals, reviews };
+        // Zákaznický účet (od prosince 2026). Starší databáze funkci nemá.
+        const info = await db.rpc('admin_account_info', { p_email: email }).catch(() => null);
+        const account = info && info.exists ? info : null;
+        return { orders, waitlist, withdrawals, reviews, account };
     }
 
     $('#privacy-form').addEventListener('submit', async e => {
@@ -2671,17 +2676,20 @@
         try {
             const data = await findPersonalData(email);
             state.privacyFound = { email, data };
-            const n = data.orders.length + data.waitlist.length + data.withdrawals.length + data.reviews.length;
+            const n = data.orders.length + data.waitlist.length + data.withdrawals.length + data.reviews.length + (data.account ? 1 : 0);
+            const acc = data.account;
             out.innerHTML = n ? `
                 <ul class="privacy-found">
                     <li><strong>${data.orders.length}</strong> objednávek${data.orders.length ? ': ' + data.orders.map(o => esc(o.num)).join(', ') : ''}</li>
                     <li><strong>${data.waitlist.length}</strong> přihlášení k upozornění na mýdla a balzámy</li>
                     <li><strong>${data.withdrawals.length}</strong> odstoupení od smlouvy</li>
                     <li><strong>${data.reviews.length}</strong> recenzí${data.reviews.length ? ' (smazat je můžeš v záložce Recenze)' : ''}</li>
+                    <li>${acc ? `<strong>Zákaznický účet</strong> založený ${esc(formatDate(acc.created_at, false))}, naposledy přihlášený ${acc.last_sign_in_at ? esc(formatDate(acc.last_sign_in_at, false)) : 'nikdy'}: ${acc.blends.length} uložených směsí, údaje pro pokladnu ${acc.profile ? 'ano' : 'ne'}${acc.is_admin ? ' (je to tvůj admin účet)' : ''}` : 'Zákaznický účet nemá'}</li>
                 </ul>
                 <div class="privacy-actions">
                     <button type="button" class="btn btn-primary btn-small" id="privacy-export">Stáhnout kopii (JSON)</button>
                     <button type="button" class="btn btn-secondary btn-small" id="privacy-erase"${data.waitlist.length ? '' : ' disabled'}>Smazat z upozornění</button>
+                    ${acc && !acc.is_admin ? '<button type="button" class="btn btn-secondary btn-small" id="privacy-account">Zrušit účet</button>' : ''}
                 </div>
                 <p class="help">Objednávky a odstoupení mazat nejde: patří k dokladům a reklamacím. Zmizí samy podle lhůt v zásadách (kontakt po 5 letech, zbytek po 10). Zákazníkovi to napiš.</p>`
                 : `<p class="empty">K e-mailu ${esc(email)} nic nemáme. I tak mu odpověz, že o něm žádné údaje nevedeme.</p>`;
@@ -2694,6 +2702,18 @@
                 document.body.appendChild(a); a.click();
                 setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
                 try { await logPrivacyRequest(email, 'access', 'kopie stažena z administrace'); } catch (err) { fail(err); }
+            });
+            const ac = $('#privacy-account');
+            if (ac) ac.addEventListener('click', async () => {
+                if (!(await confirmDialog(`Zrušit účet ${email}? Smažou se uložené směsi, údaje i přihlášení. Objednávky zůstanou.`))) return;
+                try {
+                    const res = await db.rpc('admin_delete_account', { p_email: email });
+                    await logPrivacyRequest(email, 'erasure', res && res.complete === false
+                        ? 'zrušení účtu: směsi a údaje smazané, přihlášení smaž v Supabase → Authentication → Users'
+                        : 'zrušený zákaznický účet (směsi, údaje i přihlášení), objednávky ponechány kvůli dokladům');
+                    toast(res && res.complete === false ? 'Směsi a údaje smazané. Přihlášení smaž v Supabase (Authentication → Users).' : 'Účet zrušený.');
+                    $('#privacy-form').requestSubmit();
+                } catch (err) { fail(err); }
             });
             const er = $('#privacy-erase');
             if (er) er.addEventListener('click', async () => {

@@ -318,3 +318,50 @@ se ukáže v obchodních podmínkách a zásadách jako „platné od“ a dál 
 
 Před spuštěním: ohlášená živnost, oznámení SZPI, funkční e-mail pro zákazníky
 a zkontrolované podmínky (úkoly v *Nákup → Úkoly*).
+
+## Zákaznické účty (prosinec 2026)
+
+Zákazník se přihlásí e-mailem: Supabase mu pošle kód a odkaz, heslo není.
+V účtu vidí objednávky na svůj ověřený e-mail (`my_orders()`), uložené směsi
+(`customer_blends`) a údaje pro pokladnu (`customer_profiles`). Každý vidí jen
+svoje řádky, do administrace se tím nedostane (to hlídá tabulka `admins`).
+Zrušení účtu: `delete_my_account()` na webu, `admin_delete_account()` v záložce
+*Ochrana údajů*. Účty nepoužívané 3 roky maže `purge_expired_data()`.
+
+Bez těchhle kroků web funguje dál, jen přihlášení skončí hláškou „Přihlášení teď
+nejde“.
+
+1. **Databáze:** spusť znovu celý `setup.sql`.
+2. **Odesílání e-mailů (nutné).** Vestavěné e-maily Supabase chodí jen členům
+   týmu, nejvýš 2 za hodinu, a šablony u nich nejdou upravit. Zákazníkům je
+   potřeba vlastní SMTP: *Authentication → Emails → SMTP Settings* → zapnout
+   *Custom SMTP* a vyplnit údaje od poskytovatele (host, port, uživatel, heslo,
+   odesílatel třeba `ucet@teaseyou.cz`, jméno Wisp & Moss). Poskytovatel bude
+   chtít ověřit doménu záznamy v DNS (SPF, DKIM), ty zakládáš ty. Vyber službu
+   se servery v EU, ať nevzniká předávání mimo EU.
+3. **Přihlašování e-mailem:** *Authentication → Sign In / Providers → Email*:
+   zapnuté *Email*, *Confirm email* a *Allow new users to sign up*. Délka kódu
+   (*Email OTP Length*) 6, platnost 3600 s.
+4. **Adresy:** *Authentication → URL Configuration*: *Site URL*
+   `https://teaseyou.cz`, do *Redirect URLs* přidej `https://teaseyou.cz/**`.
+5. **Šablony:** *Authentication → Emails → Templates*. Stejný text vlož do
+   **Magic link or OTP** i **Confirm sign up** (nový zákazník dostane ten druhý):
+
+   Předmět: `Přihlášení do Wisp & Moss`
+
+   ```html
+   <p>Ahoj,</p>
+   <p>tvůj kód pro přihlášení:</p>
+   <p style="font-size:28px;font-weight:700;letter-spacing:6px">{{ .Token }}</p>
+   <p>Nebo klikni na <a href="{{ .SiteURL }}/?stranka=ucet&token_hash={{ .TokenHash }}&type=email">Přihlásit se</a>.</p>
+   <p>Kód i odkaz platí hodinu. Když ses nepřihlašoval(a), e-mail klidně smaž.</p>
+   <p>Wisp &amp; Moss · teaseyou.cz</p>
+   ```
+
+   Odkaz vede na náš web a přihlásí až stránka. Antiviry, které odkazy
+   v e-mailech zkoušejí otevřít, ho tak nespotřebují.
+6. **Vyzkoušej:** na webu Můj účet → svůj e-mail → kód. V administraci
+   *Ochrana údajů* → tvůj e-mail ukáže „Zákaznický účet“.
+
+Až bude e-mailová služba vybraná, doplní se její název do zásad ochrany osobních
+údajů (teď je tam obecně „poskytovatel e-mailové služby“).

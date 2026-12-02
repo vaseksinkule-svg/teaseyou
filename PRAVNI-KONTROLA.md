@@ -50,7 +50,7 @@ Značky: ✅ hotovo · ⏳ zbývá udělat · ➖ netýká se nás (s důvodem)
 
 | # | Bod | Stav | Podle čeho v ČR | Co je na webu / co zbývá |
 |---|---|---|---|---|
-| 16 | Kontrola služeb třetích stran | ✅ | GDPR čl. 13 a 28 | Seznam: GitHub Pages (hosting), Supabase (databáze, fotky, přihlášení admina), Zásilkovna (mapa, až po kliknutí), dopravci. Žádné SDK ani pixely. Formspree je v kódu vypnuté; kdyby se zapnulo, patří do zásad. |
+| 16 | Kontrola služeb třetích stran | ✅ ⏳ | GDPR čl. 13 a 28 | Seznam: GitHub Pages (hosting), Supabase (databáze, fotky, přihlášení admina i zákazníků), ⏳ e-mailová služba pro přihlašovací kódy (po výběru doplnit do zásad), Zásilkovna (mapa, až po kliknutí), dopravci. Žádné SDK ani pixely. Formspree je v kódu vypnuté; kdyby se zapnulo, patří do zásad. |
 | 17 | Smlouvy o zpracování (DPA) | ✅ ⏳ | GDPR čl. 28 odst. 3 | Supabase: DPA je součástí jejích podmínek včetně standardních smluvních doložek. Dopravci jsou samostatní správci. ⏳ Projít podmínky GitHubu pro Pages (jejich záznamy o návštěvách) a pro Actions, kde jsou noční zálohy. Zálohy jsou zašifrované a GitHub k nim nemá heslo, v zásadách je GitHub uvedený i jako jejich úložiště. |
 | 18 | Seznam subdodavatelů | ➖ | GDPR čl. 28 odst. 2 | Jsme správce, ne zpracovatel pro jiné firmy. Příjemce uvádíme v zásadách. |
 
@@ -108,6 +108,7 @@ Značky: ✅ hotovo · ⏳ zbývá udělat · ➖ netýká se nás (s důvodem)
 | Potvrzení objednávky | ⏳ | § 1824 a 1827 OZ | Automatický e-mail zatím není (potřebuje účet u e-mailové služby). Administrace u každé objednávky připraví potvrzení v jazyce zákazníka (zboží, ceny, doprava, platba s číslem účtu a VS, odkaz a datum znění podmínek), stačí ho odeslat. Do balíčku dávat doklad a podmínky. |
 | Platba převodem a QR | ✅ | obchodní podmínky čl. 4 | Po objednávce převodem web ukáže číslo účtu, částku, VS a QR Platbu (český standard SPAYD), když je v administraci vyplněný účet. Částka a číslo jsou z databáze. |
 | Dárek a osobní odběr | ✅ | § 1811 a 1820 OZ (cena a způsob dodání před objednáním) | Obojí se zapíná v administraci, výchozí vypnuto. Cena dárkového balení i místo odběru se ukážou v pokladně před odesláním a jsou v podmínkách (čl. 4 a 5, znění z 9. 11. 2026). Vzkaz na kartičku je osobní údaj, maže se s kontakty po 5 letech. |
+| Zákaznický účet | ✅ ⏳ | GDPR čl. 6 odst. 1 písm. b), čl. 13, 17; § 89 odst. 3 zákona č. 127/2005 Sb. | Od 2. 12. 2026. Přihlášení kódem z e-mailu, bez hesla. V zásadách řádek Zákaznický účet, v podmínkách čl. 10, token přihlášení v tabulce Co si web pamatuje (technicky nutný, bez souhlasu). Zrušení účtu na webu i v administraci, staré účty maže úklid. ⏳ Vlastní SMTP a jeho název do zásad. |
 
 ## Před spuštěním prodeje
 
