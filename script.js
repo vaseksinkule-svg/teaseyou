@@ -47,7 +47,7 @@ const TRANSLATIONS = {
         /* Quiz strip */
         /* Stats */
         /* How it works */
-        how_title:          'How it works',
+        how_title:          'Five ingredients. One recipe.',
         /* FAQ */
         faq_title:          'Frequently asked',
         faq_q1:             'How long does delivery take?',
@@ -316,7 +316,7 @@ const TRANSLATIONS = {
         /* Quiz strip */
         /* Stats */
         /* How it works */
-        how_title:          'Jak to funguje',
+        how_title:          'Pět surovin. Jeden recept.',
         /* FAQ */
         faq_title:          'Časté otázky',
         faq_q1:             'Jak dlouho trvá doručení?',
@@ -3992,6 +3992,24 @@ Object.assign(TRANSLATIONS.cs, {
     hero_title:        'Namixuj si svoji směs.',
     hero_lede:         'Vyber až pět surovin a poměr, jaký chceš. Směs namícháme až po objednání a pošleme ti ji v sáčku se jménem, které jí dáš.',
     hero_quiz_link:    'Nevíš, co vybrat? Poradí ti kvíz',
+    usp_aria:          'Proč u nás',
+    usp_1:             'Mícháme až po objednání',
+    usp_2:             'Až pět surovin v jedné směsi',
+    usp_3:             'Každá hotová směs má svou potvoru',
+    ways_title:        'Odkud začneš?',
+    ways_lede:         'Namíchej si vlastní, vyber hotovou, nebo se nech vést kvízem.',
+    way_mix_title:     'Namíchej si vlastní',
+    way_mix_text:      'Až pět surovin, poměr podle sebe a tvoje jméno na sáčku.',
+    way_mix_cta:       'Do mixéru',
+    way_ready_title:   'Vyber hotovou',
+    way_ready_text:    'Hotové recepty s vlastní potvorou, na každou chvíli dne.',
+    way_ready_cta:     'Naše směsi',
+    way_quiz_title:    'Nech si poradit',
+    way_quiz_text:     'Pět krátkých otázek a víš, co ti bude chutnat.',
+    way_quiz_cta:      'Spustit kvíz',
+    story_title:       'Z páry a lístků.',
+    story_text:        'Na kraji lesa prý žije stará Moss a míchá směsi podle chuti. Z páry nad její konvicí lezou potvory a každá hotová směs má tu svou. My mícháme stejně poctivě: ručně a až po objednání.',
+    story_cta:         'Víc o nás',
     how_result_note:   'Namícháme po objednání, obvykle odešleme do 24 hodin.',
     hero_pick:         'Chci tuhle',
     hero_shuffle:      'Zamíchat jinak',
@@ -4038,6 +4056,24 @@ Object.assign(TRANSLATIONS.en, {
     hero_title:        'Mix your own blend.',
     hero_lede:         'Pick up to five ingredients and any ratio you like. We blend it after you order and send it in a pouch with the name you give it.',
     hero_quiz_link:    'Not sure what to pick? Take the quiz',
+    usp_aria:          'Why us',
+    usp_1:             'Blended after you order',
+    usp_2:             'Up to five ingredients per blend',
+    usp_3:             'Every ready blend has its own creature',
+    ways_title:        'Where do you start?',
+    ways_lede:         'Mix your own, pick a ready blend, or let the quiz guide you.',
+    way_mix_title:     'Mix your own',
+    way_mix_text:      'Up to five ingredients, your own ratio and your name on the pouch.',
+    way_mix_cta:       'Open the mixer',
+    way_ready_title:   'Pick a ready blend',
+    way_ready_text:    'Ready recipes, each with its own creature, for every time of day.',
+    way_ready_cta:     'Our blends',
+    way_quiz_title:    'Get a suggestion',
+    way_quiz_text:     'Five short questions and you will know what you will enjoy.',
+    way_quiz_cta:      'Take the quiz',
+    story_title:       'Made of steam and leaves.',
+    story_text:        'Legend has it that old Moss lives at the edge of the forest and mixes blends by taste. Creatures climb out of the steam above her kettle, and every ready blend has one of its own. We mix the same honest way: by hand, and only once you order.',
+    story_cta:         'More about us',
     how_result_note:   'Blended after you order, usually shipped within 24 hours.',
     hero_pick:         'I want this one',
     hero_shuffle:      'Shuffle',
@@ -4636,7 +4672,7 @@ document.addEventListener('click', e => {
     if (again) again.focus();
 });
 /* Jak široký je sáček na stránce, aby si prohlížeč vybral správnou velikost. */
-const POUCH_RENDER_SIZES = { 'pouch--xs': '64px', 'pouch--sm': '112px', 'pouch--about': '216px', 'pouch--mixer': '240px', 'pouch--final': '210px' };
+const POUCH_RENDER_SIZES = { 'pouch--xs': '64px', 'pouch--sm': '112px', 'pouch--way': '150px', 'pouch--about': '216px', 'pouch--mixer': '240px', 'pouch--final': '210px' };
 
 /* Sáček s etiketou: jméno, suroviny s podílem (od největšího) a gramáž.
    render: cesta k renderu hotové směsi (pouchRenderFor), jinak se kreslí. */
@@ -4770,6 +4806,21 @@ function renderHow() {
         + `<li class="formula-item formula-result"><span class="formula-op" aria-hidden="true">=</span>`
         + `<span class="formula-pouch">${pouchHtml({ name: t('how_pouch_name'), codes, parts, size: 'pouch--xs' })}</span>`
         + `<span class="formula-text"><strong>${escHtml(t('how_pouch_name'))}</strong><span>${escHtml(t('how_result_note'))}</span></span></li>`;
+}
+/* Odkud začneš: vlastní sáček s etiketou a dvě hotové směsi s potvorou */
+function renderWays() {
+    const mix = document.getElementById('way-mix-visual');
+    if (mix) {
+        const codes = ['Green Tea', 'Strawberry', 'Lemon'].filter(c => ingByCode(c));
+        mix.innerHTML = pouchHtml({ name: t('how_pouch_name'), codes, parts: codes.map(c => defaultParts(ingByCode(c))), size: 'pouch--way' });
+    }
+    const ready = document.getElementById('way-ready-visual');
+    if (ready && catalogBlends.length) {
+        const pick = ['deep_winter', 'morning_window'].map(id => catalogBlends.find(b => b.id === id)).filter(Boolean);
+        const blends = pick.length === 2 ? pick : catalogBlends.slice(0, 2);
+        ready.innerHTML = blends.map(b => pouchHtml({ name: b.name, codes: b.ingredients, parts: b.parts, size: 'pouch--way',
+            band: momentOf(b), render: pouchRenderFor(b) })).join('');
+    }
 }
 function goToShelf() {
     const onHome = document.getElementById('home-page')?.classList.contains('active');
@@ -5116,6 +5167,7 @@ function refreshRedesign() {
     renderHero(heroBlendId, false);
     renderHeroNote();
     renderHow();
+    renderWays();
     updateMixerUI();
 }
 
@@ -5123,6 +5175,7 @@ function initRedesign() {
     renderHero(null, false);
     renderHeroNote();
     renderHow();
+    renderWays();
     renderPriceOptions();
     document.getElementById('hero-shuffle')?.addEventListener('click', shuffleHero);
     document.getElementById('mixer-next')?.addEventListener('click', mixerNext);

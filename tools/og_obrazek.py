@@ -38,7 +38,7 @@ HTML = """
 <div class="og-logo"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></div>
 <h1>Namixuj si svoji směs.</h1>
 <p>Vyber až pět surovin a&nbsp;poměr, jaký chceš. Směs namícháme až po objednání.</p>
-<div class="og-tag">Každá směs má svou potvoru</div>
+<div class="og-tag">Každá hotová směs má svou potvoru</div>
 <div class="og-pouch og-l" id="og-l"></div>
 <div class="og-pouch og-r" id="og-r"></div>
 """
