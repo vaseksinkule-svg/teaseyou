@@ -1,4 +1,4 @@
-/* Tease you — malý klient pro Supabase.
+/* Wisp & Moss — malý klient pro Supabase.
  *
  * Bez knihovny a bez buildu, stejně jako zbytek webu. Umí přesně to, co
  * potřebuje web a administrace: číst a zapisovat tabulky (PostgREST),

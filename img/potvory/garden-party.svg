@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Jahoda s večírkovou čepičkou a otevřenou pusou, kolem konfety</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<rect x="36" y="58" width="12" height="6" fill="#1f3a22" transform="rotate(30 42 61)"/>
+<rect x="70" y="26" width="12" height="6" fill="#1f3a22" transform="rotate(-20 76 29)"/>
+<rect x="282" y="146" width="12" height="6" fill="#1f3a22" transform="rotate(50 288 149)"/>
+<rect x="28" y="300" width="12" height="6" fill="#1f3a22" transform="rotate(-35 34 303)"/>
+<rect x="290" y="300" width="12" height="6" fill="#1f3a22" transform="rotate(20 296 303)"/>
+<rect x="258" y="420" width="12" height="6" fill="#1f3a22" transform="rotate(-50 264 423)"/>
+<path d="M60 178 C 60 118, 130 106, 176 128 C 222 106, 300 118, 300 178 C 300 266, 222 334, 180 366 C 138 334, 60 266, 60 178 Z" fill="#1f3a22"/>
+<path d="M178 128 L146 86 L168 112 L176 72 L186 112 L210 86 Z" fill="#1f3a22"/>
+<path d="M198 92 L240 24 L256 104 Z" fill="#ffffff" stroke="#1f3a22" stroke-width="4" stroke-linejoin="round"/>
+<path d="M214 70 L246 76 M226 50 L250 54" fill="none" stroke="#1f3a22" stroke-width="3" stroke-linecap="round"/>
+<circle cx="240" cy="22" r="7" fill="#1f3a22"/>
+<ellipse cx="96" cy="180" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="264" cy="180" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="110" cy="250" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="250" cy="250" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="156" cy="302" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="204" cy="302" rx="3" ry="5" fill="#ffffff"/>
+<ellipse cx="180" cy="338" rx="3" ry="5" fill="#ffffff"/>
+<circle cx="146" cy="196" r="18" fill="#ffffff"/>
+<circle cx="214" cy="196" r="18" fill="#ffffff"/>
+<circle cx="146" cy="190" r="8" fill="#1f3a22"/>
+<circle cx="214" cy="190" r="8" fill="#1f3a22"/>
+<path d="M150 236 Q180 270 210 236 Z" fill="#ffffff"/>
+</svg>

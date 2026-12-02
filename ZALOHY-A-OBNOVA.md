@@ -1,7 +1,7 @@
 # Zálohy a obnova: ochrana před ztrátou dat
 
 Kontrola podle checklistu „Protect Your App from Data Loss“ (20 opatření), přepočítaná
-na Tease you: statický web na GitHub Pages, databáze a fotky v Supabase (bezplatný plán),
+na Wisp & Moss: statický web na GitHub Pages, databáze a fotky v Supabase (bezplatný plán),
 jeden nebo dva lidé v administraci.
 
 - **Stav ke dni:** 7. 11. 2026

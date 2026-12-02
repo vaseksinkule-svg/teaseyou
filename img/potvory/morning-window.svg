@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Ranní slunce z lístků s okem jako plátek citronu</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(-100 250 250)"/>
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(-70 250 250)"/>
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(-40 250 250)"/>
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(-10 250 250)"/>
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(20 250 250)"/>
+<ellipse cx="250" cy="112" rx="20" ry="44" fill="#1f3a22" transform="rotate(50 250 250)"/>
+<circle cx="250" cy="250" r="104" fill="#1f3a22"/>
+<circle cx="212" cy="236" r="30" fill="#ffffff"/>
+<circle cx="212" cy="236" r="25" fill="none" stroke="#1f3a22" stroke-width="3"/>
+<path d="M212 236 L212 211 M212 236 L230 218 M212 236 L237 236 M212 236 L230 254 M212 236 L212 261 M212 236 L194 254 M212 236 L187 236 M212 236 L194 218" fill="none" stroke="#1f3a22" stroke-width="2.5"/>
+<circle cx="212" cy="236" r="5" fill="#1f3a22"/>
+<circle cx="282" cy="222" r="18" fill="#ffffff"/>
+<circle cx="278" cy="226" r="8" fill="#1f3a22"/>
+<circle cx="281" cy="222" r="2.5" fill="#ffffff"/>
+<path d="M196 296 Q240 330 286 292" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+</svg>

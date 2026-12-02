@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Soustředěná potvora s vlasy z citronové trávy</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M70 156 L56 -10 L86 146 Z M102 134 L96 -20 L118 130 Z M138 122 L142 -20 L156 120 Z M174 118 L190 -10 L194 120 Z M210 122 L236 -6 L228 128 Z M244 136 L280 8 L262 146 Z" fill="#1f3a22"/>
+<path d="M40 210 C 40 146, 84 114, 165 114 C 246 114, 290 146, 290 210 C 290 286, 242 324, 165 324 C 88 324, 40 286, 40 210 Z" fill="#1f3a22"/>
+<circle cx="128" cy="206" r="27" fill="#ffffff"/>
+<circle cx="134" cy="210" r="11" fill="#1f3a22"/>
+<circle cx="138" cy="204" r="3.5" fill="#ffffff"/>
+<path d="M96 170 L158 182" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M188 204 L232 208" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M186 182 L236 176" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<path d="M138 268 L198 264" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+</svg>

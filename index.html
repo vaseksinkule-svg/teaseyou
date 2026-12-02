@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tease you – Namíchej si vlastní čaj</title>
+    <title>Wisp &amp; Moss – Namíchej si vlastní čaj</title>
     <meta name="description" content="Namíchej si vlastní sypaný čaj až z&nbsp;pěti surovin v&nbsp;poměru, jaký chceš. Mícháme až po objednání. Doprava zdarma nad 500&nbsp;Kč.">
-    <meta property="og:title" content="Tease you – Namíchej si vlastní čaj">
+    <meta property="og:title" content="Wisp &amp; Moss – Namíchej si vlastní čaj">
     <meta property="og:description" content="Namíchej si vlastní sypaný čaj až z&nbsp;pěti surovin v&nbsp;poměru, jaký chceš. Mícháme až po objednání. Doprava zdarma nad 500&nbsp;Kč.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://teaseyou.cz/">
-    <meta property="og:image" content="https://teaseyou.cz/og-image.jpg?v=4">
+    <meta property="og:image" content="https://teaseyou.cz/og-image.jpg?v=5">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tease you: Namíchej si čaj. Pojmenuj ho. Dva papírové sáčky s vlastními jmény směsí.">
-    <meta property="og:site_name" content="Tease you">
+    <meta property="og:image:alt" content="Wisp &amp; Moss: Namíchej si čaj. Kraftové sáčky s potvorami z páry a lístků.">
+    <meta property="og:site_name" content="Wisp &amp; Moss">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:locale:alternate" content="sk_SK">
     <meta property="og:locale:alternate" content="en_GB">
@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/unbounded-cs-sk-600-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-cs-sk-400-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=28">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,21 +69,21 @@
     <!-- defer: skripty nebrzdí vykreslení stránky. Přednost při stahování (fetchpriority)
          jsem zkoušel a první vykreslení to zpomalilo, protože pak soupeří se styly. -->
     <script defer src="config.js"></script>
-    <script defer src="db.js?v=27"></script>
-    <script defer src="i18n-sk.js?v=27"></script>
-    <script defer src="bank.js?v=27"></script>
-    <script defer src="recipe.js?v=27"></script>
-    <script defer src="icons.js?v=27"></script>
-    <script defer src="script.js?v=27"></script>
+    <script defer src="db.js?v=28"></script>
+    <script defer src="i18n-sk.js?v=28"></script>
+    <script defer src="bank.js?v=28"></script>
+    <script defer src="recipe.js?v=28"></script>
+    <script defer src="icons.js?v=28"></script>
+    <script defer src="script.js?v=28"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "OnlineStore",
-        "name": "Tease you",
+        "name": "Wisp & Moss",
         "description": "Namíchej si vlastní sypaný čaj až z pěti surovin v poměru, jaký chceš. Mícháme až po objednání.",
         "url": "https://teaseyou.cz/",
         "logo": "https://teaseyou.cz/icon-512.png",
-        "image": "https://teaseyou.cz/og-image.jpg?v=4",
+        "image": "https://teaseyou.cz/og-image.jpg?v=5",
         "email": "hello@teaseyou.cz",
         "areaServed": ["CZ", "SK"]
     }
@@ -133,7 +133,7 @@
 <div id="sidebar-overlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
 <nav id="sidebar" class="sidebar" aria-label="Menu">
     <div class="sidebar-head">
-        <span class="sidebar-logo">Tease you</span>
+        <span class="sidebar-logo"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></span>
         <button class="icon-btn sidebar-close" onclick="closeSidebar()" aria-label="Zavřít" data-i18n-aria="aria_close">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -169,7 +169,7 @@
         <button class="icon-btn nav-menu-icon" onclick="openSidebar()" aria-label="Menu" data-i18n-aria="aria_menu" aria-expanded="false" aria-controls="sidebar">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
         </button>
-        <a class="nav-logo" href="./" data-page="home-page">Tease you</a>
+        <a class="nav-logo" href="./" data-page="home-page"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></a>
         <nav class="nav-links" aria-label="Hlavní navigace" data-i18n-aria="aria_main_nav">
             <a href="?stranka=namichat" data-page="product-page" data-i18n="nav_mix">Namíchat</a>
             <a href="./#shelf" data-go="shelf" data-i18n="nav_shelf">Naše směsi</a>
@@ -261,6 +261,7 @@
             <h2 id="quizband-title" data-i18n="quizband_title">Nevíš, co by ti chutnalo?</h2>
             <p data-i18n="quizband_text">Pět krátkých otázek a&nbsp;doporučíme ti směs podle toho, kdy čaj piješ a&nbsp;jaké chutě máš v&nbsp;oblibě.</p>
         </div>
+        <span class="band-creature" aria-hidden="true"></span>
         <a class="btn btn-lg" href="?stranka=kviz" data-page="quiz-page" data-i18n="quizband_btn">Spustit kvíz</a>
     </section>
 
@@ -687,8 +688,9 @@
             <p class="page-lede" data-i18n="about_hero_subtitle">Každému chutná jiný. Proto si u&nbsp;nás každý míchá ten svůj.</p>
         </header>
         <div class="prose">
-            <p data-i18n="about_story_p1">Tease you začalo jako maturitní práce. Zakladatel kvůli ní měsíce obcházel čajovny a&nbsp;zjišťoval, proč se k&nbsp;některému šálku vracíš a&nbsp;k&nbsp;jinému ne.</p>
+            <p data-i18n="about_story_p1">Wisp &amp; Moss vzniklo jako maturitní práce. Zakladatel kvůli ní měsíce obcházel čajovny a&nbsp;zjišťoval, proč se k&nbsp;některému šálku vracíš a&nbsp;k&nbsp;jinému ne.</p>
             <p data-i18n="about_story_p2">Vyšlo mu, že to za tebe nikdo neurčí. Proto tu není jedna „nejlepší“ směs, ale mixér: vybereš základ, příchuť a&nbsp;doplněk, nastavíš poměr a&nbsp;směs pojmenuješ.</p>
+            <p data-i18n="about_story_p3">A&nbsp;ty potvory na sáčcích? Na kraji lesa prý žije stará Moss. Míchá směsi podle chuti a&nbsp;z&nbsp;páry nad její konvicí lezou malé potvory, wispové. Každá hotová směs má toho svého a&nbsp;najdeš ho na sáčku.</p>
             <p class="prose-callout" data-i18n="about_callout_text">Každou směs mícháme až po objednání. Ne dřív.</p>
         </div>
         <div class="facts">
@@ -718,7 +720,7 @@
         <h1 class="page-title">Obchodní podmínky</h1>
         <p class="legal-lang-note" data-legal-note hidden></p>
         <div class="legal-body">
-            <p class="legal-lede">Platí pro nákup v e-shopu Tease you na adrese <span data-shop="url">vaseksinkule-svg.github.io/teaseyou</span>. Píšeme je co nejsrozumitelněji. Kde to jde, odkazujeme na zákon, aby bylo jasné, odkud pravidlo pochází.</p>
+            <p class="legal-lede">Platí pro nákup v e-shopu Wisp &amp; Moss na adrese <span data-shop="url">vaseksinkule-svg.github.io/teaseyou</span>. Píšeme je co nejsrozumitelněji. Kde to jde, odkazujeme na zákon, aby bylo jasné, odkud pravidlo pochází.</p>
 
             <h2>1. Kdo prodává</h2>
             <dl class="legal-facts">
@@ -1014,7 +1016,7 @@
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
-            <div class="footer-logo">Tease you</div>
+            <div class="footer-logo"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></div>
             <p class="footer-tagline" data-i18n="footer_tagline2">Čajové směsi na míru, míchané až po objednání.</p>
             <div class="footer-socials">
                 <a href="#" class="social-icon" aria-label="Instagram" onclick="showSocialComingSoon(event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Líné jablko s ospalýma očima a skořicí v puse jako párátko</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M40 250 C 40 150, 130 122, 200 152 C 270 122, 360 150, 360 250 C 360 350, 270 382, 200 362 C 130 382, 40 350, 40 250 Z" fill="#1f3a22"/>
+<path d="M200 152 C 196 124, 204 104, 214 88" fill="none" stroke="#1f3a22" stroke-width="8" stroke-linecap="round"/>
+<path d="M212 94 C 238 70, 270 76, 286 92 C 262 110, 236 110, 212 94 Z" fill="#1f3a22"/>
+<path d="M222 94 L276 92" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M128 238 A22 22 0 0 0 172 238 Z" fill="#ffffff"/>
+<path d="M222 232 A22 22 0 0 0 266 232 Z" fill="#ffffff"/>
+<circle cx="152" cy="247" r="7" fill="#1f3a22"/>
+<circle cx="246" cy="241" r="7" fill="#1f3a22"/>
+<path d="M168 296 Q196 308 222 294" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<path d="M216 296 L290 272" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+<path d="M221 294 L285 274" fill="none" stroke="#1f3a22" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M290 176 L304 176 L290 190 L304 190 M312 158 L322 158 L312 168 L322 168" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

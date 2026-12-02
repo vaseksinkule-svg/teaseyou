@@ -1,5 +1,6 @@
-Písma Unbounded a Albert Sans, uložená přímo na webu, aby se návštěvníkům nenačítala z Googlu.
-Obě jsou pod licencí SIL Open Font License 1.1 (text níže).
+Písma Unbounded, Albert Sans a Fraunces, uložená přímo na webu, aby se návštěvníkům nenačítala z Googlu.
+Všechna jsou pod licencí SIL Open Font License 1.1 (text níže).
+Z Fraunces (SemiBold Italic) je na webu jen znak & v logu (fraunces-amp-600-italic.woff2, podmnožina písma).
 
 == Unbounded ==
 Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
@@ -98,5 +99,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 == Albert Sans ==
 Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans) AlbertSans-Italic[wght].ttf: Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+== Fraunces ==
+Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

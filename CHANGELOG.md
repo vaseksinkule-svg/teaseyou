@@ -6,6 +6,20 @@ takže se řadí podle data.
 
 ## Nezveřejněno
 
+### Nové jméno: Wisp & Moss (2. 12. 2026)
+- Obchod se jmenuje Wisp & Moss (dřív Tease you): logo, titulky stránek,
+  náhled pro sdílení, ikony, e-maily, administrace, etikety a právní texty.
+  Adresa teaseyou.cz, e-mail a uložené košíky zůstávají.
+- Každá hotová směs má na sáčku svou potvoru z páry a lístků, tištěnou
+  přes kraft jednou tmavou barvou. Sáčky v polici, na úvodu, na detailu,
+  v košíku, v kvízu i na stránce O nás. Potvory jsou zatím skici, finální
+  kresby dodá Václav.
+- Na stránce O nás je krátký příběh o staré Moss a jejích potvorách.
+- Zvědavá potvora vykukuje z pruhu s kvízem, na stránce 404 a offline.
+- Nová ikona webu (potvora s lístkem) a náhled pro sdílení
+  (`og-image.jpg?v=5`), který skládá přímo web (`tools/og_obrazek.py`).
+- Znak & v logu je z písma Fraunces (SIL OFL), na web jde jen ten jeden znak.
+
 ### Sáček z papíru a se skutečným stínem (27. 11. 2026)
 - Sáček má kraftovou texturu: skvrnitost, vlákna, drobné tečky a matný
   povrch. Papír je jemně zmačkaný a na boku má přehyb, takže už nepůsobí

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Plachtící potvora jako rejnok s ploutvemi z mátových lístků a dlouhým ocasem</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M24 96 Q60 84 98 96 M230 52 Q268 40 304 54 M40 330 Q80 318 118 330" fill="none" stroke="#1f3a22" stroke-width="4" stroke-linecap="round"/>
+<path d="M-30 236 C 50 176, 116 128, 168 128 C 220 128, 270 160, 350 128 C 322 208, 262 254, 200 264 C 150 272, 60 282, -30 304 Z" fill="#1f3a22"/>
+<path d="M212 262 C 244 320, 204 364, 262 420 C 300 458, 282 500, 322 540" fill="none" stroke="#1f3a22" stroke-width="6" stroke-linecap="round"/>
+<path d="M110 270 Q130 316 104 342 Q92 308 110 270 Z" fill="#1f3a22"/>
+<path d="M250 252 Q290 270 296 306 Q262 296 250 252 Z" fill="#1f3a22"/>
+<path d="M109 282 L106 330 M257 262 L288 298" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="150" cy="176" r="16" fill="#ffffff"/>
+<circle cx="204" cy="172" r="16" fill="#ffffff"/>
+<circle cx="156" cy="178" r="7" fill="#1f3a22"/>
+<circle cx="210" cy="174" r="7" fill="#1f3a22"/>
+<path d="M162 210 Q180 222 198 210" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

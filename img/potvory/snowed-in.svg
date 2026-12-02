@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Oblak páry se dvěma očima, který odkapává dolů, pod ním vločky</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M-20 -20 L340 -20 L340 230 C 318 268 290 250 270 278 C 250 306 212 282 190 310 C 168 338 128 304 104 330 C 80 356 40 322 18 350 C 6 362 -10 356 -20 350 Z" fill="#1f3a22"/>
+<circle cx="152" cy="346" r="11" fill="#1f3a22"/>
+<circle cx="146" cy="374" r="6" fill="#1f3a22"/>
+<circle cx="58" cy="376" r="8" fill="#1f3a22"/>
+<circle cx="284" cy="300" r="7" fill="#1f3a22"/>
+<path d="M60 74 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M268 92 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="118" cy="176" r="28" fill="#ffffff"/>
+<circle cx="212" cy="160" r="28" fill="#ffffff"/>
+<circle cx="110" cy="186" r="12" fill="#1f3a22"/>
+<circle cx="204" cy="170" r="12" fill="#1f3a22"/>
+<circle cx="114" cy="181" r="3.5" fill="#ffffff"/>
+<circle cx="208" cy="165" r="3.5" fill="#ffffff"/>
+<circle cx="166" cy="226" r="9" fill="#ffffff"/>
+<path d="M258 420 L258 444 M247.6 426 L268.4 438 M247.6 438 L268.4 426" fill="none" stroke="#1f3a22" stroke-width="3" stroke-linecap="round"/>
+<path d="M294 468 L294 486 M286.2 472.5 L301.8 481.5 M286.2 481.5 L301.8 472.5" fill="none" stroke="#1f3a22" stroke-width="3" stroke-linecap="round"/>
+<path d="M246 500 L246 516 M239.1 504 L252.9 512 M239.1 512 L252.9 504" fill="none" stroke="#1f3a22" stroke-width="3" stroke-linecap="round"/>
+</svg>

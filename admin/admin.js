@@ -1,4 +1,4 @@
-/* Tease you — administrace.
+/* Wisp & Moss — administrace.
  *
  * Mluví přímo se Supabase přes ../db.js. Co smí kdo měnit, hlídá databáze
  * (Row Level Security v supabase/setup.sql), ne tenhle soubor — i kdyby
@@ -2241,7 +2241,7 @@
                     acceptBackup(data);
                 }
             } catch (_) {
-                toast('Tohle není záloha z administrace Tease you.', true);
+                toast('Tohle není záloha z administrace Wisp & Moss.', true);
             }
         }
         previewRestore();
@@ -2388,7 +2388,7 @@
             iban && Bank.czAccount(iban) ? `IBAN: ${Bank.formatIban(iban)}` : null,
             `${L.amount}: ${money(o.total_czk)}`, `${L.vs}: ${o.id}`, L.payNote,
         ] : ['', pickup ? L.pickupNote : L.codNote];
-        const seller = [st.seller_name || 'Tease you', st.seller_ico ? `IČO ${st.seller_ico}` : null, st.seller_address || null]
+        const seller = [st.seller_name || 'Wisp & Moss', st.seller_ico ? `IČO ${st.seller_ico}` : null, st.seller_address || null]
             .filter(Boolean).join(', ');
         const body = [
             `${L.hi} ${o.first_name},`, '',
@@ -2414,7 +2414,7 @@
 
     function withdrawalMail(w) {
         const when = formatDate(w.created_at);
-        const sellerName = (state.settings && state.settings.seller_name) || 'Tease you';
+        const sellerName = (state.settings && state.settings.seller_name) || 'Wisp & Moss';
         const address = (state.settings && state.settings.seller_address) || '[adresa]';
         const body = [
             `Dobrý den,`, '',

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Spící srpek měsíce se střapci levandule</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<circle cx="110" cy="90" r="150" fill="#1f3a22"/>
+<circle cx="172" cy="36" r="132" fill="#ffffff"/>
+<path d="M50 188 Q64 198 78 188" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<path d="M120 210 Q134 220 148 210" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<path d="M88 224 Q98 231 108 224" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M200 206 L214 300" fill="none" stroke="#1f3a22" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="206" cy="240" rx="5" ry="8" fill="#1f3a22" transform="rotate(-8 206 240)"/>
+<ellipse cx="209" cy="258" rx="5" ry="8" fill="#1f3a22" transform="rotate(-8 209 258)"/>
+<ellipse cx="212" cy="276" rx="5" ry="8" fill="#1f3a22" transform="rotate(-8 212 276)"/>
+<ellipse cx="214" cy="294" rx="5" ry="8" fill="#1f3a22" transform="rotate(-8 214 294)"/>
+<path d="M232 175 L256 262" fill="none" stroke="#1f3a22" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="240" cy="205" rx="5" ry="8" fill="#1f3a22" transform="rotate(-15 240 205)"/>
+<ellipse cx="245" cy="222" rx="5" ry="8" fill="#1f3a22" transform="rotate(-15 245 222)"/>
+<ellipse cx="250" cy="240" rx="5" ry="8" fill="#1f3a22" transform="rotate(-15 250 240)"/>
+<ellipse cx="255" cy="258" rx="5" ry="8" fill="#1f3a22" transform="rotate(-15 255 258)"/>
+<path d="M262 84 L265.6 92.4 L274 96 L265.6 99.6 L262 108 L258.4 99.6 L250 96 L258.4 92.4 Z" fill="#1f3a22"/>
+<path d="M292 142 L294.4 147.6 L300 150 L294.4 152.4 L292 158 L289.6 152.4 L284 150 L289.6 147.6 Z" fill="#1f3a22"/>
+<path d="M280 323 L282.1 327.9 L287 330 L282.1 332.1 L280 337 L277.9 332.1 L273 330 L277.9 327.9 Z" fill="#1f3a22"/>
+</svg>

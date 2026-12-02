@@ -1,4 +1,4 @@
-/* Service worker pro Tease you.
+/* Service worker pro Wisp & Moss.
  *
  * Pravidlo číslo jedna: po nasazení nesmí nikdo zůstat viset na starém
  * script.js. Proto se HTML tahá vždycky ze sítě a statika se sice servíruje
@@ -10,7 +10,7 @@
  * verzi stylů a skriptů.
  */
 
-const VERSION = 'v27';
+const VERSION = 'v28';
 const CACHE = `teaseyou-${VERSION}`;
 
 // Styly a skripty mají v HTML adresu s verzí (style.css?v=23). Nové HTML si
@@ -33,7 +33,9 @@ const PRECACHE = [
     './fonts/unbounded-latin-600-700.woff2',
     './fonts/unbounded-cs-sk-600-700.woff2',
     './fonts/albert-sans-latin-400-700.woff2',
-    './fonts/albert-sans-cs-sk-400-700.woff2'
+    './fonts/albert-sans-cs-sk-400-700.woff2',
+    './fonts/fraunces-amp-600-italic.woff2',
+    './img/potvory/zvedava.svg'
 ];
 
 self.addEventListener('install', event => {

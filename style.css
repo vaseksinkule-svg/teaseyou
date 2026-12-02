@@ -75,12 +75,22 @@
 }
 
 /* =============================================
-   TEASE YOU — style.css
+   WISP & MOSS — style.css
    Značka: krémová, inkoustová, lesní zelená a kraftový papír.
-   Unbounded na logo a nadpisy, Albert Sans na text. Úvod je celý
-   v lesní zelené. Hlavní motiv je kraftový sáček s etiketou, na které
-   je jméno směsi.
+   Unbounded na logo a nadpisy, Albert Sans na text, v logu kurzívní
+   ampersand. Úvod je celý v lesní zelené. Hlavní motiv je kraftový sáček
+   s potvorou z páry a lístků přes celou přední stěnu a s etiketou.
    ============================================= */
+
+/* Ampersand v logu Wisp & Moss: Fraunces Italic 600 (OFL), jen znak „&“ (1 kB). */
+@font-face {
+    font-family: 'Amp';
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+    src: url(fonts/fraunces-amp-600-italic.woff2) format('woff2');
+    unicode-range: U+0026;
+}
 
 /* ─── TOKENY ─────────────────────────────────── */
 :root {
@@ -102,6 +112,7 @@
     --on-forest:  #f5f1e9;
     --warn:       #9a4a1c;
     --warn-pale:  #fbefe6;
+    --rust:       #b4652e;  /* ampersand v logu */
 
     --head:    'Unbounded', 'Arial Black', system-ui, sans-serif;
     --sans:    'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -205,6 +216,9 @@ a { color: var(--forest); }
 .font-cosmico { font-family: var(--serif); }
 .font-chaos { font-family: var(--sans); }
 .logo { font-family: var(--display); letter-spacing: -.03em; line-height: .95; }
+/* Logo Wisp & Moss: kurzívní patkový ampersand v rezavé barvě. */
+.wm { white-space: nowrap; }   /* jeden kus i ve flexu, ať nezmizí mezery kolem & */
+.amp { font-family: 'Amp', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.12em; letter-spacing: 0; color: var(--rust); padding-inline: .04em; }
 /* Nadpisy a logo: Unbounded, široké a zaoblené */
 .section-title, .hero-title, .step-question, .quiz-band h2, .modal-title, .page-title, .page-cta p {
     font-family: var(--head);
@@ -640,6 +654,47 @@ body.dark .pouch-label .ing-ico {
 .pouch--mixer { --w: 240px; }
 .pouch--final { --w: min(52vw, 210px); }
 
+/* Hotová směs: potvora vytištěná přes celou přední stěnu a malá etiketa
+   vlevo dole (jako u výběrové kávy). Potvora je SVG v jedné barvě, multiply
+   ji „vytiskne“ na kraft (prosvítá papír i světlo renderu), maska z renderu
+   ji ořízne na tvar sáčku. Perspektivu stěny i etikety dopočítá
+   warpPouchLabel ve script.js, do té doby jsou skryté. */
+.pouch-print {
+    position: absolute; inset: 0;
+    mix-blend-mode: multiply;
+    opacity: .94;
+    -webkit-mask: url(img/sacky-dno/prazdny-480.webp) 0 0 / 100% 100% no-repeat;
+    mask: url(img/sacky-dno/prazdny-480.webp) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+.pouch-face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; visibility: hidden; }
+.pouch-creature { display: block; width: 100%; height: 100%; }
+.pouch-label--ready {
+    left: 0; top: 0;
+    width: 58.07%; height: 40.56%;
+    transform: none;
+    visibility: hidden;
+    align-items: stretch; justify-content: flex-start;
+    gap: calc(var(--w) * .014);
+    padding: calc(var(--w) * .04) calc(var(--w) * .04) calc(var(--w) * .07);
+    border-radius: calc(var(--w) * .008);
+    text-align: left;
+}
+.pouch-face.is-warped, .pouch-label--ready.is-warped { visibility: visible; }
+.pouch-label--ready .pouch-brand { font-size: calc(var(--w) * .032); letter-spacing: -.01em; color: #3a5f3c; }
+.pouch-label--ready .pouch-name {
+    display: block; height: auto; padding: 0; border: 0;
+    font: 700 calc(var(--w) * .07)/1.02 var(--head); letter-spacing: -.03em;
+    text-align: left; text-wrap: balance;
+}
+.pouch-sub { font: 500 calc(var(--w) * .033)/1.3 var(--sans); color: #4a4a45; }
+.pouch-label--ready .pouch-weight { font-size: calc(var(--w) * .036); color: #1a1a18; }
+.pouch-strip { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--w) * .03); background: var(--band); }
+/* malé sáčky: na etiketě jen jméno, nejmenší bez textu */
+.pouch--sm .pouch-label--ready .pouch-sub, .pouch--sm .pouch-label--ready .pouch-brand, .pouch--sm .pouch-label--ready .pouch-weight { display: none; }
+.pouch--sm .pouch-label--ready .pouch-name { font-size: calc(var(--w) * .085); }
+.pouch--xs .pouch-label--ready > :not(.pouch-strip) { display: none; }
+
 .hero-pouch.is-swapping .pouch { animation: pouchSwap .45s var(--ease); }
 @keyframes pouchSwap {
     0% { transform: translateY(0) rotate(0); }
@@ -678,8 +733,7 @@ body.dark .pouch-label .ing-ico {
 .hero-pouch { display: flex; justify-content: center; width: 100%; }   /* šířka napevno: scéna v % pak má výšku hned, ne až po načtení obrázku */
 /* Místo pro scénu a jméno, než je skript vloží: obsah pod nimi pak
    neposkočí (CLS). Scéna je čtvercová, na počítači s oříznutým okrajem. */
-.hero-pouch:empty { min-height: clamp(240px, 76vw, 440px); }
-@media (min-width: 900px) { .hero-pouch:empty { min-height: 348px; } }
+.hero-pouch:empty { min-height: calc(clamp(176px, 48vw, 290px) * 1.35); }   /* výška sáčku .pouch--hero */
 /* Popis a tlačítka pod sáčkem: vždy na středu pod sebou a popis má místo
    na dva řádky, ať se při zamíchání nic neposouvá, ať je text krátký,
    nebo dlouhý. */
@@ -880,11 +934,27 @@ body.dark .quiz-band { background: #3b3023; color: #f0e8dc; }
 .quiz-band p { margin-top: 14px; font-size: 17px; line-height: 1.5; }
 .quiz-band .btn { background: #1a1a18; color: #f5f1e9; }
 body.dark .quiz-band .btn { background: #f0e8dc; color: #1a1a18; }
+/* Potvora vykukuje ze spodní hrany jako tisk na kraftu. Barvu dává maska, oči jsou díry. */
+.quiz-band { grid-template-columns: 1fr auto; overflow: hidden; }
+.quiz-band-copy { grid-column: 1 / -1; }
+.quiz-band .btn { grid-column: 1; grid-row: 2; align-self: center; }
+.band-creature {
+    grid-column: 2; grid-row: 2; align-self: end;
+    width: 108px; aspect-ratio: 400 / 480; margin: -24px 0 -48px;
+    background: #1f3a22;
+    -webkit-mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
+            mask: url(img/potvory/zvedava.svg) center / contain no-repeat;
+    pointer-events: none;
+}
+body.dark .band-creature { background: #d9c4a0; opacity: .85; }
 @media (min-width: 900px) {
     .quiz-band {
         padding: 72px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
-        grid-template-columns: 1fr auto; align-items: center; gap: 48px;
+        grid-template-columns: 1fr auto auto; align-items: center; gap: 48px;
     }
+    .quiz-band-copy { grid-column: 1; }
+    .quiz-band .btn { grid-column: 3; grid-row: 1; }
+    .band-creature { grid-column: 2; grid-row: 1; width: 190px; margin: -40px 0 -72px; }
 }
 
 /* Časté otázky */
@@ -1256,6 +1326,7 @@ body.dark .site-footer { background: #0d0d0c; }
 }
 .footer-brand, .footer-col-wide { grid-column: 1 / -1; }
 .footer-logo { font: 700 34px/1 var(--display); letter-spacing: -.04em; color: #f5f1e9; white-space: nowrap; }
+.footer-logo .amp, .hero-band .amp { color: #e9a07a; }   /* na zelené světlejší rez */
 .footer-tagline { margin-top: 12px; color: #b9b4a9; max-width: 32ch; }
 .footer-socials { display: flex; gap: 8px; margin-top: 20px; }
 .social-icon {
@@ -1426,6 +1497,7 @@ textarea.field { min-height: 96px; resize: vertical; line-height: 1.45; }
     .detail-stage { min-height: 0; padding-top: 20px; padding-bottom: 24px; }
     .detail-stage:has(.detail-view:not(:empty)) { padding-top: 56px; }
     .detail-stage .scene--detail { width: min(100%, 236px); }
+    .detail-stage .pouch--hero { --w: min(44vw, 172px); }
     .detail-layout { gap: 20px; }
 }
 /* Spodní lišta s cenou a Do košíku na telefonu, místo navigace */

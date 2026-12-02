@@ -1,5 +1,5 @@
 /* =============================================
-   TEASE YOU — script.js  v2.0
+   WISP & MOSS — script.js  v2.0
    ============================================= */
 
 /* ─── JAZYK ─────────────────────────────────── */
@@ -9,6 +9,9 @@
    češtinu ani slovenštinu, dostane angličtinu. */
 const LANGS = ['cs', 'sk', 'en'];
 const LANG_KEY = 'teaseyou_lang';
+/* Značka. Interní klíče (localStorage, config) zůstávají teaseyou_*, ať nikomu nezmizí košík. */
+const BRAND_NAME = 'Wisp & Moss';
+const BRAND_HTML = '<span class="wm">Wisp <span class="amp">&amp;</span> Moss</span>';
 const URL_LANG = (() => { try { const l = new URLSearchParams(location.search).get('lang'); return LANGS.includes(l) ? l : ''; } catch (_) { return ''; } })();
 const LANG = (() => {
     if (URL_LANG) return URL_LANG;
@@ -194,8 +197,9 @@ const TRANSLATIONS = {
         /* About page */
         about_hero_title:    'Tea is personal.',
         about_hero_subtitle: 'Everyone likes a different one. So here, everyone mixes their own.',
-        about_story_p1:      'Tease you started as a school thesis. For months the founder went from one tea house to the next, trying to work out why you go back to some cups and not others.',
+        about_story_p1:      'Wisp & Moss started as a school thesis. For months the founder went from one tea house to the next, trying to work out why you go back to some cups and not others.',
         about_story_p2:      'His answer: nobody can decide that for you. So there is no single “best” blend here, just a mixer: pick a base, a flavour and an extra, set the ratio and give the blend a name.',
+        about_story_p3:      'And the creatures on the bags? Legend has it that old Moss lives at the edge of the forest. She mixes blends by taste, and little creatures made of steam, the wisps, climb out of her kettle. Every ready-made blend has its own, and you will find it on the bag.',
         about_callout_text:  'Every blend is mixed only after you order. Not before.',
         about_card1_title:   'Mixed to order',
         about_card1_desc:    'Your blend is made when you order it. Nothing waits pre-mixed in a warehouse.',
@@ -206,7 +210,7 @@ const TRANSLATIONS = {
         about_cta:           'Ready to find your blend?',
         btn_start_creating2: 'Start creating',
         /* SEO */
-        page_title:  'Tease you – Mix your own tea',
+        page_title:  'Wisp & Moss – Mix your own tea',
         meta_desc:   'Mix your own loose-leaf tea from up to five ingredients, in any ratio you like. Blended after you order. Free shipping over 500 Kč.',
         /* Ingredients — bases */
         ing_green_tea:      'Green Tea',
@@ -462,8 +466,9 @@ const TRANSLATIONS = {
         /* About page */
         about_hero_title:    'Čaj je osobní.',
         about_hero_subtitle: 'Každému chutná jiný. Proto si u nás každý míchá ten svůj.',
-        about_story_p1:      'Tease you začalo jako maturitní práce. Zakladatel kvůli ní měsíce obcházel čajovny a zjišťoval, proč se k některému šálku vracíš a k jinému ne.',
+        about_story_p1:      'Wisp & Moss vzniklo jako maturitní práce. Zakladatel kvůli ní měsíce obcházel čajovny a zjišťoval, proč se k některému šálku vracíš a k jinému ne.',
         about_story_p2:      'Vyšlo mu, že to za tebe nikdo neurčí. Proto tu není jedna „nejlepší“ směs, ale mixér: vybereš základ, příchuť a doplněk, nastavíš poměr a směs pojmenuješ.',
+        about_story_p3:      'A ty potvory na sáčcích? Na kraji lesa prý žije stará Moss. Míchá směsi podle chuti a z páry nad její konvicí lezou malé potvory, wispové. Každá hotová směs má toho svého a najdeš ho na sáčku.',
         about_callout_text:  'Každou směs mícháme až po objednání. Ne dřív.',
         about_card1_title:   'Mícháno na objednávku',
         about_card1_desc:    'Směs vzniká, až když si ji objednáš. Nic nečeká namíchané ve skladu.',
@@ -474,7 +479,7 @@ const TRANSLATIONS = {
         about_cta:           'Připraven/a najít svůj blend?',
         btn_start_creating2: 'Začít vytvářet',
         /* SEO */
-        page_title:  'Tease you – Namíchej si vlastní čaj',
+        page_title:  'Wisp & Moss – Namíchej si vlastní čaj',
         meta_desc:   'Namíchej si vlastní sypaný čaj až z pěti surovin v poměru, jaký chceš. Mícháme až po objednání. Doprava zdarma nad 500 Kč.',
         /* Ingredience — základy */
         ing_green_tea:      'Zelený čaj',
@@ -1201,14 +1206,14 @@ function updateSeo(pageId) {
     let title = t('page_title');
     let desc = t('meta_desc');
     if (pageId === 'product-detail-page' && currentProduct && currentProduct.name) {
-        title = `${currentProduct.name} – Tease you`;
+        title = `${currentProduct.name} – ${BRAND_NAME}`;
         if (currentProduct.desc) desc = String(currentProduct.desc).replace(/\s+/g, ' ').slice(0, 300);
     } else if (PAGE_TITLE_KEYS[pageId]) {
-        title = `${t(PAGE_TITLE_KEYS[pageId])} – Tease you`;
+        title = `${t(PAGE_TITLE_KEYS[pageId])} – ${BRAND_NAME}`;
     } else if (pageId !== 'home-page' && page) {
         const h = page.querySelector('h1.page-title, h1, h2');
         const head = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
-        if (head) title = `${head} – Tease you`;
+        if (head) title = `${head} – ${BRAND_NAME}`;
     }
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
@@ -1635,7 +1640,7 @@ function shareBlend() {
     const ings = currentProduct.ingredients.map(tIng).join(', ');
     const text = t('share_text').replace('{name}', currentProduct.name).replace('{ings}', ings);
     if (navigator.share) {
-        navigator.share({ title: 'Tease you', text, url }).catch(() => {});
+        navigator.share({ title: BRAND_NAME, text, url }).catch(() => {});
     } else {
         navigator.clipboard.writeText(`${text} ${url}`).then(() => showToast(t('toast_link_copied'), '🔗'));
     }
@@ -2073,7 +2078,7 @@ function submitOrder(e) {
     }
 
     const fd = new FormData(form);
-    fd.append('_subject', `Nová objednávka ${orderNum} — Tease you`);
+    fd.append('_subject', `Nová objednávka ${orderNum} — ${BRAND_NAME}`);
     fd.append('order_json', JSON.stringify(order, null, 2));
 
     fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
@@ -2139,7 +2144,7 @@ function paymentInfo(order) {
     const vs = Bank.variableSymbol(order.num);
     const amount = Number(order.total);
     if (!vs || !(amount > 0)) return null;
-    return { iban: SELLER.iban, account: Bank.czAccount(SELLER.iban), amount, vs, msg: `Tease you ${order.num}` };
+    return { iban: SELLER.iban, account: Bank.czAccount(SELLER.iban), amount, vs, msg: `${BRAND_NAME} ${order.num}` };
 }
 
 function renderPaymentBox(box, order) {
@@ -3968,7 +3973,7 @@ function notifyFormspree(form, order) {
     if (FORMSPREE_ID === 'YOUR_FORM_ID') return;
     try {
         const fd = new FormData(form);
-        fd.append('_subject', `Nová objednávka ${order.num} — Tease you`);
+        fd.append('_subject', `Nová objednávka ${order.num} — ${BRAND_NAME}`);
         fd.append('order_json', JSON.stringify(order, null, 2));
         fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
             method: 'POST', body: fd, headers: { Accept: 'application/json' }
@@ -4426,34 +4431,68 @@ Object.assign(TRANSLATIONS.en, {
 });
 
 /* ─── Sáček ─────────────────────────────────── */
-/* Kraftový sáček s plochým dnem a zipem (rendery z Blenderu, skript
-   tools/rendery/blender_dno_rendery.py). Hotová směs má render i s etiketou,
-   vlastní směs prázdný sáček (img/sacky-dno/prazdny) a etiketu kreslí web,
-   protože jméno a složení vymýšlí zákazník a mění se živě. Místo pro
-   etiketu (.pouch-label ve style.css) sedí na etiketu z renderu. */
+/* Kraftový sáček s plochým dnem a zipem (render z Blenderu, skript
+   tools/rendery/blender_dno_rendery.py). Všude je prázdný sáček
+   (img/sacky-dno/prazdny) a potisk i etiketu kreslí web:
+   - vlastní směs: velká etiketa, jméno a složení vymýšlí zákazník a mění se živě,
+   - hotová směs: potvora z img/potvory/ přes celou přední stěnu (multiply,
+     prosvítá kraft i světlo renderu) a malá etiketa vlevo dole.
+   Starší rendery hotových směsí (img/sacky-dno/<směs>, img/sceny-dno/) mají
+   na etiketě původní značku Tease you, proto se zatím nepoužívají. */
 const POUCH_BLANK = 'img/sacky-dno/prazdny';
-/* Etiketa vlastní směsi na prázdném sáčku. Sáček je z boku, proto etiketa
-   dostane perspektivu podle rohů etikety z renderu (vypíše je
-   tools/rendery/vyrez.py dno): vlevo nahoře, vpravo nahoře, vpravo dole,
-   vlevo dole, vůči levému hornímu rohu, v podílech šířky rámečku. CSS má
-   jen přibližný tvar (matrix), přesný dopočítá warpPouchLabel. */
+/* Rohy etikety vlastní směsi z renderu (vypíše je tools/rendery/vyrez.py dno):
+   vlevo nahoře, vpravo nahoře, vpravo dole, vlevo dole, vůči levému hornímu
+   rohu etikety, v podílech šířky rámečku. CSS má jen přibližný tvar (matrix),
+   přesný dopočítá warpPouchLabel. */
 const POUCH_LABEL_QUAD = [[0, 0], [0.3996, 0.0199], [0.3922, 0.6812], [0.0013, 0.6167]];
+const POUCH_LABEL_ORIGIN = [0.2108, 0.3130 * 270 / 200];   // left a top .pouch-label ve style.css
 const POUCH_LABEL_BOX = [0.73, 0.76 * 270 / 200];   // rozvržení etikety (šířka, výška) v šířkách rámečku
-function warpPouchLabel(pouch) {
-    const label = pouch.querySelector('.pouch-label');
-    const F = pouch.clientWidth;
-    if (!label || !F) return;
-    const w = POUCH_LABEL_BOX[0] * F, h = POUCH_LABEL_BOX[1] * F;
-    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = POUCH_LABEL_QUAD.map(([x, y]) => [x * F, y * F]);
-    // čtverec → čtyřúhelník (Heckbert), pak zmenšení z rozměrů etikety
+/* Etiketa (88 × 120 mm) leží na přední stěně, takže z jejích rohů jde
+   dopočítat perspektivu celé stěny. Místa v souřadnicích etikety (u, v):
+   stěna sáčku 130 × 225 mm (etiketa je 29,5 mm nade dnem) pro potvoru
+   a malá etiketa hotové směsi 70 × 66 mm vlevo dole. */
+const POUCH_FACE_UV = [-21 / 88, -75.5 / 120, 109 / 88, 149.5 / 120];
+const POUCH_READY_UV = [-12 / 88, 69.5 / 120, 58 / 88, 135.5 / 120];
+const POUCH_READY_BOX = [0.73 * 70 / 88, 0.73 * 66 / 88];
+/* Čtverec → čtyřúhelník (Heckbert). */
+function quadProjector([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
     const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
     const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
     const den = dx1 * dy2 - dx2 * dy1;
     const g = (dx3 * dy2 - dx2 * dy3) / den, k = (dx1 * dy3 - dx3 * dy1) / den;
-    const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3;
-    const d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
-    const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
-    label.style.transform = `matrix3d(${m.map(v => +v.toFixed(6)).join(',')})`;
+    return { a: x1 - x0 + g * x1, b: x3 - x0 + k * x3, c: x0, d: y1 - y0 + g * y1, e: y3 - y0 + k * y3, f: y0, g, k };
+}
+/* Prvek w × h (levý horní roh v 0, 0) natažený na čtyřúhelník q. */
+function quadMatrix(q, w, h) {
+    const { a, b, c, d, e, f, g, k } = quadProjector(q);
+    const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, c, f, 0, 1];
+    return `matrix3d(${m.map(v => +v.toFixed(6)).join(',')})`;
+}
+/* Obdélník (u0, v0, u1, v1) v souřadnicích etikety → rohy v rámečku (v šířkách rámečku). */
+function pouchFaceQuad([u0, v0, u1, v1]) {
+    const { a, b, c, d, e, f, g, k } = quadProjector(POUCH_LABEL_QUAD.map(([x, y]) => [x + POUCH_LABEL_ORIGIN[0], y + POUCH_LABEL_ORIGIN[1]]));
+    const at = (u, v) => { const w = g * u + k * v + 1; return [(a * u + b * v + c) / w, (d * u + e * v + f) / w]; };
+    return [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)];
+}
+const POUCH_FACE_QUAD = pouchFaceQuad(POUCH_FACE_UV);
+const POUCH_READY_QUAD = pouchFaceQuad(POUCH_READY_UV);
+function warpPouchLabel(pouch) {
+    const F = pouch.clientWidth;
+    if (!F) return;
+    const scale = q => q.map(([x, y]) => [x * F, y * F]);
+    const label = pouch.querySelector('.pouch-label');
+    if (label && !label.classList.contains('pouch-label--ready'))
+        label.style.transform = quadMatrix(scale(POUCH_LABEL_QUAD), POUCH_LABEL_BOX[0] * F, POUCH_LABEL_BOX[1] * F);
+    const ready = pouch.querySelector('.pouch-label--ready');
+    if (ready) {
+        ready.style.transform = quadMatrix(scale(POUCH_READY_QUAD), POUCH_READY_BOX[0] * F, POUCH_READY_BOX[1] * F);
+        ready.classList.add('is-warped');
+    }
+    const face = pouch.querySelector('.pouch-face');
+    if (face) {
+        face.style.transform = quadMatrix(scale(POUCH_FACE_QUAD), F, F * 270 / 200);
+        face.classList.add('is-warped');
+    }
 }
 /* Sáčky se kreslí na mnoha místech (innerHTML), proto se hlídá celá stránka:
    nový prázdný sáček dostane perspektivu hned a znovu, když změní velikost. */
@@ -4477,9 +4516,27 @@ if (typeof MutationObserver === 'function') {
 }
 const LAYER_LABELS = ['glass_label_base', 'glass_label_flavor', 'glass_label_extras'];
 
-/* Rendery sáčků hotových směsí (průhledné pozadí, img/sacky-dno/).
-   Když má směs render, ukáže se všude místo prázdného sáčku s etiketou
-   z webu. Soubory: <cesta>-480.webp a <cesta>-960.webp. */
+/* Potvory hotových směsí: img/potvory/<směs>.svg, jedna barva #1f3a22,
+   bílá místa jsou díry (prosvítá kraft). Kreslí se přes celou přední stěnu
+   prázdného sáčku. Nový obrázek stačí nahrát pod stejným jménem. */
+const CREATURES = {
+    morning_window: 'img/potvory/morning-window.svg',
+    still_evening:  'img/potvory/still-evening.svg',
+    deep_winter:    'img/potvory/deep-winter.svg',
+    late_light:     'img/potvory/late-light.svg',
+    open_air:       'img/potvory/open-air.svg',
+    slow_tuesday:   'img/potvory/slow-tuesday.svg',
+    sunday_paper:   'img/potvory/sunday-paper.svg',
+    desk_hours:     'img/potvory/desk-hours.svg',
+    garden_party:   'img/potvory/garden-party.svg',
+    pink_hour:      'img/potvory/pink-hour.svg',
+    after_dinner:   'img/potvory/after-dinner.svg',
+    quiet_street:   'img/potvory/quiet-street.svg',
+    snowed_in:      'img/potvory/snowed-in.svg',
+    mint_condition: 'img/potvory/mint-condition.svg',
+};
+/* Starší rendery hotových směsí s etiketou (img/sacky-dno/<směs>). Mají na
+   etiketě původní značku, proto se nepoužívají, dokud nevzniknou nové. */
 const POUCH_RENDERS = {
     morning_window: 'img/sacky-dno/morning-window',
     still_evening:  'img/sacky-dno/still-evening',
@@ -4496,9 +4553,10 @@ const POUCH_RENDERS = {
     snowed_in:      'img/sacky-dno/snowed-in',
     mint_condition: 'img/sacky-dno/mint-condition',
 };
-function pouchRenderFor(b) { return (b && POUCH_RENDERS[b.id]) || ''; }
-/* Render sáčku jen u hotové směsi beze změn (stejné jméno, suroviny i díly),
-   třeba v košíku. Upravená nebo vlastní směs má prázdný sáček s etiketou z webu. */
+/* Potvora hotové směsi pro sáček (pouchHtml({ ready })). */
+function pouchRenderFor(b) { return (b && CREATURES[b.id]) || ''; }
+/* Potvora jen u hotové směsi beze změn (stejné jméno, suroviny i díly),
+   třeba v košíku. Upravená nebo vlastní směs má sáček s etiketou z webu. */
 function readyRenderFor(name, codes, parts) {
     const b = catalogBlends.find(x => x.name === name);
     const same = b && b.ingredients.join('|') === (codes || []).join('|')
@@ -4527,7 +4585,9 @@ const SCENE_RENDERS = {
     mint_condition: 'img/sceny-dno/mint-condition',
 };
 const SCENE_SIZE = [960, 960];
-function sceneRenderFor(b) { return (b && SCENE_RENDERS[b.id]) || ''; }
+/* Scény mají na etiketě původní značku, dokud nevzniknou nové, kreslí se sáček s potvorou. */
+const SCENES_CURRENT = false;
+function sceneRenderFor(b) { return (SCENES_CURRENT && b && SCENE_RENDERS[b.id]) || ''; }
 function sceneHtml(src, size = '') {
     return `<div class="scene ${size}"><img class="scene-img" src="${escHtml(src)}-480.webp"`
         + ` srcset="${escHtml(src)}-480.webp 480w, ${escHtml(src)}-960.webp 960w" sizes="(min-width: 900px) 440px, 88vw"`
@@ -4582,10 +4642,22 @@ const POUCH_RENDER_SIZES = { 'pouch--xs': '64px', 'pouch--sm': '112px', 'pouch--
    render: cesta k renderu hotové směsi (pouchRenderFor), jinak se kreslí. */
 function pouchHtml({ name = '', codes = [], parts = null, size = '', placeholders = false, weight = '', band = '', render = '' } = {}) {
     if (render) {
+        // Hotová směs: potvora přes přední stěnu a malá etiketa vlevo dole.
         const sizes = POUCH_RENDER_SIZES[size] || '290px';
-        return `<div class="pouch pouch--render ${size}"><img class="pouch-render" src="${escHtml(render)}-480.webp"`
-            + ` srcset="${escHtml(render)}-480.webp 480w, ${escHtml(render)}-960.webp 960w" sizes="${sizes}"`
-            + ` alt="" decoding="async"></div>`;
+        const bag = `<img class="pouch-render" src="${POUCH_BLANK}-480.webp" srcset="${POUCH_BLANK}-480.webp 480w, ${POUCH_BLANK}-960.webp 960w"`
+            + ` sizes="${sizes}" alt="" decoding="async">`;
+        const list = blendComposition(codes, parts);
+        const ings = joinAnd((list.length ? list.map(c => c.code) : Recipe.normalize(codes, parts).codes).map(tIng));
+        const strip = MOMENT_COLOR[band] || '';
+        return `<div class="pouch pouch--blank pouch--ready ${size}">${bag}`
+            + `<div class="pouch-print"><div class="pouch-face"><img class="pouch-creature" src="${escHtml(render)}" alt="" decoding="async"></div></div>`
+            + `<div class="pouch-label pouch-label--ready">`
+            + `<span class="pouch-brand">${BRAND_HTML}</span>`
+            + `<span class="pouch-name">${escHtml(name)}</span>`
+            + `<span class="pouch-sub">${escHtml(ings)}</span>`
+            + (weight ? `<span class="pouch-weight">${escHtml(weight)}</span>` : '')
+            + (strip ? `<span class="pouch-strip" style="--band:${strip}"></span>` : '')
+            + `</div></div>`;
     }
     const comp = blendComposition(codes, parts);
     const real = Recipe.normalize(codes, parts).codes;
@@ -4609,7 +4681,7 @@ function pouchHtml({ name = '', codes = [], parts = null, size = '', placeholder
         + ` sizes="${sizes}" alt="" decoding="async">`;
     return `<div class="pouch pouch--blank ${size}">${bag}<div class="pouch-label${dotCodes.length > 4 ? ' is-long' : ''}${fit}${bandColor ? ' has-band' : ''}">`
         + (bandColor ? `<span class="pouch-band" style="--band:${bandColor}"></span>` : '')
-        + `<span class="pouch-brand">Tease you</span>`
+        + `<span class="pouch-brand">${BRAND_HTML}</span>`
         + `<span class="pouch-name${name ? '' : ' is-empty'}">${escHtml(shown)}</span>`
         + `<ul class="pouch-ings${dotCodes.length > 4 ? ' is-long' : ''}">${rows}</ul>`
         + `<span class="pouch-dots">${dots}</span>`
@@ -5104,7 +5176,7 @@ function initRedesign() {
     });
     document.getElementById('mixer-share')?.addEventListener('click', () => { mixerSyncProduct(); shareBlend(); });
     const copy = document.getElementById('footer-copy');
-    if (copy) copy.textContent = `© ${new Date().getFullYear()} Tease you`;
+    if (copy) copy.textContent = `© ${new Date().getFullYear()} ${BRAND_NAME}`;
     document.body.dataset.page = document.querySelector('.page.active')?.id || 'home-page';
     setMixerStep(firstOpenMixerStep(), { scroll: false });
 }
@@ -5201,7 +5273,7 @@ Object.assign(TRANSLATIONS.cs, {
     reviews_n_few:        'hodnocení',
     reviews_n_many:       'hodnocení',
     reviews_stars:        '{n} z 5 hvězdiček',
-    reviews_reply:        'Odpověď Tease you:',
+    reviews_reply:        'Odpověď Wisp & Moss:',
     review_btn:           'Ohodnotit',
     review_legend:        'Jak ti chutnalo?',
     review_star_n:        '{n} z 5',
@@ -5255,7 +5327,7 @@ Object.assign(TRANSLATIONS.en, {
     reviews_n_few:        'reviews',
     reviews_n_many:       'reviews',
     reviews_stars:        '{n} out of 5 stars',
-    reviews_reply:        'Reply from Tease you:',
+    reviews_reply:        'Reply from Wisp & Moss:',
     review_btn:           'Write a review',
     review_legend:        'How did you like it?',
     review_star_n:        '{n} out of 5',
@@ -5282,7 +5354,7 @@ Object.assign(TRANSLATIONS.cs, {
     orders_empty_title:  'Zatím žádná objednávka',
     saved_empty_title:   'Zatím žádná uložená směs',
     toast_promo:         'Kód {code} je použitý.',
-    share_text:          'Mrkni na můj čaj „{name}“: {ings}. Namíchaný na Tease you.',
+    share_text:          'Mrkni na můj čaj „{name}“: {ings}. Namíchaný na Wisp & Moss.',
     reorder_some_one:    'V košíku. {n} položka už nejde objednat (vyprodaná surovina nebo velikost).',
     reorder_some_few:    'V košíku. {n} položky už nejdou objednat (vyprodaná surovina nebo velikost).',
     reorder_some_many:   'V košíku. {n} položek už nejde objednat (vyprodaná surovina nebo velikost).',
@@ -5299,7 +5371,7 @@ Object.assign(TRANSLATIONS.en, {
     orders_empty_title:  'No orders yet',
     saved_empty_title:   'No saved blends yet',
     toast_promo:         'Code {code} applied.',
-    share_text:          'Have a look at my tea “{name}”: {ings}. Mixed on Tease you.',
+    share_text:          'Have a look at my tea “{name}”: {ings}. Mixed on Wisp & Moss.',
     reorder_some_one:    'In your cart. {n} item can no longer be ordered (sold-out ingredient or size).',
     reorder_some_few:    'In your cart. {n} items can no longer be ordered (sold-out ingredient or size).',
     reorder_some_many:   'In your cart. {n} items can no longer be ordered (sold-out ingredient or size).',
@@ -5396,7 +5468,7 @@ function craftVisualHtml(p, size) {
     const dots = (p.ingredients || []).map(c => `<i style="--c:${escHtml(ingColor(c) || '#ccc')}"></i>`).join('');
     const cls = p.kind === 'balm' ? 'craft-tin' : 'craft-soap';
     return `<div class="${cls} ${size || ''}" style="--c:${escHtml(p.color)}">${p.kind === 'balm' ? TIN_SVG : SOAP_SVG}`
-        + `<div class="craft-label"><span class="craft-brand">Tease you</span><span class="craft-label-name">${escHtml(craftName(p))}</span>`
+        + `<div class="craft-label"><span class="craft-brand">${BRAND_HTML}</span><span class="craft-label-name">${escHtml(craftName(p))}</span>`
         + `<span class="craft-dots">${dots}</span></div></div>`;
 }
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="none">
+<title>Kyklopí květ ibišku s jedním okem a dlouhým jazykem z tyčinky</title>
+<!-- Potvora pro tisk na přední stěnu sáčku (130 × 225 mm). Jedna barva #1f3a22,
+     bílá místa jsou „díry“ (prosvítá kraft), web ji pokládá přes sáček s mix-blend-mode: multiply. -->
+<path d="M212 250 C 202 360, 122 420, 152 600" fill="none" stroke="#1f3a22" stroke-width="46" stroke-linecap="round"/>
+<path d="M168 404 C 228 362, 300 382, 340 424 C 286 456, 222 456, 168 404 Z" fill="#1f3a22"/>
+<path d="M190 418 C 236 404, 282 410, 320 426" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="212" cy="80" rx="62" ry="98" fill="#1f3a22" stroke="#ffffff" stroke-width="4" transform="rotate(0 212 165)"/>
+<ellipse cx="212" cy="80" rx="62" ry="98" fill="#1f3a22" stroke="#ffffff" stroke-width="4" transform="rotate(72 212 165)"/>
+<ellipse cx="212" cy="80" rx="62" ry="98" fill="#1f3a22" stroke="#ffffff" stroke-width="4" transform="rotate(144 212 165)"/>
+<ellipse cx="212" cy="80" rx="62" ry="98" fill="#1f3a22" stroke="#ffffff" stroke-width="4" transform="rotate(216 212 165)"/>
+<ellipse cx="212" cy="80" rx="62" ry="98" fill="#1f3a22" stroke="#ffffff" stroke-width="4" transform="rotate(288 212 165)"/>
+<circle cx="212" cy="165" r="48" fill="#1f3a22" stroke="#ffffff" stroke-width="4"/>
+<circle cx="212" cy="165" r="31" fill="#ffffff"/>
+<circle cx="219" cy="171" r="14" fill="#1f3a22"/>
+<circle cx="224" cy="165" r="4.5" fill="#ffffff"/>
+<path d="M176 200 C 150 236, 112 252, 84 246" fill="none" stroke="#1f3a22" stroke-width="9" stroke-linecap="round"/>
+<circle cx="80" cy="244" r="9" fill="#1f3a22"/>
+<circle cx="96" cy="258" r="7" fill="#1f3a22"/>
+<circle cx="74" cy="262" r="6" fill="#1f3a22"/>
+</svg>
