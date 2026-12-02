@@ -24,7 +24,7 @@ CSS = """
 body.og { width: 1200px; height: 630px; overflow: hidden; margin: 0; background: #3a5f3c; color: #f5f1e9; position: relative; }
 .og-logo { position: absolute; left: 72px; top: 60px; font: 700 32px/1 var(--display); letter-spacing: -.035em; }
 .og-logo .amp { color: #e9a07a; }
-.og h1 { position: absolute; left: 72px; top: 176px; width: 560px; margin: 0; font: 700 58px/1.04 var(--display); letter-spacing: -.04em; color: #f5f1e9; }
+.og h1 { position: absolute; left: 72px; top: 176px; width: 480px; margin: 0; font: 700 58px/1.04 var(--display); letter-spacing: -.04em; color: #f5f1e9; }
 .og p { position: absolute; left: 72px; top: 330px; width: 500px; margin: 0; font: 400 25px/1.42 var(--sans); color: #e7e2d6; }
 .og-tag { position: absolute; left: 72px; bottom: 58px; font: 600 22px/1 var(--sans); color: #e9c98f; }
 .og-pouch { position: absolute; bottom: 30px; }
@@ -36,7 +36,7 @@ body.og { width: 1200px; height: 630px; overflow: hidden; margin: 0; background:
 
 HTML = """
 <div class="og-logo"><span class="wm">Wisp <span class="amp">&amp;</span> Moss</span></div>
-<h1>Namíchej si čaj. Pojmenuj ho.</h1>
+<h1>Namixuj si svoji směs.</h1>
 <p>Vyber až pět surovin a&nbsp;poměr, jaký chceš. Směs namícháme až po objednání.</p>
 <div class="og-tag">Každá směs má svou potvoru</div>
 <div class="og-pouch og-l" id="og-l"></div>

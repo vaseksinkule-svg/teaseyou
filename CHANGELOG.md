@@ -15,6 +15,8 @@ takže se řadí podle data.
   v košíku, v kvízu i na stránce O nás. Potvory jsou zatím skici, finální
   kresby dodá Václav.
 - Na stránce O nás je krátký příběh o staré Moss a jejích potvorách.
+- Nový nadpis úvodu: „Namixuj si svoji směs.“ (sk „Namixuj si svoju zmes.“,
+  en „Mix your own blend.“).
 - Zvědavá potvora vykukuje z pruhu s kvízem, na stránce 404 a offline.
 - Nová ikona webu (potvora s lístkem) a náhled pro sdílení
   (`og-image.jpg?v=5`), který skládá přímo web (`tools/og_obrazek.py`).

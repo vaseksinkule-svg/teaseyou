@@ -246,7 +246,7 @@ self.TEASEYOU_I18N_SK = {
     promo_expired:          'Zľavový kód z minula už neplatí, odobrali sme ho.',
 
     // Úvod
-    hero_title:             'Namiešaj si čaj. Pomenuj ho.',
+    hero_title:             'Namixuj si svoju zmes.',
     hero_lede:              'Vyber až päť surovín a pomer, aký chceš. Zmes namiešame až po objednaní a pošleme ti ju vo vrecku s menom, ktoré jej dáš.',
     hero_quiz_link:         'Nevieš, čo vybrať? Poradí ti kvíz',
     how_result_note:        'Namiešame po objednaní, zvyčajne odošleme do 24 hodín.',

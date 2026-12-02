@@ -3989,7 +3989,7 @@ function notifyFormspree(form, order) {
    ============================================= */
 
 Object.assign(TRANSLATIONS.cs, {
-    hero_title:        'Namíchej si čaj. Pojmenuj ho.',
+    hero_title:        'Namixuj si svoji směs.',
     hero_lede:         'Vyber až pět surovin a poměr, jaký chceš. Směs namícháme až po objednání a pošleme ti ji v sáčku se jménem, které jí dáš.',
     hero_quiz_link:    'Nevíš, co vybrat? Poradí ti kvíz',
     how_result_note:   'Namícháme po objednání, obvykle odešleme do 24 hodin.',
@@ -4035,7 +4035,7 @@ Object.assign(TRANSLATIONS.cs, {
     legal_lang_note:   '',
 });
 Object.assign(TRANSLATIONS.en, {
-    hero_title:        'Mix your tea. Name it.',
+    hero_title:        'Mix your own blend.',
     hero_lede:         'Pick up to five ingredients and any ratio you like. We blend it after you order and send it in a pouch with the name you give it.',
     hero_quiz_link:    'Not sure what to pick? Take the quiz',
     how_result_note:   'Blended after you order, usually shipped within 24 hours.',
