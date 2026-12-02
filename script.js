@@ -3618,11 +3618,17 @@ function blendCardHtml(b) {
     const tint = ingColor(b.ingredients[1]) || ingColor(b.ingredients[0]) || '';
     const from = blendPriceFrom(b);
     const caf = blendHasCaffeine(b.ingredients);
-    return `<a class="ready-card" href="${escHtml(blendHref(b.id))}" data-blend="${escHtml(b.id)}" data-caf="${caf ? '1' : '0'}" data-moment="${momentOf(b)}">
+    const m = momentOf(b);
+    const pills = (m ? `<span class="ready-pill" style="--band:${MOMENT_COLOR[m]}">${escHtml(t('moment_' + m))}</span>` : '')
+        + (caf ? '' : `<span class="ready-tag">${escHtml(t('caf_no'))}</span>`) + soldOut;
+    return `<a class="ready-card" href="${escHtml(blendHref(b.id))}" data-blend="${escHtml(b.id)}" data-caf="${caf ? '1' : '0'}" data-moment="${m}">
             <div class="ready-visual" aria-hidden="true"${tint ? ` style="--tint:${escHtml(tint)}"` : ''}>${visual}</div>
-            <h3 class="ready-name">${escHtml(b.name)}</h3>
-            <p class="ready-mix">${escHtml(blendSubtitle(b.ingredients))}</p>
-            <p class="ready-foot"><span class="ready-price">${escHtml(from ? t('price_from_n').replace('{price}', fmt(from)) : t('price_from'))}</span>${caf ? '' : `<span class="ready-tag">${escHtml(t('caf_no'))}</span>`}${soldOut}</p>
+            <div class="ready-info">
+                ${pills ? `<p class="ready-pills">${pills}</p>` : ''}
+                <h3 class="ready-name">${escHtml(b.name)}</h3>
+                <p class="ready-mix">${escHtml(blendSubtitle(b.ingredients))}</p>
+                <p class="ready-foot"><span class="ready-price">${escHtml(from ? t('price_from_n').replace('{price}', fmt(from)) : t('price_from'))}</span><span class="ready-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+            </div>
         </a>`;
 }
 function renderBlendCards() {
@@ -4008,8 +4014,13 @@ Object.assign(TRANSLATIONS.cs, {
     way_quiz_text:     'Pět krátkých otázek a víš, co ti bude chutnat.',
     way_quiz_cta:      'Spustit kvíz',
     story_title:       'Z páry a lístků.',
-    story_text:        'Na kraji lesa prý žije stará Moss a míchá směsi podle chuti. Z páry nad její konvicí lezou potvory a každá hotová směs má tu svou. My mícháme stejně poctivě: ručně a až po objednání.',
+    story_text:        'Na kraji lesa prý žije stará Moss a míchá směsi podle chuti. Z páry nad její konvicí lezou potvory a každá hotová směs má tu svou. My mícháme stejně poctivě: <span class="hand-u">ručně a až po objednání</span>.',
     story_cta:         'Víc o nás',
+    hero_hand:         '…a dej jí jméno.',
+    kicker_ways:       'tři cesty k šálku',
+    kicker_shelf:      'každá se svou potvorou',
+    kicker_story:      'od staré Moss',
+    kicker_how:        'jak to funguje',
     how_result_note:   'Namícháme po objednání, obvykle odešleme do 24 hodin.',
     hero_pick:         'Chci tuhle',
     hero_shuffle:      'Zamíchat jinak',
@@ -4072,8 +4083,13 @@ Object.assign(TRANSLATIONS.en, {
     way_quiz_text:     'Five short questions and you will know what you will enjoy.',
     way_quiz_cta:      'Take the quiz',
     story_title:       'Made of steam and leaves.',
-    story_text:        'Legend has it that old Moss lives at the edge of the forest and mixes blends by taste. Creatures climb out of the steam above her kettle, and every ready blend has one of its own. We mix the same honest way: by hand, and only once you order.',
+    story_text:        'Legend has it that old Moss lives at the edge of the forest and mixes blends by taste. Creatures climb out of the steam above her kettle, and every ready blend has one of its own. We mix the same honest way: <span class="hand-u">by hand, and only once you order</span>.',
     story_cta:         'More about us',
+    hero_hand:         '…and give it a name.',
+    kicker_ways:       'three ways to a cup',
+    kicker_shelf:      'each with its own creature',
+    kicker_story:      'from old Moss',
+    kicker_how:        'how it works',
     how_result_note:   'Blended after you order, usually shipped within 24 hours.',
     hero_pick:         'I want this one',
     hero_shuffle:      'Shuffle',

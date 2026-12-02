@@ -22,6 +22,7 @@ přečti a ověř, jestli ještě odpovídá webu.
   - Unbounded 600–700 jen na logo a krátké nadpisy;
   - Albert Sans 400–700 na text;
   - Fraunces jen na znak & v logu (podmnožina `fonts/fraunces-amp-600-italic.woff2`).
+  - Caveat 700 (`'Hand'`) jen na ručně psané řádky: řádek pod nadpisem úvodu a krátké nadpisky nad sekcemi (`.kicker`, rezavě), podtržení `.hand-u`. Je to stejné písmo jako jméno na etiketě vlastní směsi.
 
   Jiné řezy na webu nejsou.
 - **Potvory** (styl podle inspirace Kofio): každá hotová směs má svou potvoru z páry a lístků v jedné barvě `#1f3a22`.
@@ -40,6 +41,8 @@ přečti a ověř, jestli ještě odpovídá webu.
 - **Animace** nesmí posouvat obsah do strany. Na telefonu by na chvíli rozšířily stránku a ta by zůstala oddálená. Používej průhlednost nebo svislý posun.
 - **Karty směsí**: cena je dole v kartě, aby v řadě byla na jedné linii. Název směsi je v Unbounded 600.
 - **Úvod** (od #52, inspirace webem Prager's, nic převzatého): zelený úvod, pod ním kraftový pás se třemi větami, karty „Odkud začneš?“ (mixér, hotové směsi, kvíz; celá karta je odkaz přes `::after`, zaměření kreslí karta přes `:has()`), Naše směsi, mozaika „Z páry a lístků“ (fotky surovin a potvory, `aria-hidden`), Pět surovin, recenze, kvíz, otázky, mýdla.
+- **Úvod, pás a kvíz jsou zaoblené karty** odsazené od kraje (8 px, na počítači 12 px). V zeleném úvodu je jemná pára (`img/para.svg`), pod ručně psaným řádkem tah (`img/podtrzeni.svg`, na světlém `podtrzeni-rez.svg`).
+- **Karta směsi**: nahoře barevné pole se sáčkem, dole světlý panel se štítky (chvíle dne, bez kofeinu), názvem, složením, cenou a zelenou šipkou.
 - **Menu je číslované** (01, 02 …) přes CSS čítač. Čísla jsou ozdoba (`content: … / ""`), čtečka je nečte. Drobný rezavý text je vždy `--rust-ink` (#a9531f, v tmavém #f0a77d), ne `--rust`.
 - **Nadpisy sekcí** jsou krátké a sebevědomé, klidně ve dvou větách („Pět surovin. Jeden recept.“).
 - **Česká typografie**: texty skládané v JS jdou přes `typo()`, která dá pevnou mezeru po jednopísmenných předložkách a spojkách. Ceny jdou přes `fmt()`, která dá pevnou mezeru před Kč. Právní stránky, které jsou v `index.html` natvrdo, upraví `typoStatic()`.
@@ -66,6 +69,8 @@ přečti a ověř, jestli ještě odpovídá webu.
 - Odkaz „Přeskočit na obsah“ má 1 × 1 px, dokud nedostane zaměření.
 
 ## Poslední hodnocení
+
+2. 12. 2026, ručně psané řádky a karty (#53): úvod, detail, en, sk, 320/390/1280, světlý i tmavý. Známky stejné, úvod má víc charakteru (ruční písmo, pára, karty). Řezů písma je 8 (přibyl Caveat).
 
 2. 12. 2026, nový úvod (#52): úvod, menu, en úvod a detail, šířky 320/390/1280, světlý i tmavý režim. Známky zůstávají (první dojem 4, hierarchie 4, prémiovost 4). Úvod má víc rytmu a hned nabídne tři cesty, na 5 chybí skutečné fotky a finální kresby potvor.
 

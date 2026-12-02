@@ -82,6 +82,10 @@
    s potvorou z páry a lístků přes celou přední stěnu a s etiketou.
    ============================================= */
 
+/* Ručně psané řádky (Caveat 700, OFL): stejné písmo jako jméno na etiketě vlastní směsi. */
+@font-face { font-family: 'Hand'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-latin-ext-700.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+2020, U+20A0-20C0, U+2113; }
+@font-face { font-family: 'Hand'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+
 /* Ampersand v logu Wisp & Moss: Fraunces Italic 600 (OFL), jen znak „&“ (1 kB). */
 @font-face {
     font-family: 'Amp';
@@ -725,7 +729,25 @@ body.dark .pouch-label .ing-ico {
 
 /* Celý úvod je v lesní zelené přes celou šířku. Telefon: nadpis, text
    a tlačítko, pod tím sáček. Počítač: text vlevo, sáček vpravo. */
-.hero-band { background: var(--stage); color: var(--on-stage); }
+.hero-band {
+    margin: 8px 8px 0; border-radius: 22px; overflow: hidden;
+    background: url(img/para.svg) center / cover no-repeat, var(--stage);
+    color: var(--on-stage);
+}
+/* Ručně psaný řádek pod nadpisem s tahem pod ním */
+.hero-hand {
+    display: inline-block; margin: -2px 0 14px; padding-bottom: 10px;
+    font: 700 30px/1.05 'Hand', 'Segoe Print', cursive; color: #f5f1e9;
+    background: url(img/podtrzeni.svg) left bottom / 100% 12px no-repeat;
+    transform: rotate(-2deg); transform-origin: left center;
+}
+.kicker {
+    justify-self: start; margin-bottom: -8px;
+    font: 700 25px/1.05 'Hand', 'Segoe Print', cursive; color: var(--rust-ink);
+    transform: rotate(-2deg); transform-origin: left center;
+}
+.hand-u { padding-bottom: 3px; background: url(img/podtrzeni-rez.svg) left bottom / 100% 9px no-repeat; }
+body.dark .hand-u { background-image: url(img/podtrzeni.svg); }
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -852,7 +874,7 @@ body.dark .pouch-label .ing-ico {
 /* Pás pod úvodem: tři věci, které o nás platí */
 .usp-band {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
-    margin: 0; padding: 13px var(--gutter); list-style: none;
+    margin: 8px 8px 0; padding: 13px var(--gutter); list-style: none; border-radius: 14px;
     background: var(--kraft); color: #1a1a18;
     font: 600 14px/1.35 var(--sans); text-align: center;
 }
@@ -904,6 +926,13 @@ body.dark .way-creature { background: #d9c4a0; opacity: .85; }
     .way:hover .way-cta svg { transform: translateX(4px); }
     .way:hover .way-visual .pouch:last-child { transform: translateY(-4px) rotate(-2deg); }
 }
+@media (min-width: 900px) {
+    .ways .section-head { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 38ch); grid-template-areas: "kicker ." "title lede"; align-items: end; column-gap: 48px; }
+    .ways .kicker { grid-area: kicker; }
+    .ways .section-title { grid-area: title; }
+    .ways .section-lede { grid-area: lede; padding-bottom: 6px; }
+}
+.shelf-section .section-title { font-size: clamp(40px, 10.5vw, 112px); line-height: .95; letter-spacing: -.05em; }
 @media (min-width: 700px) {
     .ways { padding-top: 72px; padding-bottom: 48px; }
     .ways-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -936,6 +965,13 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 .story-copy .btn { margin-top: 6px; }
 @media (min-width: 700px) { .story-mosaic { gap: 12px; } }
 @media (min-width: 900px) {
+    .hero-band { margin: 12px 12px 0; border-radius: 30px; }
+    .usp-band { margin: 12px 12px 0; border-radius: 18px; }
+    .quiz-band { margin: 0 12px; border-radius: 30px; }
+    .hero-hand { font-size: 38px; margin: 4px 0 6px; }
+    .kicker { font-size: 30px; }
+}
+@media (min-width: 900px) {
     .story { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; padding-top: 16px; padding-bottom: 72px; }
 }
 
@@ -957,6 +993,7 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 .ready-card {
     scroll-snap-align: start;
     display: flex; flex-direction: column;
+    overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
     color: inherit; text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -964,8 +1001,7 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 .ready-visual {
     height: 208px;
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 12px;
-    border-radius: var(--r-md);
+    border-radius: 0;
     background: color-mix(in srgb, var(--tint, var(--kraft)) 18%, var(--paper-2));
     overflow: hidden;
 }
@@ -980,7 +1016,21 @@ body.dark .tile--creature { --tile-bg: #bba37c; }
 .ready-photo img { width: 100%; height: 100%; object-fit: cover; }
 .ready-name { font: 600 15px/1.25 var(--head); letter-spacing: -.015em; }
 .ready-mix { margin-top: 3px; margin-bottom: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
-.ready-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ready-info { flex: 1; display: flex; flex-direction: column; padding: 12px; }
+.ready-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ready-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2);
+    font: 600 12px/1.3 var(--sans);
+}
+.ready-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--band); }
+.ready-foot { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.ready-go {
+    flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 10px; background: var(--forest); color: var(--on-forest);
+    transition: transform .2s var(--ease);
+}
+@media (hover: hover) { .ready-card:hover .ready-go { transform: translateX(3px); } }
 .ready-price { font-weight: 600; color: var(--forest); font-size: 15px; }
 /* malý štítek u směsi: bez kofeinu */
 .ready-tag {
@@ -1036,7 +1086,7 @@ body.dark .quiz-band { background: #3b3023; color: #f0e8dc; }
 .quiz-band .btn { background: #1a1a18; color: #f5f1e9; }
 body.dark .quiz-band .btn { background: #f0e8dc; color: #1a1a18; }
 /* Potvora vykukuje ze spodní hrany jako tisk na kraftu. Barvu dává maska, oči jsou díry. */
-.quiz-band { grid-template-columns: 1fr auto; overflow: hidden; }
+.quiz-band { grid-template-columns: 1fr auto; overflow: hidden; margin: 0 8px; border-radius: 22px; }
 .quiz-band-copy { grid-column: 1 / -1; }
 .quiz-band .btn { grid-column: 1; grid-row: 2; align-self: center; }
 .band-creature {

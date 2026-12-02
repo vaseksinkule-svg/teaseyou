@@ -10,7 +10,7 @@
  * verzi stylů a skriptů.
  */
 
-const VERSION = 'v29';
+const VERSION = 'v30';
 const CACHE = `teaseyou-${VERSION}`;
 
 // Styly a skripty mají v HTML adresu s verzí (style.css?v=23). Nové HTML si
@@ -35,6 +35,8 @@ const PRECACHE = [
     './fonts/albert-sans-latin-400-700.woff2',
     './fonts/albert-sans-cs-sk-400-700.woff2',
     './fonts/fraunces-amp-600-italic.woff2',
+    './fonts/caveat-latin-700.woff2',
+    './fonts/caveat-latin-ext-700.woff2',
     './img/potvory/zvedava.svg'
 ];
 

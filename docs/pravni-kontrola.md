@@ -6,7 +6,7 @@ přečti a porovnej s kódem. Co nesedí, oprav ve stejném PR.
 Podrobný checklist po bodech je v [`PRAVNI-KONTROLA.md`](../PRAVNI-KONTROLA.md).
 Tohle není právní rada. Podmínky a zásady má před spuštěním prodeje projít advokát.
 
-- **Naposledy zkontrolováno:** 2. 12. 2026 (větev `uvod-inspirace`: nový úvod, pás „Mícháme až po objednání“, mozaika surovin)
+- **Naposledy zkontrolováno:** 2. 12. 2026 (větev `uvod-inspirace-2`: ručně psané řádky, karty směsí, písmo Caveat na webu)
 
 ## Trh a rozhodné právo
 

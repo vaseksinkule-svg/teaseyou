@@ -1,6 +1,7 @@
-Písma Unbounded, Albert Sans a Fraunces, uložená přímo na webu, aby se návštěvníkům nenačítala z Googlu.
+Písma Unbounded, Albert Sans, Fraunces a Caveat, uložená přímo na webu, aby se návštěvníkům nenačítala z Googlu.
 Všechna jsou pod licencí SIL Open Font License 1.1 (text níže).
 Z Fraunces (SemiBold Italic) je na webu jen znak & v logu (fraunces-amp-600-italic.woff2, podmnožina písma).
+Caveat Bold je jen na ručně psané řádky (caveat-latin-700.woff2, caveat-latin-ext-700.woff2).
 
 == Unbounded ==
 Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
@@ -104,5 +105,10 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
 == Fraunces ==
 Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+== Caveat ==
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
