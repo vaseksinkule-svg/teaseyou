@@ -86,6 +86,31 @@ přečti a ověř, jestli ještě odpovídá webu.
 
 ## Poslední hodnocení
 
+### Barvy, varianta B (2. 12. 2026)
+
+Celý web: 16 stránek, šířky 320/390/1280, světlý i tmavý, cs/en/sk. axe 0, CLS nejvýš 0,005, přetok 0, chyby JS žádné.
+
+Na úvodu bylo 22 barev pozadí a 16 barev textu, teď 8 barev ploch webu (bez tisku na sáčcích a ikon surovin). Barev natvrdo ve `style.css` bylo 77, teď 3 (tisk a QR).
+
+| Oblast | Před | Po |
+|---|---|---|
+| První dojem | 4 | 4 |
+| Hierarchie | 3 | 4 |
+| Typografie | 3 | 3 |
+| Barva | 2 | 4 |
+| Rozvržení a zarovnání | 4 | 4 |
+| Prostor a rytmus | 4 | 4 |
+| Obrázky a rendery | 3 | 3 |
+| Komponenty | 3 | 4 |
+| Obsah a mikrocopy | 4 | 4 |
+| Důvěra a konverze | 4 | 4 |
+| Mobilní ergonomie | 4 | 4 |
+| Pohyb a odezva | 4 | 4 |
+| Prémiovost celku | 3 | 3 |
+| **Celkem** | **3,5** | **3,8** |
+
+Dole drží typografie (36 velikostí písma na úvodu, čtyři písma) a chybějící skutečné fotky. Další krok: stupnice velikostí písma.
+
 2. 12. 2026, Můj účet: účet odhlášený i přihlášený (všechny záložky), hlavička na 320/360/375/390, úvod, menu, pokladna, světlý i tmavý. axe 0, CLS 0. Známky stejné, komponenty a mobilní ergonomie drží (objednávky jsou na telefonu hned pod kartou účtu).
 
 2. 12. 2026, bez mýdel: úvod, detail, suroviny, menu, patička, en, 320/390/1280, světlý i tmavý. Známky stejné. Úvod končí otázkami, menu má čtyři položky.
